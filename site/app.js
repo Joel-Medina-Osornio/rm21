@@ -21,27 +21,35 @@ const PALS = [
   ['Arena y terracota', 'Cálido, de barro y taller, cercano', '#f1e9de', '#e0d2bf', '#2b211b', '#6e5d50', '#b4532f', '#ffffff'],
   ['Medianoche y cobre', 'Azul muy oscuro con cobre envejecido', '#0f141c', '#1e2632', '#ebe7e1', '#a3a8b0', '#c27a4a', '#0f141c']
 ];
+const DESIGN_WORKS = 'works', MERCH_DESIGN_STEP = 3, ISO_DATE_LEN = 10, MS_PER_MIN = 60000;
 const QUOTES = {
   tattoo: { title: 'Cotiza tu tatuaje', sub: 'Pruébalo sobre un cuerpo en 3D; el precio aparece al final', cName: 'DICIEMBRE', cPct: 15, cUntil: '31 de diciembre', pre: 'T', unit: '',
     steps: [
       ['Estilo', '¿Qué estilo buscas?', '', [['Línea fina', 'Trazo limpio y delicado', 1, 1], ['Realismo B&G', 'Negro y grises, retrato', 1.3, 1.35], ['Sombra y puntillismo', 'Texturas, geometría', 1.1, 1.2], ['Color', 'Paleta completa', 1.25, 1.35]]],
       ['Cuerpo', 'body']
-    ], fields: ['Foto de referencia o tu propio diseño', 'Tu idea en pocas palabras'] },
+    ], fields: [['Foto de referencia o tu propio diseño', 'file'], ['Tu idea en pocas palabras', 'area', 'Ej. una golondrina con letras en el antebrazo']] },
   drawing: { title: 'Cotiza tu retrato', sub: 'Elige formato y técnica; el precio aparece al final', cName: 'RETRATO10', cPct: 10, cUntil: '15 de enero', pre: 'D', unit: '',
     steps: [
       ['Formato', '¿Qué tamaño de papel?', '', [['Carta', '21.6 × 27.9 cm', 900, 1400], ['Doble carta', '28 × 43 cm', 1400, 2200], ['Pliego medio', '50 × 70 cm', 2400, 3800]]],
       ['Quiénes', 'subj'],
       ['Escena', 'scene'],
       ['Técnica', '¿Qué técnica prefieres?', '', [['Grafito', 'Detalle fino, tonos suaves', 1, 1], ['Carbón', 'Contraste profundo', 1.05, 1.1], ['Grafito y carbón', 'Lo mejor de ambos', 1.1, 1.2], ['Color', 'Lápices de color', 1.25, 1.4]]]
-    ], fields: ['Foto de referencia', 'Fecha tentativa de entrega'] },
+    ], fields: [['Foto de referencia', 'file'], ['Fecha tentativa de entrega', 'date'], ['Algo más que debamos saber', 'area', 'Ej. es un regalo de aniversario, quiero que se vea su sonrisa']] },
   merch: { title: 'Cotiza tu impresión', sub: 'Ve tu producto en vivo mientras lo configuras', cName: 'MAYOREO', cPct: 8, cUntil: '20 de diciembre', pre: 'I', unit: ' por pieza',
     steps: [
       ['Producto', '¿Qué quieres personalizar?', '', [['Taza', 'Cerámica 11 oz', 180, 260], ['Playera', 'Algodón, varias tallas', 220, 340], ['Termo', 'Acero, 500 ml', 320, 480]]],
       ['Color', '¿De qué color?', '', [['Blanco', '', 1, 1], ['Negro', '', 1.05, 1.08], ['Arena', '', 1.05, 1.08], ['Gris', '', 1.03, 1.05], ['Termocromático', 'Cambia de color con el calor', 1.25, 1.35], ['Fluorescente', 'Neón, brilla con luz negra', 1.15, 1.25]]],
       ['Cantidad', '¿Cuántas piezas?', 'El precio por pieza baja con el volumen', [['1 a 5', '', 1, 1], ['6 a 20', '', 0.88, 0.92], ['21 a 50', '', 0.78, 0.84], ['Más de 50', '', 0.7, 0.76]]],
-      ['Diseño', '¿De dónde sale el diseño?', 'Puedes subir tu archivo en el siguiente paso', [['Tengo mi diseño', 'Lo subes tú', 1, 1], ['Obra de RM21', 'Del portafolio del artista', 1.15, 1.25], ['Diseño a medida', 'El artista lo crea', 1.4, 1.7]]]
-    ], fields: ['Talla o detalles', 'Sube tu archivo o describe la idea'] }
+      ['Diseño', '¿De dónde sale el diseño?', 'Puedes subir tu archivo en el siguiente paso', [['Tengo mi diseño', 'Lo subes tú', 1, 1], ['Obra de RM21', 'Del portafolio del artista', 1.15, 1.25, DESIGN_WORKS], ['Diseño a medida', 'El artista lo crea', 1.4, 1.7]]]
+    ], fields: [['Detalles del pedido', 'text', 'Ej. 2 M y 1 G, texto en la espalda'], ['Sube tu archivo', 'file'], ['O describe la idea', 'area', 'Ej. el logo de mi café en blanco, centrado']] }
 };
+const FIELD = { TEXT: 'text', AREA: 'area', DATE: 'date', FILE: 'file' };
+const FILE_ACCEPT = 'image/*,.pdf,.svg,.ai,.psd';
+const FILE_PROMPT = 'Elegir archivo', FILE_CLEAR = 'Quitar', IMG_MIME = 'image/', TEXT_MAX = 120, AREA_MAX = 600, AREA_ROWS = 3;
+const Q_WORK = 'q-work', Q_LATE = ' q-late', Q_FIELD = 'q-field', Q_WIDE = ' q-wide';
+const Q_CLOSE_T = 'Cerrar cotización', Q_SECTION = 'section', Q_OPEN_BTN = '.act-big', DETAILS_HINT = 'Opcional · sube un archivo o descríbelo, con uno basta';
+const NEED_PICK = 'Elige una opción para continuar', NEED_SUBJ = 'Agrega al menos un sujeto para continuar';
+const DATE_NOON = 'T12:00:00', DATE_FMT = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
 const ASSETS = [
   ['Rosa', 'M50 18a16 16 0 1 1-.1 0M50 27a7 7 0 1 1-.1 0M50 50v40M50 66q-16-8-24 2q10 6 24-2M50 76q16-8 24 2q-10 6-24-2'],
   ['Golondrina', 'M8 46Q34 26 50 42Q64 24 92 34Q72 44 62 50L80 78L54 60L34 82L42 54Q24 56 8 46Z'],
@@ -406,11 +414,12 @@ const TOPS = {}, KIDS = {};
 const DEF = {};
 TREE.forEach((t) => { DEF[t[0]] = t[4]; });
 const NAVL = { tattoo: 'Tatuaje', drawing: 'Dibujo', merch: 'Impresión', about: 'Sobre Reyes', process: 'Proceso', reviews: 'Testimonios', faq: 'Preguntas', contact: 'Contacto' };
-const SCENES = [['Sin fondo', 1, 1], ['Playa', 1.25, 1.35], ['Campo', 1.2, 1.3], ['Ciudad', 1.35, 1.5], ['Montaña', 1.25, 1.35]];
+const SCENES = [['Sin fondo', 1, 1], ['Playa', 1.25, 1.35], ['Campo', 1.2, 1.3], ['Ciudad', 1.35, 1.5], ['Montaña', 1.25, 1.35], ['Interior', 1.15, 1.25], ['Otro', 1.3, 1.5]];
 const OBJS = [['Vehículo', 'RZR, moto o auto', 'M8 80L20 63L62 60L80 66L93 68L95 81Z M24 63L34 40L64 40L71 60L66 60L61 44L37 44L29 63Z M14 85a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z M64 85a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z', '#d2552f', 0.5],
   ['Palmera', '', 'M48 100Q43 70 52 40L56 40Q50 70 54 100Z M54 40Q30 28 14 42Q34 34 54 43Z M54 40Q78 26 93 40Q72 34 54 43Z M54 40Q44 18 30 11Q48 22 55 42Z M54 40Q66 16 80 11Q62 24 55 42Z', '#3f8f4a', 0.62],
   ['Sombrilla', '', 'M16 48Q50 12 84 48Z M49 46L51 46L52 100L48 100Z', '#e0457b', 0.48],
-  ['Casa', '', 'M16 100L16 56L50 28L84 56L84 100L58 100L58 76L42 76L42 100Z', '#c98a5b', 0.5]];
+  ['Casa', '', 'M16 100L16 56L50 28L84 56L84 100L58 100L58 76L42 76L42 100Z', '#c98a5b', 0.5],
+  ['Otro', 'Lo que imagines', 'M50 8Q56 44 92 50Q56 56 50 92Q44 56 8 50Q44 44 50 8Z', '#8a6fd1', 0.42]];
 const PRODS = [
   ['Taza', 'mug', [96, 88, 88, 108]],
   ['Playera', 'tee', [112, 92, 76, 84]],
@@ -674,9 +683,10 @@ class Component extends DCLogic {
       const sel = d.steps.map((st, i) => z.sel[i] == null ? -1 : z.sel[i]);
       const ai = z.asset == null ? 0 : z.asset, mt = m3st('body'), cm = mt.cm, zinfo = zoneOf(mt.dec);
       const sj = z.subj || [0, 0, 0], sjN = sj[0] + sj[1] + sj[2];
-      const scn = z.scn == null ? -1 : z.scn, ob = z.ob || [false, false, false, false], obN = ob.filter(Boolean).length;
-      const scTxt = scn < 0 ? '' : [SCENES[scn][0]].concat(OBJS.filter((o, i) => ob[i]).map((o) => o[0])).join(' + ');
+      const scn = z.scn == null ? -1 : z.scn, ob = z.ob || OBJS.map(() => false), obN = ob.filter(Boolean).length;
       const plur = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+      const scTxt = scn < 0 ? '' : SCENES[scn][0] + (obN ? ' + ' + plur(obN, 'elemento', 'elementos') : '');
+      const wi = z.work == null ? 0 : z.work, optTxt = (o) => o[0] + (o[4] === DESIGN_WORKS ? ' · ' + ASSETS[wi][0] : '');
       const sjTxt = [sj[0] ? plur(sj[0], 'persona', 'personas') : '', sj[1] ? plur(sj[1], 'perro', 'perros') : '', sj[2] ? plur(sj[2], 'gato', 'gatos') : ''].filter(Boolean).join(', ') || '—';
       let lo = 0, hi = 0;
       d.steps.forEach((x, i) => {
@@ -699,10 +709,27 @@ class Component extends DCLogic {
         const past = done || st > i;
         if (x[1] === 'body') { const f = done || st >= i; return acc.concat([['Diseño', ASSETS[ai][0]], ['Zona', zinfo[0]], ['Tamaño', cm + ' cm']].map((v) => ({ k: v[0], v: f ? v[1] : 'Por elegir', st: slotSt(f) }))); }
         if (x[1] === 'subj') return acc.concat([{ k: x[0], v: sjN ? sjTxt : 'Por elegir', st: slotSt(sjN > 0) }]);
-        if (x[1] === 'scene') return acc.concat([{ k: x[0], v: scn >= 0 ? scTxt : 'Por elegir', st: slotSt(scn >= 0) }]);
-        const f = sel[i] >= 0; return acc.concat([{ k: x[0], v: f ? x[3][sel[i]][0] : 'Por elegir', st: slotSt(f || past && f) }]);
+        if (x[1] === 'scene') return acc.concat([{ k: x[0], v: scn >= 0 ? scTxt : past ? SCENES[0][0] : 'Por elegir', st: slotSt(scn >= 0 || past) }]);
+        const f = sel[i] >= 0; return acc.concat([{ k: x[0], v: f ? optTxt(x[3][sel[i]]) : 'Por elegir', st: slotSt(f || past && f) }]);
       }, []);
       const swatch = key === 'merch' && st === 1;
+      const fv = z.fv || {}, ff = z.ff || {}, now = new Date(), today = new Date(now.getTime() - now.getTimezoneOffset() * MS_PER_MIN).toISOString().slice(0, ISO_DATE_LEN);
+      const dropUrls = () => Object.keys(ff).forEach((k) => { if (ff[k] && ff[k].u) URL.revokeObjectURL(ff[k].u); });
+      const pickFile = (i) => (e) => {
+        const fl = e.target.files && e.target.files[0]; e.target.value = ''; if (!fl) return;
+        if (ff[i] && ff[i].u) URL.revokeObjectURL(ff[i].u);
+        set({ ff: Object.assign({}, ff, { [i]: { n: fl.name, u: fl.type.indexOf(IMG_MIME) === 0 ? URL.createObjectURL(fl) : '' } }) });
+      };
+      const fields = d.fields.map((fd, i) => {
+        const kind = fd[1], fi = ff[i];
+        return { t: fd[0], ph: fd[2] || '', v: fv[i] || '', min: today, accept: FILE_ACCEPT, cls: Q_FIELD + (kind === FIELD.AREA ? Q_WIDE : ''), maxT: TEXT_MAX, maxA: AREA_MAX, rows: AREA_ROWS, clearT: FILE_CLEAR,
+          isText: kind === FIELD.TEXT, isArea: kind === FIELD.AREA, isDate: kind === FIELD.DATE, isFile: kind === FIELD.FILE,
+          fileT: fi ? fi.n : FILE_PROMPT, hasFile: !!fi, thumb: fi && fi.u ? fi.u : '', hasThumb: !!(fi && fi.u),
+          input: (e) => set({ fv: Object.assign({}, fv, { [i]: e.target.value }) }), pick: pickFile(i),
+          clear: () => { if (fi && fi.u) URL.revokeObjectURL(fi.u); const nf = Object.assign({}, ff); delete nf[i]; set({ ff: nf }); } };
+      });
+      const details = fields.map((x) => ({ k: x.t, v: x.isFile ? (x.hasFile ? x.fileT : '') : x.isDate && x.v ? DATE_FMT.format(new Date(x.v + DATE_NOON)) : x.v })).filter((x) => x.v);
+      const hasWorks = !done && !!cur && !special && sel[st] >= 0 && cur[3][sel[st]][4] === DESIGN_WORKS;
       return [{
         title: d.title, sub: d.sub, cName: d.cName, cPct: d.cPct, cUntil: d.cUntil,
         tabs: names.map((t, i) => ({ n: i + 1, t, st: 'display:inline-flex;align-items:center;gap:6px;' + (i === st && !done ? 'color:var(--ink);font-weight:600;' : i < st || done ? 'color:var(--ink);' : 'color:var(--mu);'),
@@ -719,8 +746,10 @@ class Component extends DCLogic {
         opts: cur && !special ? cur[3].map((o, j) => ({ t: o[0], d: o[1], on: sel[st] === j ? 'true' : 'false', sw: swatch ? 'width:22px;height:22px;border-radius:50%;margin-bottom:4px;border:1px solid var(--ln);background:' + (PCOLS[j][2] || PCOLS[j][1]) : 'display:none',
           st: 'display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px;border-radius:12px;min-height:76px;transition:all .3s ease;' + (sel[st] === j ? 'background:var(--ac);color:var(--on);border:1px solid var(--ac);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.12);' : 'background:var(--bg);color:var(--ink);border:1px solid var(--ln);'),
           pick: () => { const ns = sel.slice(); ns[st] = j; set({ sel: ns }); } })) : [],
-        fields: d.fields.map((t) => ({ t })),
-        picked: d.steps.reduce((acc, x, i) => acc.concat(x[1] === 'body' ? [{ k: 'Diseño', v: ASSETS[ai][0] }, { k: 'Zona', v: zinfo[0] }, { k: 'Tamaño', v: cm + ' cm' }] : x[1] === 'subj' ? [{ k: 'Quiénes', v: sjTxt }] : x[1] === 'scene' ? [{ k: 'Escena', v: scTxt || 'Sin fondo' }] : [{ k: x[0], v: x[3][Math.max(sel[i], 0)][0] }]), []).concat(key === 'merch' ? [{ k: 'Tamaño del diseño', v: m3st(PRODS[Math.max(0, sel[0])][1] === 'mug' ? 'mug' : PRODS[Math.max(0, sel[0])][1] === 'tee' ? 'tee' : 'tumbler').cm + ' cm' }] : []),
+        hasWorks, wi, works: ASSETS.map((a, i) => ({ t: a[0], d: a[1], on: i === wi ? 'true' : 'false', st: 'display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;font-size:14px;' + (i === wi ? 'background:var(--ac);color:var(--on);border:1px solid var(--ac);' : 'background:var(--bg);color:var(--ink);border:1px solid var(--ln);'), pick: () => set({ work: i }) })),
+        fields, details, hasDetails: details.length > 0,
+        workCls: Q_WORK + (done || st >= nPick ? Q_LATE : ''),
+        picked: d.steps.reduce((acc, x, i) => acc.concat(x[1] === 'body' ? [{ k: 'Diseño', v: ASSETS[ai][0] }, { k: 'Zona', v: zinfo[0] }, { k: 'Tamaño', v: cm + ' cm' }] : x[1] === 'subj' ? [{ k: 'Quiénes', v: sjTxt }] : x[1] === 'scene' ? [{ k: 'Escena', v: scTxt || 'Sin fondo' }] : [{ k: x[0], v: optTxt(x[3][Math.max(sel[i], 0)]) }]), []).concat(key === 'merch' ? [{ k: 'Tamaño del diseño', v: m3st(PRODS[Math.max(0, sel[0])][1] === 'mug' ? 'mug' : PRODS[Math.max(0, sel[0])][1] === 'tee' ? 'tee' : 'tumbler').cm + ' cm' }] : []),
         disc, cpOpen: !!z.cpo, cpOpenA: z.cpo ? 'true' : 'false', toggleCp: () => set({ cpo: !z.cpo }),
         cpBtnT: used.length ? 'Cupones aplicados (' + used.length + ') · ver disponibles' : 'Ver cupones disponibles (' + cps.length + ')',
         cpChev: 'transition:transform .3s ease;' + (z.cpo ? 'transform:rotate(180deg)' : ''),
@@ -729,17 +758,17 @@ class Component extends DCLogic {
           btn: 'min-height:36px;padding:0 14px;' + (u ? 'border-color:var(--on);color:var(--on);' : '') + (full ? 'opacity:.35;pointer-events:none;' : ''),
           toggle: () => set({ cp: u ? used.filter((j) => j !== i) : used.concat([i]) }) }; }),
         discNote: disc.length ? 'Los descuentos se aplican a todo el rango: el precio final, ya con descuento, queda entre estos dos montos.' : 'Sin descuentos aplicados.',
-        range: rg(lo, hi), rangeDisc: disc.length ? rg(lo * f, hi * f) : rg(lo, hi),
+        hasDisc: disc.length > 0, range: rg(lo, hi), rangeDisc: disc.length ? rg(lo * f, hi * f) : rg(lo, hi),
         codeTxt: on ? PROMO[0] : 'Código promocional', codeBtn: on ? 'Quitar' : 'Aplicar',
         codeBox: 'flex:1;min-width:0;display:flex;align-items:center;padding:0 14px;min-height:42px;border-radius:999px;font-size:14px;letter-spacing:.04em;border:1px ' + (on ? 'solid var(--ink);color:var(--ink);font-weight:600;' : 'dashed var(--mu);color:var(--mu);'),
         codeMsg: on ? 'Código válido: −' + PROMO[1] + '% adicional' : 'Un código por cotización · válido por producto y fecha · no se combina con otros códigos',
         msgStyle: 'font-size:12px;line-height:1.4;' + (on ? 'color:var(--ink);font-weight:600;' : 'color:var(--mu);'),
         toggle: () => this.setState({ qc: Object.assign({}, qc, { [key]: !on }) }),
         folio: 'RM21-' + d.pre + '-0' + (142 + sel.reduce((a, b) => a + Math.max(b, 0), 0)),
-        submit: () => set({ done: true }), reset: () => set({ st: 0, sel: [], subj: [0, 0, 0], scn: null, ob: null, done: false }), z, set, sel, cm, ai,
+        submit: () => set({ done: true }), reset: () => { dropUrls(); set({ st: 0, sel: [], subj: [0, 0, 0], scn: null, ob: null, fv: {}, ff: {}, done: false }); }, z, set, sel, cm, ai,
         back: () => set({ st: Math.max(0, st - 1) }), backSt: st === 0 ? 'visibility:hidden' : '',
         next: () => { if (canNext && st < nPick + 1) set({ st: st + 1 }); },
-        nextT: st === nPick ? 'Ver rango aproximado' : 'Siguiente',
+        nextT: st === nPick ? 'Ver rango aproximado' : 'Siguiente', hasNeed: !canNext, needT: isSubjStep ? NEED_SUBJ : NEED_PICK, detHint: DETAILS_HINT,
         nextSt: 'border:0;background:var(--ac);color:var(--on);' + (st === nPick + 1 ? 'display:none;' : '') + (canNext ? '' : 'opacity:.35;pointer-events:none;')
       }];
     };
@@ -747,7 +776,8 @@ class Component extends DCLogic {
     const zT = zoneOf(m3st('body').dec);
     const m3T = m3view('T', 'body', ASSETS[qT.ai][1], '#a39d95', '#151515');
     const mProd = PRODS[Math.max(0, qM.sel[0])][1], mCol = PCOLS[Math.max(0, qM.sel[1])];
-    const m3M = m3view('M', mProd, ASSETS[[2, 4, 1][Math.max(0, qM.sel[3])]][1], mCol[1], [1, 3, 4].indexOf(qM.sel[1]) >= 0 ? '#f2f2f2' : '#1d1d1d');
+    const mDesign = QUOTES.merch.steps[MERCH_DESIGN_STEP][3][Math.max(0, qM.sel[MERCH_DESIGN_STEP])];
+    const m3M = m3view('M', mProd, ASSETS[mDesign[4] === DESIGN_WORKS ? qM.wi : [2, 4, 1][Math.max(0, qM.sel[3])]][1], mCol[1], [1, 3, 4].indexOf(qM.sel[1]) >= 0 ? '#f2f2f2' : '#1d1d1d');
     const bst = m3st('body');
     const body = {
       cm: bst.cm, meter: 'width:' + Math.round((bst.cm - 3) / 37 * 100) + '%',
@@ -804,10 +834,23 @@ class Component extends DCLogic {
       if (dscn === 2) { bg.push({ d: 'M' + f1(X) + ' ' + f1(Y + PH * .62) + 'Q' + f1(X + PW * .3) + ' ' + f1(Y + PH * .48) + ' ' + f1(X + PW * .6) + ' ' + f1(Y + PH * .6) + 'T' + f1(X + PW) + ' ' + f1(Y + PH * .55) + 'V' + f1(Y + PH) + 'H' + f1(X) + 'Z', fill: mono('#6fae58', '#c8c6be') }, { d: 'M' + f1(X) + ' ' + f1(Y + PH * .72) + 'Q' + f1(X + PW * .5) + ' ' + f1(Y + PH * .64) + ' ' + f1(X + PW) + ' ' + f1(Y + PH * .74) + 'V' + f1(Y + PH) + 'H' + f1(X) + 'Z', fill: mono('#8cc26a', '#dad8d0') }); }
       if (dscn === 3) { [[.02, .38, .16], [.2, .28, .14], [.36, .44, .18], [.56, .3, .12], [.7, .4, .16], [.86, .34, .14]].forEach((b) => bg.push({ d: R(X + PW * b[0], Y + PH * b[1], PW * b[2], PH * (1 - b[1])), fill: mono('#9aa3b5', '#cac8c1') })); bg.push({ d: R(X, Y + PH * .78, PW, PH * .22), fill: mono('#b9b5ad', '#e2dfd7') }); }
       if (dscn === 4) { bg.push({ d: 'M' + f1(X) + ' ' + f1(Y + PH * .7) + 'L' + f1(X + PW * .3) + ' ' + f1(Y + PH * .3) + 'L' + f1(X + PW * .55) + ' ' + f1(Y + PH * .62) + 'L' + f1(X + PW * .75) + ' ' + f1(Y + PH * .38) + 'L' + f1(X + PW) + ' ' + f1(Y + PH * .66) + 'V' + f1(Y + PH) + 'H' + f1(X) + 'Z', fill: mono('#7d8fa6', '#bdbbb4') }, { d: 'M' + f1(X + PW * .3) + ' ' + f1(Y + PH * .3) + 'L' + f1(X + PW * .24) + ' ' + f1(Y + PH * .38) + 'L' + f1(X + PW * .36) + ' ' + f1(Y + PH * .38) + 'Z', fill: '#ffffff' }, { d: R(X, Y + PH * .76, PW, PH * .24), fill: mono('#8cc26a', '#dad8d0') }); }
+      if (dscn === 5) { bg.push({ d: R(X, Y, PW, PH * .7), fill: mono('#efe3d0', '#ecebe6') }, { d: R(X + PW * .12, Y + PH * .14, PW * .26, PH * .24), fill: mono('#cfe8f5', '#f7f7f4') }, { d: R(X + PW * .62, Y + PH * .2, PW * .2, PH * .16), fill: mono('#c9785b', '#d6d3cb') }, { d: R(X, Y + PH * .7, PW, PH * .3), fill: mono('#b98a5e', '#d6d3cb') }); }
+      if (dscn === 6) { bg.push({ d: R(X, Y, PW, PH), fill: mono('#ece6f6', '#efeee9') }, { d: R(X, Y + PH * .72, PW, PH * .28), fill: mono('#d9cfe9', '#dedcd4') }); }
     }
     const objs = [];
-    let ox = X + PW - 6;
-    OBJS.forEach((o, i) => { if (!dob[i] || fmt < 0) return; const sc = PW * o[4] * 0.78 / 100; objs.push({ d: o[2], fill: mono(o[3], '#a9a6a0'), stroke: tc[1], sw: f1(1.2 / sc), tf: 'translate(' + f1(ox - 100 * sc) + ' ' + f1(base - PH * 0.17 - 100 * sc) + ') scale(' + sc.toFixed(3) + ')' }); ox -= 100 * sc * 0.75; if (ox < X + PW * .4) ox = X + PW * .45; });
+    const OB_PAD = 6, OB_GAP = 4, OB_LIFT = 0.17, OB_SIZE = 0.78, OB_BOX = 100, OB_MIN = 0.11;
+    const picks = fmt < 0 ? [] : OBJS.filter((o, i) => dob[i]);
+    const pSpan = wsum * fit * 0.8, pL = X + PW / 2 - pSpan / 2, pR = X + PW / 2 + pSpan / 2;
+    const nL = Math.ceil(picks.length / 2), nR = picks.length - nL;
+    const roomL = pL - OB_GAP - X - OB_PAD, roomR = X + PW - OB_PAD - pR - OB_GAP;
+    const besides = kinds.length > 0 && picks.length > 0 && roomL / nL >= PW * OB_MIN && (nR === 0 || roomR / nR >= PW * OB_MIN);
+    const rows = besides ? [[X + OB_PAD, pL - OB_GAP, picks.slice(0, nL)], [pR + OB_GAP, X + PW - OB_PAD, picks.slice(nL)]] : [[X + OB_PAD, X + PW - OB_PAD, picks]];
+    rows.forEach(([x0, x1, list]) => {
+      if (!list.length) return;
+      const ws = list.map((o) => PW * o[4] * OB_SIZE), room = x1 - x0;
+      const k = Math.min(1, (room - OB_GAP * (list.length - 1)) / ws.reduce((a, w) => a + w, 0)), slot = room / list.length;
+      list.forEach((o, j) => { const w = ws[j] * k, sc = w / OB_BOX, ox = x0 + slot * (j + 0.5) - w / 2; objs.push({ d: o[2], fill: mono(o[3], '#a9a6a0'), stroke: tc[1], sw: f1(1.2 / sc), tf: 'translate(' + f1(ox) + ' ' + f1(base - PH * OB_LIFT - w) + ') scale(' + sc.toFixed(3) + ')' }); });
+    });
     const dp = {
       bg, objs,
       px: f1(ppx), py: f1(ppy), pw: pp[0], ph: pp[1], paper: fmt >= 0 ? '#fbfaf6' : 'none', edge: fmt >= 0 ? 'rgba(0,0,0,.18)' : 'var(--mu)', dash: fmt >= 0 ? '0' : '5 4',
@@ -847,7 +890,8 @@ class Component extends DCLogic {
       prods: PRODS.map((p, i) => ({ t: p[0], on: i === pri ? 'true' : 'false', btn: chip(i === pri), pick: () => this.setState({ pr: i }) })),
       pcols: PCOLS.map((c, i) => ({ t: c[0], btn: 'width:36px;height:36px;border-radius:50%;padding:0;background:' + c[1] + ';' + (i === ci ? 'border:2px solid var(--ac);box-shadow:0 0 0 3px var(--bg) inset;' : 'border:1px solid var(--ln);'), pick: () => this.setState({ pc: i }) })),
       mural: { tattoo: [{ t: 'Realismo B&G', st: '' }, { t: '', st: '' }, { t: 'Línea fina', st: '' }, { t: '', st: '' }, { t: 'Retrato', st: '' }, { t: 'Rosa y golondrina', st: '' }, { t: '', st: '' }, { t: 'Lettering', st: '' }], drawing: [{ t: 'Retrato a lápiz', st: '' }, { t: '', st: '' }, { t: 'Estudio de figura', st: '' }, { t: 'Familia', st: '' }, { t: '', st: '' }, { t: 'Cine y retrato', st: '' }, { t: 'Mascota', st: '' }, { t: '', st: '' }], merch: [{ t: 'Tazas', st: '' }, { t: '', st: '' }, { t: 'Playeras', st: '' }, { t: '', st: '' }, { t: 'Termos', st: '' }, { t: 'Obra de RM21', st: '' }, { t: '', st: '' }, { t: 'Pedidos entregados', st: '' }] },
-      qOpen: ['tattoo', 'drawing', 'merch'].reduce((o, k) => { const on = !!(S.qo || {})[k]; o[k] = { on, a: on ? 'true' : 'false', t: on ? 'Ocultar simulador' : 'Simular mi ' + { tattoo: 'tatuaje', drawing: 'retrato', merch: 'impresión' }[k] + ' y su costo', toggle: () => this.setState({ qo: Object.assign({}, S.qo || {}, { [k]: !on }) }) }; return o; }, {}),
+      qOpen: ['tattoo', 'drawing', 'merch'].reduce((o, k) => { const on = !!(S.qo || {})[k]; const flip = () => this.setState({ qo: Object.assign({}, S.qo || {}, { [k]: !on }) }); o[k] = { on, closed: !on, t: 'Simular mi ' + { tattoo: 'tatuaje', drawing: 'retrato', merch: 'impresión' }[k] + ' y su costo', closeT: Q_CLOSE_T, open: flip,
+        close: (e) => { const sc = e.currentTarget.closest(Q_SECTION); flip(); requestAnimationFrame(() => { const b = sc && sc.querySelector(Q_OPEN_BTN); if (b) { b.scrollIntoView({ block: 'center', behavior: 'smooth' }); b.focus({ preventScroll: true }); } }); } }; return o; }, {}),
       six: [{ t: 'Trabajo reciente' }, { t: '' }, { t: '' }, { t: '' }, { t: '' }, { t: '' }],
       products: [{ t: 'Tazas' }, { t: 'Playeras' }, { t: 'Termos' }, { t: 'Otros productos' }],
       reviewCards: [{ t: 'Cliente de tatuaje' }, { t: 'Cliente de retrato' }, { t: 'Cliente de impresión' }, { t: 'Cliente de tatuaje' }, { t: 'Cliente de retrato' }, { t: 'Cliente de impresión' }],
