@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RM21 Art &amp; Design · Tatuaje, dibujo e impresión</title>
+<meta name="description" content="Tatuaje realista black and grey y línea fina, retratos a lápiz por encargo e impresión personalizada en tazas, playeras y termos.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@400;600&amp;family=Bodoni+Moda:wght@400;500&amp;family=Jost:wght@400;500&amp;family=Cinzel:wght@400;500&amp;family=Lato:wght@400;700&amp;family=Instrument+Serif&amp;family=Instrument+Sans:wght@400;500&amp;family=Italiana&amp;family=Manrope:wght@400;500;600&amp;family=Libre+Caslon+Display&amp;family=Source+Sans+3:wght@400;600&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Work+Sans:wght@400;500&amp;family=Syne:wght@500;700&amp;family=DM+Serif+Display&amp;family=DM+Sans:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<template id="tpl"><div class="rm" style="{{rootStyle}}"><div class="frame site"><div class="{{skClass}}">
+
+<sc-if value="{{s.nav.show}}" hint-placeholder-val="{{ true }}">
+<nav class="navw" style="{{s.nav.box}}">
+<div class="nav">
+<span style="display: flex; align-items: center; gap: 10px"><span class="badge">{{s.nav.num}}</span><span class="dt" style="font-size: 22px; letter-spacing: 0.04em">RM21</span></span>
+<span class="nav-links"><sc-for list="{{navMain}}" as="nl" hint-placeholder-count="5"><span>{{nl.t}}</span></sc-for></span>
+<span style="display: flex; align-items: center; gap: 6px">
+<span class="pill-ag" title="Agendar cita"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg><span class="ag-t">Agendar</span></span>
+<span class="icob" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle><circle cx="16.8" cy="7.2" r="1" fill="currentColor"></circle></svg></span><span class="icob" title="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M9.2 8.2c-.4 0-.9.5-.9 1.3 0 2.6 3.6 6.2 6.2 6.2.8 0 1.3-.5 1.3-.9l-.2-1-1.8-.8-.9.9c-1.1-.5-2.1-1.5-2.6-2.6l.9-.9-.8-1.8z" fill="currentColor"></path></svg></span>
+<button type="button" class="burger" onClick="{{toggleMenu}}" aria-expanded="{{menuExpanded}}" aria-label="Abrir menú">
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6"></path></svg></sc-if>
+<sc-if value="{{menuClosed}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6h12M3 12h12" stroke="currentColor" stroke-width="1.6"></path></svg></sc-if>
+</button>
+</span>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div class="mmenu">
+<sc-for list="{{navLinks}}" as="nl" hint-placeholder-count="5"><span class="dt" style="font-size: 26px; padding: 12px 0; border-bottom: 1px solid var(--ln)">{{nl.t}}</span></sc-for>
+<div style="display: flex; gap: 8px; padding-top: 14px"><span class="btn" style="background: var(--ac); color: var(--on); flex: 1">Agendar cita</span><span class="btn" style="border: 1px solid var(--ink); flex: 1; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M9.2 8.2c-.4 0-.9.5-.9 1.3 0 2.6 3.6 6.2 6.2 6.2.8 0 1.3-.5 1.3-.9l-.2-1-1.8-.8-.9.9c-1.1-.5-2.1-1.5-2.6-2.6l.9-.9-.8-1.8z" fill="currentColor"></path></svg>WhatsApp</span></div>
+</div>
+</sc-if>
+</nav>
+</sc-if>
+
+<sc-if value="{{s.hero.show}}" hint-placeholder-val="{{ true }}">
+<section style="{{s.hero.box}}">
+<div class="hero">
+<sc-if value="{{s.heroImg.show}}" hint-placeholder-val="{{ true }}"><div class="ph hero-img">Obra destacada: foto o video lento</div></sc-if>
+<div class="ph mos">Detalle</div>
+<div class="ph mos">Estudio</div>
+<div class="hero-card">
+<span class="badge">{{s.hero.num}} · Inicio</span>
+<span class="dt hero-title">Arte en piel, en papel y en lo que usas</span>
+<span style="font-size: 16px; line-height: 1.5; color: var(--mu)">Tatuaje, retrato a lápiz e impresión personalizada, por Reyes M.</span>
+<sc-if value="{{s.heroCta.show}}" hint-placeholder-val="{{ true }}">
+<div class="cta"><span class="btn" style="background: var(--ac); color: var(--on)">Agendar cita</span><span class="btn" style="border: 1px solid var(--ink); gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M9.2 8.2c-.4 0-.9.5-.9 1.3 0 2.6 3.6 6.2 6.2 6.2.8 0 1.3-.5 1.3-.9l-.2-1-1.8-.8-.9.9c-1.1-.5-2.1-1.5-2.6-2.6l.9-.9-.8-1.8z" fill="currentColor"></path></svg>WhatsApp</span></div>
+</sc-if>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{s.paths.show}}" hint-placeholder-val="{{ true }}">
+<section style="{{s.paths.box}}">
+<div style="padding: 20px 28px 12px"><span class="badge">{{s.paths.num}} · Caminos</span></div>
+<div class="paths rv">
+<sc-for list="{{paths}}" as="pa" hint-placeholder-count="3">
+<div class="ph path"><span class="dt path-t">{{pa.t}}</span><span>{{pa.d}}</span></div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{s.tattoo.show}}" hint-placeholder-val="{{ true }}">
+<section style="{{s.tattoo.box}}">
+<div class="sec">
+<div class="sec-head rv">
+<span class="badge">{{s.tattoo.num}}</span>
+<span class="dt sec-title">Tatuaje</span>
+<sc-if value="{{s.tattooStyle.show}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; color: var(--mu)">Realismo black &amp; grey, línea fina</span></sc-if>
+</div>
+<div class="sec-body">
+<sc-if value="{{s.tattooMorph.show}}" hint-placeholder-val="{{ true }}">
+<div class="morph" data-morph="">
+<div class="morph-pin">
+<div class="morph-stage" role="img" aria-label="Del boceto a la piel"><div class="morph-l" data-i="0" style="background:#ece6da"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="mtSk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6b199"></stop><stop offset="1" stop-color="#b48a70"></stop></linearGradient><radialGradient id="mtVig" cx=".5" cy=".45" r=".75"><stop offset=".5" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#3a2418" stop-opacity=".5"></stop></radialGradient><radialGradient id="mtGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".25"></stop><stop offset="1" stop-color="#000" stop-opacity="0"></stop></radialGradient><linearGradient id="mtLf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111" stop-opacity=".65"></stop><stop offset="1" stop-color="#111" stop-opacity=".15"></stop></linearGradient></defs><rect x="-2000" y="-600" width="4400" height="1700" fill="#ece6da"></rect><g fill="none" stroke="#7d786f" stroke-width="1.3" stroke-linecap="round" opacity=".75"><path pathLength="1" d="M200 170 c-14 -6 -30 4 -26 20 c4 16 28 18 36 4 c6 -12 -4 -26 -18 -24 M168 186 c-4 -30 26 -48 52 -36 c20 10 24 36 8 50 M150 170 c-24 10 -30 50 -8 72 c20 20 60 24 84 8 M240 150 c26 8 38 40 26 70 c-10 24 -36 34 -60 30 M160 150 c10 -26 50 -36 78 -16 M136 214 c-6 36 22 66 64 68 c40 2 72 -26 70 -64 M182 204 c10 14 30 14 40 0 M200 282 c-4 50 8 110 -8 196 M196 312 l-12 -6 l12 -2 M203 372 l12 -6 l-11 -3 M194 440 l-12 -5 l12 -3"></path><path pathLength="1" d="M197 340 c-40 -22 -82 -10 -100 22 c38 12 78 6 100 -22 z M199 402 c36 -26 78 -20 98 8 c-34 16 -76 14 -98 -8 z"></path></g><g fill="none" stroke="#9c968c" stroke-width="1" opacity=".55" transform="translate(3 -2) rotate(1.2 200 250)"><path pathLength="1" d="M200 170 c-14 -6 -30 4 -26 20 c4 16 28 18 36 4 c6 -12 -4 -26 -18 -24 M168 186 c-4 -30 26 -48 52 -36 c20 10 24 36 8 50 M150 170 c-24 10 -30 50 -8 72 c20 20 60 24 84 8 M240 150 c26 8 38 40 26 70 c-10 24 -36 34 -60 30 M160 150 c10 -26 50 -36 78 -16 M136 214 c-6 36 22 66 64 68 c40 2 72 -26 70 -64 M182 204 c10 14 30 14 40 0 M200 282 c-4 50 8 110 -8 196 M196 312 l-12 -6 l12 -2 M203 372 l12 -6 l-11 -3 M194 440 l-12 -5 l12 -3"></path><path pathLength="1" d="M197 340 c-40 -22 -82 -10 -100 22 c38 12 78 6 100 -22 z M199 402 c36 -26 78 -20 98 8 c-34 16 -76 14 -98 -8 z"></path></g><g stroke="#b3ada3" stroke-width="1" opacity=".6"><circle pathLength="1" cx="200" cy="200" r="78" fill="none" stroke-dasharray="4 6"></circle></g></svg></div><div class="morph-l" data-i="1" style="background:linear-gradient(135deg,#d6b199,#b48a70)"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-2000" y="-600" width="4400" height="1700" fill="url(#mtSk)"></rect><rect x="-2000" y="-600" width="4400" height="1700" fill="url(#mtVig)"></rect><g fill="none" stroke="#4b3aa6" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M200 170 c-14 -6 -30 4 -26 20 c4 16 28 18 36 4 c6 -12 -4 -26 -18 -24 M168 186 c-4 -30 26 -48 52 -36 c20 10 24 36 8 50 M150 170 c-24 10 -30 50 -8 72 c20 20 60 24 84 8 M240 150 c26 8 38 40 26 70 c-10 24 -36 34 -60 30 M160 150 c10 -26 50 -36 78 -16 M136 214 c-6 36 22 66 64 68 c40 2 72 -26 70 -64 M182 204 c10 14 30 14 40 0 M200 282 c-4 50 8 110 -8 196 M196 312 l-12 -6 l12 -2 M203 372 l12 -6 l-11 -3 M194 440 l-12 -5 l12 -3"></path><path d="M197 340 c-40 -22 -82 -10 -100 22 c38 12 78 6 100 -22 z M199 402 c36 -26 78 -20 98 8 c-34 16 -76 14 -98 -8 z"></path><path d="M197 340 c-30 2 -62 10 -100 22 M199 402 c32 -6 64 -6 98 8"></path></g><g fill="none" stroke="#4b3aa6" stroke-width="6" opacity=".12"><path d="M200 170 c-14 -6 -30 4 -26 20 c4 16 28 18 36 4 c6 -12 -4 -26 -18 -24 M168 186 c-4 -30 26 -48 52 -36 c20 10 24 36 8 50 M150 170 c-24 10 -30 50 -8 72 c20 20 60 24 84 8 M240 150 c26 8 38 40 26 70 c-10 24 -36 34 -60 30 M160 150 c10 -26 50 -36 78 -16 M136 214 c-6 36 22 66 64 68 c40 2 72 -26 70 -64 M182 204 c10 14 30 14 40 0 M200 282 c-4 50 8 110 -8 196 M196 312 l-12 -6 l12 -2 M203 372 l12 -6 l-11 -3 M194 440 l-12 -5 l12 -3"></path></g></svg></div><div class="morph-l" data-i="2" style="background:linear-gradient(135deg,#d6b199,#b48a70)"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-2000" y="-600" width="4400" height="1700" fill="url(#mtSk)"></rect><rect x="-2000" y="-600" width="4400" height="1700" fill="url(#mtVig)"></rect><g fill="none" stroke="#141414" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M200 170 c-14 -6 -30 4 -26 20 c4 16 28 18 36 4 c6 -12 -4 -26 -18 -24 M168 186 c-4 -30 26 -48 52 -36 c20 10 24 36 8 50 M150 170 c-24 10 -30 50 -8 72 c20 20 60 24 84 8 M240 150 c26 8 38 40 26 70 c-10 24 -36 34 -60 30 M160 150 c10 -26 50 -36 78 -16 M136 214 c-6 36 22 66 64 68 c40 2 72 -26 70 -64 M182 204 c10 14 30 14 40 0 M200 282 c-4 50 8 110 -8 196 M196 312 l-12 -6 l12 -2 M203 372 l12 -6 l-11 -3 M194 440 l-12 -5 l12 -3"></path><path d="M197 340 c-40 -22 -82 -10 -100 22 c38 12 78 6 100 -22 z M199 402 c36 -26 78 -20 98 8 c-34 16 -76 14 -98 -8 z"></path></g><path d="M197 340 c-30 2 -62 10 -100 22 M199 402 c32 -6 64 -6 98 8" fill="none" stroke="#141414" stroke-width="1.6"></path><g fill="none" stroke="#4b3aa6" stroke-width="2" opacity=".18"><path d="M200 170 c-14 -6 -30 4 -26 20 c4 16 28 18 36 4 c6 -12 -4 -26 -18 -24 M168 186 c-4 -30 26 -48 52 -36 c20 10 24 36 8 50 M150 170 c-24 10 -30 50 -8 72 c20 20 60 24 84 8 M240 150 c26 8 38 40 26 70 c-10 24 -36 34 -60 30 M160 150 c10 -26 50 -36 78 -16 M136 214 c-6 36 22 66 64 68 c40 2 72 -26 70 -64 M182 204 c10 14 30 14 40 0 M200 282 c-4 50 8 110 -8 196 M196 312 l-12 -6 l12 -2 M203 372 l12 -6 l-11 -3 M194 440 l-12 -5 l12 -3"></path></g></svg></div><div class="morph-l" data-i="3" style="background:linear-gradient(135deg,#d6b199,#b48a70)"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-2000" y="-600" width="4400" height="1700" fill="url(#mtSk)"></rect><rect x="-2000" y="-600" width="4400" height="1700" fill="url(#mtVig)"></rect><g fill="#111"><path d="M168 186 c-4 -30 26 -48 52 -36 c-16 6 -30 18 -30 40 z" opacity=".55"></path><path d="M150 170 c-24 10 -30 50 -8 72 c20 20 60 24 84 8 c-40 -4 -70 -30 -76 -80 z" opacity=".55"></path><path d="M240 150 c26 8 38 40 26 70 c-10 24 -36 34 -60 30 c30 -16 44 -50 34 -100 z" opacity=".55"></path><path d="M136 214 c-6 36 22 66 64 68 c40 2 72 -26 70 -64 c-20 30 -60 44 -134 -4 z" opacity=".55"></path><path d="M200 170 c-14 -6 -30 4 -26 20 c4 16 28 18 36 4 c-10 6 -26 2 -10 -24 z" opacity=".55"></path></g><path d="M197 340 c-40 -22 -82 -10 -100 22 c38 12 78 6 100 -22 z M199 402 c36 -26 78 -20 98 8 c-34 16 -76 14 -98 -8 z" fill="url(#mtLf)"></path><circle cx="200" cy="205" r="86" fill="url(#mtGlow)"></circle><g fill="none" stroke="#2a2a2a" stroke-width="1.6" stroke-dasharray="0.1 5" stroke-linecap="round" opacity=".9" transform="translate(-4 4)"><path d="M150 170 c-24 10 -30 50 -8 72 c20 20 60 24 84 8 M240 150 c26 8 38 40 26 70 c-10 24 -36 34 -60 30 M160 150 c10 -26 50 -36 78 -16 M136 214 c-6 36 22 66 64 68 c40 2 72 -26 70 -64"></path></g><g fill="none" stroke="#0e0e0e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M200 170 c-14 -6 -30 4 -26 20 c4 16 28 18 36 4 c6 -12 -4 -26 -18 -24 M168 186 c-4 -30 26 -48 52 -36 c20 10 24 36 8 50 M150 170 c-24 10 -30 50 -8 72 c20 20 60 24 84 8 M240 150 c26 8 38 40 26 70 c-10 24 -36 34 -60 30 M160 150 c10 -26 50 -36 78 -16 M136 214 c-6 36 22 66 64 68 c40 2 72 -26 70 -64 M182 204 c10 14 30 14 40 0 M200 282 c-4 50 8 110 -8 196 M196 312 l-12 -6 l12 -2 M203 372 l12 -6 l-11 -3 M194 440 l-12 -5 l12 -3"></path><path d="M197 340 c-40 -22 -82 -10 -100 22 c38 12 78 6 100 -22 z M199 402 c36 -26 78 -20 98 8 c-34 16 -76 14 -98 -8 z"></path></g><path d="M197 340 c-30 2 -62 10 -100 22 M199 402 c32 -6 64 -6 98 8" fill="none" stroke="#0e0e0e" stroke-width="1.6"></path><path d="M150 230 c20 30 60 36 92 22" fill="none" stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"></path><path d="M246 168 c10 12 14 30 8 46" fill="none" stroke="#fff" stroke-width="2.5" opacity=".3" stroke-linecap="round"></path></svg></div></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{s.tattooRecent.show}}" hint-placeholder-val="{{ true }}">
+<div class="mural rv"><sc-for list="{{mural.tattoo}}" as="g" hint-placeholder-count="8"><div class="ph" style="{{g.st}}">{{g.t}}</div></sc-for></div>
+</sc-if>
+<div class="acts rv">
+<sc-if value="{{s.tattooGallery.show}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-more">Ver más obras</button></sc-if>
+<sc-if value="{{s.tattooQuote.show}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-big" onClick="{{qOpen.tattoo.toggle}}" aria-expanded="{{qOpen.tattoo.a}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>{{qOpen.tattoo.t}}</button></sc-if>
+</div>
+<div class="row rv">
+<sc-if value="{{s.tattooCare.show}}" hint-placeholder-val="{{ true }}">
+<div style="{{s.tattooCare.card}}">
+<span class="dt" style="font-size: 22px">Antes de tu sesión</span>
+<span style="font-size: 14px; color: var(--mu)">Descansa y come bien, hidrátate, evita alcohol 24 horas antes y llega con la piel sin quemaduras ni irritación</span>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{s.tattooQuote.show}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{qOpen.tattoo.on}}" hint-placeholder-val="{{ false }}"><sc-for list="{{q_tattoo}}" as="q" hint-placeholder-count="1">
+<div class="quote rv">
+<div class="q-head"><div style="display: flex; flex-direction: column; gap: 6px"><span class="dt" style="font-size: 26px; line-height: 1.1">{{q.title}}</span><span style="font-size: 14px; color: var(--mu)">{{q.sub}}</span></div></div>
+<div class="q-steps"><sc-for list="{{q.tabs}}" as="tb" hint-placeholder-count="5"><span style="{{tb.st}}"><b style="{{tb.dot}}">{{tb.n}}</b>{{tb.t}}</span></sc-for></div>
+<div class="q-bar"><span style="{{q.barFill}}"></span></div>
+<div class="q-work">
+<div class="q-left"><div class="q-stage"><div class="m3">
+<div class="m3-tools"><button type="button" class="m3-pose" onClick="{{body.pose.pick}}" aria-label="{{body.pose.t}}" title="{{body.pose.t}}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="{{body.pose.d}}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button type="button" class="m3-pose" onClick="{{m3T.reset}}" aria-label="Reiniciar vista" title="Reiniciar vista"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button type="button" class="m3-pose" onClick="{{m3T.clear}}" aria-label="Quitar diseño y reiniciar" title="Quitar diseño y reiniciar"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10.5 10.5v5M13.5 10.5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
+<canvas class="m3c" data-m="T" role="img" aria-label="Modelo 3D: arrastra para girar, rueda o pellizco para acercar"></canvas>
+<sc-if value="{{m3T.hidden}}" hint-placeholder-val="{{ false }}"><span class="m3-note">El diseño quedó del otro lado: gira el modelo</span></sc-if><sc-if value="{{m3T.empty}}" hint-placeholder-val="{{ false }}"><span class="m3-note">Toca el modelo para colocar el diseño</span></sc-if>
+
+</div></div>
+<sc-if value="{{q.showSlots}}" hint-placeholder-val="{{ true }}"><div class="q-slots"><span class="q-lab" style="margin: 0">Tu selección</span><div class="q-slotgrid"><sc-for list="{{q.slots}}" as="sl" hint-placeholder-count="4"><span style="{{sl.st}}"><span style="opacity: .55; font-size: 10px; letter-spacing: .06em; text-transform: uppercase">{{sl.k}}</span>{{sl.v}}</span></sc-for></div></div></sc-if></div>
+<div class="q-main">
+<sc-if value="{{q.isPick}}" hint-placeholder-val="{{ true }}"><div class="q-panel">
+<span class="dt" style="font-size: 22px; line-height: 1.15">{{q.ask}}</span><span style="font-size: 13px; color: var(--mu)">{{q.hint}}</span>
+<div class="q-opts"><sc-for list="{{q.opts}}" as="op" hint-placeholder-count="4"><button type="button" aria-pressed="{{op.on}}" onClick="{{op.pick}}" style="{{op.st}}"><span style="{{op.sw}}"></span><span style="font: 600 15px/1.25 var(--fb)">{{op.t}}</span><span style="font-size: 12px; line-height: 1.35; opacity: .75">{{op.d}}</span></button></sc-for></div>
+</div></sc-if>
+<sc-if value="{{q.isBody}}" hint-placeholder-val="{{ false }}"><div class="q-panel">
+<span class="dt" style="font-size: 22px; line-height: 1.15">Pruébalo sobre el cuerpo</span>
+<span class="q-lab">Diseño base</span>
+<div class="hrow"><sc-for list="{{body.assets}}" as="as" hint-placeholder-count="5"><button type="button" aria-pressed="{{as.on}}" onClick="{{as.pick}}" style="{{as.st}}"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><path d="{{as.d}}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{as.t}}</button></sc-for></div>
+<span class="q-lab">Tamaño</span>
+<div class="q-size"><div class="q-meter" data-sz="body"><span style="{{body.meter}}"></span><i style="{{body.knob}}"></i></div><span class="dt" style="font-size: 26px; min-width: 76px; text-align: right">{{body.cm}} cm</span></div>
+<button type="button" class="q-zt" onClick="{{body.zToggle}}" aria-expanded="{{body.zOpenA}}"><span style="color: var(--mu)">Zona</span><b>{{body.zone}}</b><span style="{{body.zChev}}">⌄</span></button>
+<sc-if value="{{body.zOpen}}" hint-placeholder-val="{{ false }}"><div class="hrow"><sc-for list="{{body.zones}}" as="zn" hint-placeholder-count="6"><button type="button" aria-pressed="{{zn.on}}" onClick="{{zn.pick}}" style="{{zn.st}}">{{zn.t}}</button></sc-for></div></sc-if>
+</div></sc-if>
+<sc-if value="{{q.isScene}}" hint-placeholder-val="{{ false }}"><div class="q-panel">
+<span class="dt" style="font-size: 22px; line-height: 1.15">¿Dónde están?</span>
+<span class="q-lab">Fondo</span>
+<div class="hrow"><sc-for list="{{q.scenes}}" as="sc" hint-placeholder-count="5"><button type="button" aria-pressed="{{sc.on}}" onClick="{{sc.pick}}" style="{{sc.st}}">{{sc.t}}</button></sc-for></div>
+<span class="q-lab">Objetos en la escena</span>
+<div class="hrow"><sc-for list="{{q.objs}}" as="ob" hint-placeholder-count="4"><button type="button" aria-pressed="{{ob.on}}" onClick="{{ob.pick}}" style="{{ob.st}}">{{ob.t}}</button></sc-for></div>
+<span style="font-size: 12px; color: var(--mu)">Puedes describir más detalles del fondo en el siguiente paso</span>
+</div></sc-if>
+<sc-if value="{{q.isSubj}}" hint-placeholder-val="{{ false }}"><div class="q-panel">
+<span class="dt" style="font-size: 22px; line-height: 1.15">¿Quién aparece?</span>
+<div class="q-subj"><sc-for list="{{q.subj}}" as="sj" hint-placeholder-count="3"><div class="q-subrow"><span style="font: 600 15px/1.2 var(--fb); flex: 1">{{sj.t}}</span><button type="button" class="q-apply" onClick="{{sj.minus}}" aria-label="Quitar">−</button><span class="dt" style="font-size: 22px; min-width: 26px; text-align: center">{{sj.n}}</span><button type="button" class="q-apply" onClick="{{sj.plus}}" aria-label="Agregar">+</button></div></sc-for></div>
+</div></sc-if>
+<sc-if value="{{q.isDetails}}" hint-placeholder-val="{{ false }}"><div class="q-panel">
+<span class="dt" style="font-size: 22px; line-height: 1.15">Cuéntanos un poco más</span><span style="font-size: 13px; color: var(--mu)">Opcional</span>
+<div class="q-fields"><sc-for list="{{q.fields}}" as="fq" hint-placeholder-count="2"><div class="q-field"><span style="font-size: 12px; color: var(--mu)">{{fq.t}}</span><span class="bar" style="width: 60%"></span></div></sc-for></div>
+</div></sc-if>
+<sc-if value="{{q.isSum}}" hint-placeholder-val="{{ false }}"><div class="q-panel q-sumgrid">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span class="dt" style="font-size: 22px; line-height: 1.15">Tu propuesta</span>
+<span class="q-pl" style="font-size: 12px; color: var(--mu)">Precio estimado</span>
+<span class="dt q-range">{{q.range}}</span>
+<span class="q-hint2" style="font-size: 13px; color: var(--mu); line-height: 1.45">Es un rango aproximado. El precio final lo define el artista en la valoración y queda dentro de este rango.</span>
+</div>
+<div class="q-sum">
+<button type="button" class="q-cpbtn" onClick="{{q.toggleCp}}" aria-expanded="{{q.cpOpenA}}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="7.5" cy="8.5" r="1.5" fill="currentColor"></circle></svg><span style="flex: 1; text-align: left">{{q.cpBtnT}}</span><span style="{{q.cpChev}}">⌄</span></button>
+<sc-if value="{{q.cpOpen}}" hint-placeholder-val="{{ false }}"><div class="q-cplist"><sc-for list="{{q.coupons}}" as="cp" hint-placeholder-count="3"><div class="cp-row" style="{{cp.row}}"><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1"><span style="font: 600 14px/1.3 var(--fb)">{{cp.name}} · −{{cp.pct}}%</span><span class="cp-cond" style="font-size: 12px; opacity: .75">{{cp.cond}}</span></div><button type="button" class="q-apply" onClick="{{cp.toggle}}" style="{{cp.btn}}">{{cp.btnT}}</button></div></sc-for><span class="cp-note" style="font-size: 11px; color: var(--mu)">Puedes usar hasta 2 cupones por propuesta</span></div></sc-if>
+<div class="q-code"><span style="{{q.codeBox}}">{{q.codeTxt}}</span><button type="button" class="q-apply" onClick="{{q.toggle}}">{{q.codeBtn}}</button></div>
+<div class="q-lines">
+<div class="q-line"><span>Precio estimado</span><span>{{q.range}}</span></div>
+<sc-for list="{{q.disc}}" as="dc" hint-placeholder-count="1"><div class="q-line"><span>{{dc.t}}</span><span>−{{dc.pct}}%</span></div></sc-for>
+<div class="q-line q-total"><span>Tu precio estimado</span><span>{{q.rangeDisc}}</span></div>
+<span class="q-dnote" style="font-size: 12px; color: var(--mu); line-height: 1.4">{{q.discNote}}</span>
+</div>
+<button type="button" class="btn" onClick="{{q.submit}}" style="background: var(--ac); color: var(--on); gap: 10px; border: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M9.2 8.2c-.4 0-.9.5-.9 1.3 0 2.6 3.6 6.2 6.2 6.2.8 0 1.3-.5 1.3-.9l-.2-1-1.8-.8-.9.9c-1.1-.5-2.1-1.5-2.6-2.6l.9-.9-.8-1.8z" fill="currentColor"></path></svg>Enviar propuesta</button>
+</div>
+</div></sc-if>
+<sc-if value="{{q.isDone}}" hint-placeholder-val="{{ false }}"><div class="q-panel q-done">
+<span class="q-ok"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<span class="dt" style="font-size: 26px; line-height: 1.1">¡Propuesta enviada!</span>
+<span style="font-size: 14px; color: var(--mu)">El artista la revisa y te escribe por WhatsApp para la valoración · folio {{q.folio}}</span>
+<div class="q-trace"><sc-for list="{{trace}}" as="tr" hint-placeholder-count="5"><span style="{{tr.st}}">{{tr.t}}</span></sc-for></div>
+<button type="button" class="q-apply" onClick="{{q.reset}}" style="align-self: center">Nueva cotización</button>
+</div></sc-if>
+<sc-if value="{{q.showNav}}" hint-placeholder-val="{{ true }}"><div class="q-nav"><button type="button" class="q-apply" onClick="{{q.back}}" style="{{q.backSt}}">Atrás</button><button type="button" class="btn" onClick="{{q.next}}" style="{{q.nextSt}}">{{q.nextT}}</button></div></sc-if>
+</div>
+</div>
+</div>
+</sc-for></sc-if>
+</sc-if>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{s.drawing.show}}" hint-placeholder-val="{{ true }}">
+<section style="{{s.drawing.box}}">
+<div class="sec" style="border-top: 1px solid var(--ln)">
+<div class="sec-head rv">
+<span class="badge">{{s.drawing.num}}</span>
+<span class="dt sec-title">Dibujo</span>
+<span style="font-size: 14px; color: var(--mu)">Grafito y carbón sobre papel</span>
+</div>
+<div class="sec-body">
+<sc-if value="{{s.drawingMorph.show}}" hint-placeholder-val="{{ true }}">
+<div class="morph" data-morph="">
+<div class="morph-pin">
+<div class="morph-stage" role="img" aria-label="De tu foto al papel"><div class="morph-l" data-i="0" style="background:#efe9de"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><clipPath id="mdClip"><path d="M52 262 C112 178 288 166 350 248 C280 322 120 318 52 262 Z"></path></clipPath><radialGradient id="mdIr" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b38b3e"></stop><stop offset=".45" stop-color="#6a8a4c"></stop><stop offset="1" stop-color="#2f4626"></stop></radialGradient><radialGradient id="mdIrG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7a7671"></stop><stop offset=".6" stop-color="#4d4a46"></stop><stop offset="1" stop-color="#1e1d1c"></stop></radialGradient><radialGradient id="mdSk" cx=".5" cy=".45" r=".7"><stop offset=".4" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#5a3424" stop-opacity=".45"></stop></radialGradient><radialGradient id="mdSh" cx=".5" cy=".5" r=".7"><stop offset=".35" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#2a2826" stop-opacity=".5"></stop></radialGradient><linearGradient id="mdWh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"></stop><stop offset=".55" stop-color="#000" stop-opacity="0"></stop></linearGradient><pattern id="mdHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0 V6" stroke="#2a2826" stroke-width="1.3"></path></pattern></defs><rect x="-2000" y="-600" width="4400" height="1700" fill="#efe9de"></rect><g stroke="#9a948a" stroke-width="1" opacity=".7"><path pathLength="1" d="M0 248 H400 M200 120 V380 M52 120 V380 M350 120 V380"></path></g><g fill="none" stroke="#6f6a62" stroke-width="1.4" stroke-dasharray="7 5"><path pathLength="1" d="M40 170 L210 84 L376 134"></path><path pathLength="1" d="M52 262 L140 196 L270 188 L350 248 L270 312 L130 312 Z"></path><circle pathLength="1" cx="200" cy="248" r="62"></circle><circle pathLength="1" cx="200" cy="248" r="26"></circle></g><g fill="none" stroke="#4d4943" stroke-width="1.3" opacity=".8"><path pathLength="1" d="M52 262 C112 178 288 166 350 248"></path><path pathLength="1" d="M52 262 C120 318 280 322 350 248"></path><path pathLength="1" d="M58 238 C120 140 290 128 362 224"></path></g></svg></div><div class="morph-l" data-i="1" style="background:#efe9de"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-2000" y="-600" width="4400" height="1700" fill="#efe9de"></rect><g fill="none" stroke="#3d3b38" stroke-width="1.8" stroke-linecap="round"><path d="M40 170 C120 84 290 70 376 134 C300 98 150 106 46 182 Z"></path><path d="M52 262 C112 178 288 166 350 248" stroke-width="3"></path><path d="M52 262 C120 318 280 322 350 248"></path><path d="M58 238 C120 140 290 128 362 224" opacity=".7"></path><circle cx="200" cy="248" r="62"></circle><circle cx="200" cy="248" r="26"></circle><circle cx="218" cy="228" r="10" stroke-width="1"></circle></g><g clip-path="url(#mdClip)"><circle cx="200" cy="248" r="62" fill="url(#mdHatch)" opacity=".55"></circle></g><path d="M40 170 C120 84 290 70 376 134 C300 98 150 106 46 182 Z" fill="url(#mdHatch)" opacity=".5"></path><path d="M77 236 q-2 -16 0 -22 M92 225 q-2 -16 2 -24 M108 216 q-1 -17 4 -25 M126 208 q-1 -18 6 -26 M144 202 q-0 -19 8 -27 M164 197 q0 -20 10 -29 M183 194 q1 -21 11 -30 M203 193 q2 -22 13 -31 M223 193 q2 -22 15 -32 M243 194 q3 -21 17 -30 M262 197 q3 -20 19 -29 M280 202 q4 -20 21 -28 M297 208 q4 -19 23 -27 M314 216 q5 -18 25 -25 M328 226 q6 -17 27 -24" fill="none" stroke="#3d3b38" stroke-width="1.4" stroke-linecap="round" opacity=".7"></path></svg></div><div class="morph-l" data-i="2" style="background:#efe9de"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-2000" y="-600" width="4400" height="1700" fill="#efe9de"></rect><rect x="-2000" y="-600" width="4400" height="1700" fill="url(#mdSh)"></rect><path d="M40 170 C120 84 290 70 376 134 C300 98 150 106 46 182 Z" fill="#2a2928"></path><path d="M40 170 C120 84 290 70 376 134 C300 98 150 106 46 182 Z" fill="url(#mdHatch)" opacity=".6"></path><path d="M58 238 C120 140 290 128 362 224 C300 170 120 178 58 238 Z" fill="#6d6a66" opacity=".35"></path><path d="M58 238 C120 140 290 128 362 224" fill="none" stroke="#4a4845" stroke-width="2.5" opacity=".8"></path><path d="M52 262 C112 178 288 166 350 248 C280 322 120 318 52 262 Z" fill="#e6e1d8"></path><path d="M52 262 C112 178 288 166 350 248 C280 322 120 318 52 262 Z" fill="url(#mdWh)"></path><g clip-path="url(#mdClip)"><circle cx="200" cy="248" r="62" fill="url(#mdIrG)"></circle><path d="M228.0 248.0 L259.9 251.0 M227.6 252.9 L258.5 261.4 M226.3 257.6 L255.3 271.3 M224.2 262.0 L250.4 280.6 M221.4 266.0 L244.0 288.8 M218.0 269.4 L236.2 295.8 M214.0 272.2 L227.4 301.4 M209.6 274.3 L217.7 305.3 M204.9 275.6 L207.5 307.5 M200.0 276.0 L197.0 307.9 M195.1 275.6 L186.6 306.5 M190.4 274.3 L176.7 303.3 M186.0 272.2 L167.4 298.4 M182.0 269.4 L159.2 292.0 M178.6 266.0 L152.2 284.2 M175.8 262.0 L146.6 275.4 M173.7 257.6 L142.7 265.7 M172.4 252.9 L140.5 255.5 M172.0 248.0 L140.1 245.0 M172.4 243.1 L141.5 234.6 M173.7 238.4 L144.7 224.7 M175.8 234.0 L149.6 215.4 M178.6 230.0 L156.0 207.2 M182.0 226.6 L163.8 200.2 M186.0 223.8 L172.6 194.6 M190.4 221.7 L182.3 190.7 M195.1 220.4 L192.5 188.5 M200.0 220.0 L203.0 188.1 M204.9 220.4 L213.4 189.5 M209.6 221.7 L223.3 192.7 M214.0 223.8 L232.6 197.6 M218.0 226.6 L240.8 204.0 M221.4 230.0 L247.8 211.8 M224.2 234.0 L253.4 220.6 M226.3 238.4 L257.3 230.3 M227.6 243.1 L259.5 240.5" stroke="#1d1c1b" stroke-width="1.1" opacity=".55"></path><circle cx="200" cy="248" r="62" fill="none" stroke="#111" stroke-width="5"></circle><circle cx="200" cy="248" r="26" fill="#0c0c0c"></circle><rect x="40" y="150" width="330" height="80" fill="#000" opacity=".28"></rect></g><circle cx="218" cy="228" r="10" fill="#fff"></circle><circle cx="184" cy="268" r="3.5" fill="#fff" opacity=".6"></circle><path d="M52 262 C112 178 288 166 350 248" fill="none" stroke="#141414" stroke-width="5"></path><path d="M52 262 C120 318 280 322 350 248" fill="none" stroke="#3a3836" stroke-width="2"></path><path d="M77 236 q-2 -16 0 -22 M92 225 q-2 -16 2 -24 M108 216 q-1 -17 4 -25 M126 208 q-1 -18 6 -26 M144 202 q-0 -19 8 -27 M164 197 q0 -20 10 -29 M183 194 q1 -21 11 -30 M203 193 q2 -22 13 -31 M223 193 q2 -22 15 -32 M243 194 q3 -21 17 -30 M262 197 q3 -20 19 -29 M280 202 q4 -20 21 -28 M297 208 q4 -19 23 -27 M314 216 q5 -18 25 -25 M328 226 q6 -17 27 -24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"></path><path d="M114 295 l-2 9 M136 300 l-1 9 M159 304 l-0 9 M183 306 l1 9 M207 306 l1 9 M231 303 l2 9 M255 299 l3 9 M277 293 l3 9 M299 285 l4 9 M319 275 l5 9" fill="none" stroke="#2d2b29" stroke-width="1.2" stroke-linecap="round"></path></svg></div></div>
+</div>
+</div>
+</sc-if>
+<div class="mural rv"><sc-for list="{{mural.drawing}}" as="g" hint-placeholder-count="8"><div class="ph" style="{{g.st}}">{{g.t}}</div></sc-for></div>
+<div class="acts rv">
+<sc-if value="{{s.drawingGallery.show}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-more">Ver más obras</button></sc-if>
+<sc-if value="{{s.drawingQuote.show}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-big" onClick="{{qOpen.drawing.toggle}}" aria-expanded="{{qOpen.drawing.a}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>{{qOpen.drawing.t}}</button></sc-if>
+</div>
+<sc-if value="{{s.drawingQuote.show}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{qOpen.drawing.on}}" hint-placeholder-val="{{ false }}"><sc-for list="{{q_drawing}}" as="q" hint-placeholder-count="1">
+<div class="quote rv">
+<div class="q-head"><div style="display: flex; flex-direction: column; gap: 6px"><span class="dt" style="font-size: 26px; line-height: 1.1">{{q.title}}</span><span style="font-size: 14px; color: var(--mu)">{{q.sub}}</span></div></div>
+<div class="q-steps"><sc-for list="{{q.tabs}}" as="tb" hint-placeholder-count="5"><span style="{{tb.st}}"><b style="{{tb.dot}}">{{tb.n}}</b>{{tb.t}}</span></sc-for></div>
+<div class="q-bar"><span style="{{q.barFill}}"></span></div>
+<div class="q-work">
+<div class="q-left"><div class="q-stage"><div class="dpv">
+<svg viewBox="0 0 220 260" class="dsvg" role="img" aria-label="Vista previa del dibujo">
+<rect x="{{dp.px}}" y="{{dp.py}}" width="{{dp.pw}}" height="{{dp.ph}}" fill="{{dp.paper}}" stroke="{{dp.edge}}" stroke-dasharray="{{dp.dash}}" stroke-width="1.2" rx="2"></rect>
+<sc-if value="{{dp.empty}}" hint-placeholder-val="{{ false }}"><text x="110" y="134" text-anchor="middle" font-size="10" fill="var(--mu)" font-family="var(--fb)">Tu dibujo aparecerá aquí</text></sc-if>
+<sc-for list="{{dp.bg}}" as="bg" hint-placeholder-count="0"><path d="{{bg.d}}" fill="{{bg.fill}}"></path></sc-for>
+<sc-for list="{{dp.objs}}" as="ob" hint-placeholder-count="0"><g transform="{{ob.tf}}"><g class="dfig"><path d="{{ob.d}}" fill="{{ob.fill}}" stroke="{{ob.stroke}}" stroke-width="{{ob.sw}}" stroke-linejoin="round"></path></g></g></sc-for>
+<sc-for list="{{dp.figs}}" as="fg" hint-placeholder-count="2"><g transform="{{fg.tf}}"><g class="dfig"><path d="{{fg.d}}" fill="{{fg.fill}}" stroke="{{fg.stroke}}" stroke-width="{{fg.sw}}" stroke-linejoin="round" stroke-linecap="round"></path></g></g></sc-for>
+<sc-if value="{{dp.hasFmt}}" hint-placeholder-val="{{ false }}"><text x="110" y="252" text-anchor="middle" font-size="9" fill="var(--mu)" font-family="var(--fb)">{{dp.fmt}}</text></sc-if>
+</svg>
+</div></div>
+<sc-if value="{{q.showSlots}}" hint-placeholder-val="{{ true }}"><div class="q-slots"><span class="q-lab" style="margin: 0">Tu selección</span><div class="q-slotgrid"><sc-for list="{{q.slots}}" as="sl" hint-placeholder-count="4"><span style="{{sl.st}}"><span style="opacity: .55; font-size: 10px; letter-spacing: .06em; text-transform: uppercase">{{sl.k}}</span>{{sl.v}}</span></sc-for></div></div></sc-if></div>
+<div class="q-main">
+<sc-if value="{{q.isPick}}" hint-placeholder-val="{{ true }}"><div class="q-panel">
+<span class="dt" style="font-size: 22px; line-height: 1.15">{{q.ask}}</span><span style="font-size: 13px; color: var(--mu)">{{q.hint}}</span>
+<div class="q-opts"><sc-for list="{{q.opts}}" as="op" hint-placeholder-count="4"><button type="button" aria-pressed="{{op.on}}" onClick="{{op.pick}}" style="{{op.st}}"><span style="{{op.sw}}"></span><span style="font: 600 15px/1.25 var(--fb)">{{op.t}}</span><span style="font-size: 12px; line-height: 1.35; opacity: .75">{{op.d}}</span></button></sc-for></div>
+</div></sc-if>
+<sc-if value="{{q.isBody}}" hint-placeholder-val="{{ false }}"><div class="q-panel">
+<span class="dt" style="font-size: 22px; line-height: 1.15">Pruébalo sobre el cuerpo</span><span style="font-size: 13px; color: var(--mu)">Elige un diseño y colócalo donde quieras; también puedes tocar una zona</span>
+<span class="q-lab">Diseño base</span>
+<div class="seg"><sc-for list="{{body.assets}}" as="as" hint-placeholder-count="5"><button type="button" aria-pressed="{{as.on}}" onClick="{{as.pick}}" style="{{as.st}}"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><path d="{{as.d}}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{as.t}}</button></sc-for></div>
+<span class="q-lab">Zona</span>
+<div class="seg"><sc-for list="{{body.zones}}" as="zn" hint-placeholder-count="6"><button type="button" aria-pressed="{{zn.on}}" onClick="{{zn.pick}}" style="{{zn.st}}">{{zn.t}}</button></sc-for></div>
+<span class="q-lab">Tamaño</span>
+<div class="q-size"><button type="button" class="q-apply" onClick="{{body.minus}}" aria-label="Más pequeño">−</button><div class="q-meter"><span style="{{body.meter}}"></span></div><button type="button" class="q-apply" onClick="{{body.plus}}" aria-label="Más grande">+</button><span class="dt" style="font-size: 26px; min-width: 76px; text-align: right">{{body.cm}} cm</span></div>
+</div></sc-if>
+<sc-if value="{{q.isScene}}" hint-placeholder-val="{{ false }}"><div class="q-panel">
+<span class="dt" style="font-size: 22px; line-height: 1.15">¿Dónde están?</span>
+<span class="q-lab">Fondo</span>
+<div class="hrow"><sc-for list="{{q.scenes}}" as="sc" hint-placeholder-count="5"><button type="button" aria-pressed="{{sc.on}}" onClick="{{sc.pick}}" style="{{sc.st}}">{{sc.t}}</button></sc-for></div>
+<span class="q-lab">Objetos en la escena</span>
+<div class="hrow"><sc-for list="{{q.objs}}" as="ob" hint-placeholder-count="4"><button type="button" aria-pressed="{{ob.on}}" onClick="{{ob.pick}}" style="{{ob.st}}">{{ob.t}}</button></sc-for></div>
+<span style="font-size: 12px; color: var(--mu)">Puedes describir más detalles del fondo en el siguiente paso</span>
+</div></sc-if>
+<sc-if value="{{q.isSubj}}" hint-placeholder-val="{{ false }}"><div class="q-panel">
+<span class="dt" style="font-size: 22px; line-height: 1.15">¿Quién aparece?</span>
+<div class="q-subj"><sc-for list="{{q.subj}}" as="sj" hint-placeholder-count="3"><div class="q-subrow"><span style="font: 600 15px/1.2 var(--fb); flex: 1">{{sj.t}}</span><button type="button" class="q-apply" onClick="{{sj.minus}}" aria-label="Quitar">−</button><span class="dt" style="font-size: 22px; min-width: 26px; text-align: center">{{sj.n}}</span><button type="button" class="q-apply" onClick="{{sj.plus}}" aria-label="Agregar">+</button></div></sc-for></div>
+</div></sc-if>
+<sc-if value="{{q.isDetails}}" hint-placeholder-val="{{ false }}"><div class="q-panel">
+<span class="dt" style="font-size: 22px; line-height: 1.15">Cuéntanos un poco más</span><span style="font-size: 13px; color: var(--mu)">Opcional</span>
+<div class="q-fields"><sc-for list="{{q.fields}}" as="fq" hint-placeholder-count="2"><div class="q-field"><span style="font-size: 12px; color: var(--mu)">{{fq.t}}</span><span class="bar" style="width: 60%"></span></div></sc-for></div>
+</div></sc-if>
+<sc-if value="{{q.isSum}}" hint-placeholder-val="{{ false }}"><div class="q-panel q-sumgrid">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span class="dt" style="font-size: 22px; line-height: 1.15">Tu propuesta</span>
+<span class="q-pl" style="font-size: 12px; color: var(--mu)">Precio estimado</span>
+<span class="dt q-range">{{q.range}}</span>
+<span class="q-hint2" style="font-size: 13px; color: var(--mu); line-height: 1.45">Es un rango aproximado. El precio final lo define el artista en la valoración y queda dentro de este rango.</span>
+</div>
+<div class="q-sum">
+<button type="button" class="q-cpbtn" onClick="{{q.toggleCp}}" aria-expanded="{{q.cpOpenA}}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="7.5" cy="8.5" r="1.5" fill="currentColor"></circle></svg><span style="flex: 1; text-align: left">{{q.cpBtnT}}</span><span style="{{q.cpChev}}">⌄</span></button>
+<sc-if value="{{q.cpOpen}}" hint-placeholder-val="{{ false }}"><div class="q-cplist"><sc-for list="{{q.coupons}}" as="cp" hint-placeholder-count="3"><div class="cp-row" style="{{cp.row}}"><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1"><span style="font: 600 14px/1.3 var(--fb)">{{cp.name}} · −{{cp.pct}}%</span><span class="cp-cond" style="font-size: 12px; opacity: .75">{{cp.cond}}</span></div><button type="button" class="q-apply" onClick="{{cp.toggle}}" style="{{cp.btn}}">{{cp.btnT}}</button></div></sc-for><span class="cp-note" style="font-size: 11px; color: var(--mu)">Puedes usar hasta 2 cupones por propuesta</span></div></sc-if>
+<div class="q-code"><span style="{{q.codeBox}}">{{q.codeTxt}}</span><button type="button" class="q-apply" onClick="{{q.toggle}}">{{q.codeBtn}}</button></div>
+<div class="q-lines">
+<div class="q-line"><span>Precio estimado</span><span>{{q.range}}</span></div>
+<sc-for list="{{q.disc}}" as="dc" hint-placeholder-count="1"><div class="q-line"><span>{{dc.t}}</span><span>−{{dc.pct}}%</span></div></sc-for>
+<div class="q-line q-total"><span>Tu precio estimado</span><span>{{q.rangeDisc}}</span></div>
+<span class="q-dnote" style="font-size: 12px; color: var(--mu); line-height: 1.4">{{q.discNote}}</span>
+</div>
+<button type="button" class="btn" onClick="{{q.submit}}" style="background: var(--ac); color: var(--on); gap: 10px; border: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M9.2 8.2c-.4 0-.9.5-.9 1.3 0 2.6 3.6 6.2 6.2 6.2.8 0 1.3-.5 1.3-.9l-.2-1-1.8-.8-.9.9c-1.1-.5-2.1-1.5-2.6-2.6l.9-.9-.8-1.8z" fill="currentColor"></path></svg>Enviar propuesta</button>
+</div>
+</div></sc-if>
+<sc-if value="{{q.isDone}}" hint-placeholder-val="{{ false }}"><div class="q-panel q-done">
+<span class="q-ok"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<span class="dt" style="font-size: 26px; line-height: 1.1">¡Propuesta enviada!</span>
+<span style="font-size: 14px; color: var(--mu)">El artista la revisa y te escribe por WhatsApp para la valoración · folio {{q.folio}}</span>
+<div class="q-trace"><sc-for list="{{trace}}" as="tr" hint-placeholder-count="5"><span style="{{tr.st}}">{{tr.t}}</span></sc-for></div>
+<button type="button" class="q-apply" onClick="{{q.reset}}" style="align-self: center">Nueva cotización</button>
+</div></sc-if>
+<sc-if value="{{q.showNav}}" hint-placeholder-val="{{ true }}"><div class="q-nav"><button type="button" class="q-apply" onClick="{{q.back}}" style="{{q.backSt}}">Atrás</button><button type="button" class="btn" onClick="{{q.next}}" style="{{q.nextSt}}">{{q.nextT}}</button></div></sc-if>
+</div>
+</div>
+</div>
+</sc-for></sc-if>
+</sc-if>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{s.merch.show}}" hint-placeholder-val="{{ true }}">
+<section style="{{s.merch.box}}">
+<div class="sec" style="border-top: 1px solid var(--ln)">
+<div class="sec-head rv">
+<span class="badge">{{s.merch.num}}</span>
+<span class="dt sec-title">Impresión personalizada</span>
+<span style="font-size: 14px; color: var(--mu)">Tazas, playeras, termos y más, con tu diseño o con una obra de RM21</span>
+</div>
+<div class="sec-body">
+<sc-if value="{{s.merchCatalog.show}}" hint-placeholder-val="{{ true }}">
+<div class="mural rv"><sc-for list="{{mural.merch}}" as="g" hint-placeholder-count="8"><div class="ph" style="{{g.st}}">{{g.t}}</div></sc-for></div>
+</sc-if>
+<div class="acts rv">
+<sc-if value="{{s.merchGallery.show}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-more">Ver más obras</button></sc-if>
+<sc-if value="{{s.merchQuote.show}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-big" onClick="{{qOpen.merch.toggle}}" aria-expanded="{{qOpen.merch.a}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>{{qOpen.merch.t}}</button></sc-if>
+</div>
+<sc-if value="{{s.merchQuote.show}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{qOpen.merch.on}}" hint-placeholder-val="{{ false }}"><sc-for list="{{q_merch}}" as="q" hint-placeholder-count="1">
+<div class="quote rv">
+<div class="q-head"><div style="display: flex; flex-direction: column; gap: 6px"><span class="dt" style="font-size: 26px; line-height: 1.1">{{q.title}}</span><span style="font-size: 14px; color: var(--mu)">{{q.sub}}</span></div></div>
+<div class="q-steps"><sc-for list="{{q.tabs}}" as="tb" hint-placeholder-count="5"><span style="{{tb.st}}"><b style="{{tb.dot}}">{{tb.n}}</b>{{tb.t}}</span></sc-for></div>
+<div class="q-bar"><span style="{{q.barFill}}"></span></div>
+<div class="q-work">
+<div class="q-left"><div class="q-stage"><div class="m3">
+<div class="m3-tools"><button type="button" class="m3-pose" onClick="{{m3M.reset}}" aria-label="Reiniciar vista" title="Reiniciar vista"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button type="button" class="m3-pose" onClick="{{m3M.clear}}" aria-label="Quitar diseño y reiniciar" title="Quitar diseño y reiniciar"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10.5 10.5v5M13.5 10.5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
+<canvas class="m3c" data-m="M" role="img" aria-label="Modelo 3D: arrastra para girar, rueda o pellizco para acercar"></canvas>
+<sc-if value="{{m3M.hidden}}" hint-placeholder-val="{{ false }}"><span class="m3-note">El diseño quedó del otro lado: gira el modelo</span></sc-if><sc-if value="{{m3M.empty}}" hint-placeholder-val="{{ false }}"><span class="m3-note">Toca el modelo para colocar el diseño</span></sc-if>
+</div></div>
+<sc-if value="{{q.showSlots}}" hint-placeholder-val="{{ true }}"><div class="q-slots"><span class="q-lab" style="margin: 0">Tu selección</span><div class="q-slotgrid"><sc-for list="{{q.slots}}" as="sl" hint-placeholder-count="4"><span style="{{sl.st}}"><span style="opacity: .55; font-size: 10px; letter-spacing: .06em; text-transform: uppercase">{{sl.k}}</span>{{sl.v}}</span></sc-for></div></div></sc-if></div>
+<div class="q-main">
+<sc-if value="{{q.isPick}}" hint-placeholder-val="{{ true }}"><div class="q-panel">
+<span class="dt" style="font-size: 22px; line-height: 1.15">{{q.ask}}</span><span style="font-size: 13px; color: var(--mu)">{{q.hint}}</span>
+<div class="q-opts"><sc-for list="{{q.opts}}" as="op" hint-placeholder-count="4"><button type="button" aria-pressed="{{op.on}}" onClick="{{op.pick}}" style="{{op.st}}"><span style="{{op.sw}}"></span><span style="font: 600 15px/1.25 var(--fb)">{{op.t}}</span><span style="font-size: 12px; line-height: 1.35; opacity: .75">{{op.d}}</span></button></sc-for></div>
+</div></sc-if>
+<sc-if value="{{q.isBody}}" hint-placeholder-val="{{ false }}"><div class="q-panel">
+<span class="dt" style="font-size: 22px; line-height: 1.15">Pruébalo sobre el cuerpo</span><span style="font-size: 13px; color: var(--mu)">Elige un diseño y colócalo donde quieras; también puedes tocar una zona</span>
+<span class="q-lab">Diseño base</span>
+<div class="seg"><sc-for list="{{body.assets}}" as="as" hint-placeholder-count="5"><button type="button" aria-pressed="{{as.on}}" onClick="{{as.pick}}" style="{{as.st}}"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><path d="{{as.d}}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{as.t}}</button></sc-for></div>
+<span class="q-lab">Zona</span>
+<div class="seg"><sc-for list="{{body.zones}}" as="zn" hint-placeholder-count="6"><button type="button" aria-pressed="{{zn.on}}" onClick="{{zn.pick}}" style="{{zn.st}}">{{zn.t}}</button></sc-for></div>
+<span class="q-lab">Tamaño</span>
+<div class="q-size"><button type="button" class="q-apply" onClick="{{body.minus}}" aria-label="Más pequeño">−</button><div class="q-meter"><span style="{{body.meter}}"></span></div><button type="button" class="q-apply" onClick="{{body.plus}}" aria-label="Más grande">+</button><span class="dt" style="font-size: 26px; min-width: 76px; text-align: right">{{body.cm}} cm</span></div>
+</div></sc-if>
+<sc-if value="{{q.isScene}}" hint-placeholder-val="{{ false }}"><div class="q-panel">
+<span class="dt" style="font-size: 22px; line-height: 1.15">¿Dónde están?</span>
+<span class="q-lab">Fondo</span>
+<div class="hrow"><sc-for list="{{q.scenes}}" as="sc" hint-placeholder-count="5"><button type="button" aria-pressed="{{sc.on}}" onClick="{{sc.pick}}" style="{{sc.st}}">{{sc.t}}</button></sc-for></div>
+<span class="q-lab">Objetos en la escena</span>
+<div class="hrow"><sc-for list="{{q.objs}}" as="ob" hint-placeholder-count="4"><button type="button" aria-pressed="{{ob.on}}" onClick="{{ob.pick}}" style="{{ob.st}}">{{ob.t}}</button></sc-for></div>
+<span style="font-size: 12px; color: var(--mu)">Puedes describir más detalles del fondo en el siguiente paso</span>
+</div></sc-if>
+<sc-if value="{{q.isSubj}}" hint-placeholder-val="{{ false }}"><div class="q-panel">
+<span class="dt" style="font-size: 22px; line-height: 1.15">¿Quién aparece?</span>
+<div class="q-subj"><sc-for list="{{q.subj}}" as="sj" hint-placeholder-count="3"><div class="q-subrow"><span style="font: 600 15px/1.2 var(--fb); flex: 1">{{sj.t}}</span><button type="button" class="q-apply" onClick="{{sj.minus}}" aria-label="Quitar">−</button><span class="dt" style="font-size: 22px; min-width: 26px; text-align: center">{{sj.n}}</span><button type="button" class="q-apply" onClick="{{sj.plus}}" aria-label="Agregar">+</button></div></sc-for></div>
+</div></sc-if>
+<sc-if value="{{q.isDetails}}" hint-placeholder-val="{{ false }}"><div class="q-panel">
+<span class="dt" style="font-size: 22px; line-height: 1.15">Cuéntanos un poco más</span><span style="font-size: 13px; color: var(--mu)">Opcional</span>
+<div class="q-fields"><sc-for list="{{q.fields}}" as="fq" hint-placeholder-count="2"><div class="q-field"><span style="font-size: 12px; color: var(--mu)">{{fq.t}}</span><span class="bar" style="width: 60%"></span></div></sc-for></div>
+</div></sc-if>
+<sc-if value="{{q.isSum}}" hint-placeholder-val="{{ false }}"><div class="q-panel q-sumgrid">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span class="dt" style="font-size: 22px; line-height: 1.15">Tu propuesta</span>
+<span class="q-pl" style="font-size: 12px; color: var(--mu)">Precio estimado</span>
+<span class="dt q-range">{{q.range}}</span>
+<span class="q-hint2" style="font-size: 13px; color: var(--mu); line-height: 1.45">Es un rango aproximado. El precio final lo define el artista en la valoración y queda dentro de este rango.</span>
+</div>
+<div class="q-sum">
+<button type="button" class="q-cpbtn" onClick="{{q.toggleCp}}" aria-expanded="{{q.cpOpenA}}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="7.5" cy="8.5" r="1.5" fill="currentColor"></circle></svg><span style="flex: 1; text-align: left">{{q.cpBtnT}}</span><span style="{{q.cpChev}}">⌄</span></button>
+<sc-if value="{{q.cpOpen}}" hint-placeholder-val="{{ false }}"><div class="q-cplist"><sc-for list="{{q.coupons}}" as="cp" hint-placeholder-count="3"><div class="cp-row" style="{{cp.row}}"><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1"><span style="font: 600 14px/1.3 var(--fb)">{{cp.name}} · −{{cp.pct}}%</span><span class="cp-cond" style="font-size: 12px; opacity: .75">{{cp.cond}}</span></div><button type="button" class="q-apply" onClick="{{cp.toggle}}" style="{{cp.btn}}">{{cp.btnT}}</button></div></sc-for><span class="cp-note" style="font-size: 11px; color: var(--mu)">Puedes usar hasta 2 cupones por propuesta</span></div></sc-if>
+<div class="q-code"><span style="{{q.codeBox}}">{{q.codeTxt}}</span><button type="button" class="q-apply" onClick="{{q.toggle}}">{{q.codeBtn}}</button></div>
+<div class="q-lines">
+<div class="q-line"><span>Precio estimado</span><span>{{q.range}}</span></div>
+<sc-for list="{{q.disc}}" as="dc" hint-placeholder-count="1"><div class="q-line"><span>{{dc.t}}</span><span>−{{dc.pct}}%</span></div></sc-for>
+<div class="q-line q-total"><span>Tu precio estimado</span><span>{{q.rangeDisc}}</span></div>
+<span class="q-dnote" style="font-size: 12px; color: var(--mu); line-height: 1.4">{{q.discNote}}</span>
+</div>
+<button type="button" class="btn" onClick="{{q.submit}}" style="background: var(--ac); color: var(--on); gap: 10px; border: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M9.2 8.2c-.4 0-.9.5-.9 1.3 0 2.6 3.6 6.2 6.2 6.2.8 0 1.3-.5 1.3-.9l-.2-1-1.8-.8-.9.9c-1.1-.5-2.1-1.5-2.6-2.6l.9-.9-.8-1.8z" fill="currentColor"></path></svg>Enviar propuesta</button>
+</div>
+</div></sc-if>
+<sc-if value="{{q.isDone}}" hint-placeholder-val="{{ false }}"><div class="q-panel q-done">
+<span class="q-ok"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<span class="dt" style="font-size: 26px; line-height: 1.1">¡Propuesta enviada!</span>
+<span style="font-size: 14px; color: var(--mu)">El artista la revisa y te escribe por WhatsApp para la valoración · folio {{q.folio}}</span>
+<div class="q-trace"><sc-for list="{{trace}}" as="tr" hint-placeholder-count="5"><span style="{{tr.st}}">{{tr.t}}</span></sc-for></div>
+<button type="button" class="q-apply" onClick="{{q.reset}}" style="align-self: center">Nueva cotización</button>
+</div></sc-if>
+<sc-if value="{{q.showNav}}" hint-placeholder-val="{{ true }}"><div class="q-nav"><button type="button" class="q-apply" onClick="{{q.back}}" style="{{q.backSt}}">Atrás</button><button type="button" class="btn" onClick="{{q.next}}" style="{{q.nextSt}}">{{q.nextT}}</button></div></sc-if>
+</div>
+</div>
+</div>
+</sc-for></sc-if>
+</sc-if>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{s.about.show}}" hint-placeholder-val="{{ true }}">
+<section style="{{s.about.box}}">
+<div class="sec" style="background: var(--sf)">
+<div class="sec-head rv"><span class="badge">{{s.about.num}}</span><span class="dt sec-title">Sobre Reyes</span></div>
+<div class="sec-body">
+<div class="row rv" style="align-items: center">
+<div class="ph" style="flex: 1 1 200px; aspect-ratio: 1 / 1; max-width: 300px; background: var(--bg)">Reyes en el estudio</div>
+<div style="flex: 1.5 1 240px; display: flex; flex-direction: column; gap: 10px">
+<div class="bar" style="width: 100%; background: var(--bg)"></div><div class="bar" style="width: 92%; background: var(--bg)"></div><div class="bar" style="width: 64%; background: var(--bg)"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{s.process.show}}" hint-placeholder-val="{{ true }}">
+<section style="{{s.process.box}}">
+<div class="sec">
+<div class="sec-head rv"><span class="badge">{{s.process.num}}</span><span class="dt sec-title">De la idea a tus manos</span><span style="font-size: 14px; color: var(--mu)">El mismo camino para tatuaje, dibujo e impresión: cada solicitud lleva un folio de principio a fin</span></div>
+<div class="sec-body">
+<div class="proc rv">
+<span class="runner"></span><div class="track"><span class="pl2"></span></div>
+<div class="steps">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="5">
+<div class="step">
+<span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="{{st.d}}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="dt" style="font-size: 22px; line-height: 1.1">{{st.t}}</span><span style="font-size: 13px; line-height: 1.4; color: var(--mu)">{{st.x}}</span></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{s.reviews.show}}" hint-placeholder-val="{{ true }}">
+<section style="{{s.reviews.box}}">
+<div class="sec">
+<div class="sec-head rv"><span class="badge">{{s.reviews.num}}</span><span class="dt sec-title">Lo que dicen sus clientes</span><span style="font-size: 14px; color: var(--mu)">Reseñas reales que avanzan solas</span></div>
+<div class="sec-body">
+<div class="rv" style="width: 100%; display: flex; flex-direction: column; gap: 14px">
+<div class="rvtrack">
+<sc-for list="{{reviewCards}}" as="rc" hint-placeholder-count="6">
+<div class="rvc"><span class="dt" style="font-size: 52px; line-height: .6; color: var(--ac)">“</span><div class="bar" style="width: 100%"></div><div class="bar" style="width: 88%"></div><div class="bar" style="width: 60%"></div><div style="display: flex; align-items: center; gap: 10px; margin-top: 8px"><span class="ph" style="width: 40px; height: 40px; border-radius: 50%; padding: 0"></span><span style="font-size: 14px">{{rc.t}}</span></div></div>
+</sc-for>
+</div>
+<div class="rv-arrows"><button type="button" class="arrowb" onClick="{{revPrev}}" aria-label="Reseña anterior"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></button><button type="button" class="arrowb" onClick="{{revNext}}" aria-label="Reseña siguiente"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></button></div>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{s.faq.show}}" hint-placeholder-val="{{ true }}">
+<section style="{{s.faq.box}}">
+<div class="sec">
+<div class="sec-head rv"><span class="badge">{{s.faq.num}}</span><span class="dt sec-title">Preguntas frecuentes</span></div>
+<div class="sec-body">
+<div class="rv" style="display: flex; flex-direction: column; width: 100%; text-align: left">
+<sc-for list="{{faqs}}" as="q" hint-placeholder-count="5">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 16px 0; border-top: 1px solid var(--ln); font-size: 15px"><span>{{q.t}}</span><span style="color: var(--mu)">+</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{s.contact.show}}" hint-placeholder-val="{{ true }}">
+<section style="{{s.contact.box}}">
+<div class="sec" style="background: var(--ink); color: var(--bg)">
+<div class="sec-head rv"><span class="badge">{{s.contact.num}}</span><span class="dt sec-title">Agenda tu cita</span><span style="font-size: 15px; opacity: .75">La primera cita es una valoración sin costo. Te confirmamos fecha por WhatsApp.</span></div>
+<div class="sec-body">
+<div class="ct rv">
+<sc-if value="{{s.contactForm.show}}" hint-placeholder-val="{{ true }}">
+<div class="ct-q"><span class="ct-l">¿Qué te gustaría?</span><div class="ct-chips" role="radiogroup" aria-label="Servicio"><sc-for list="{{ctChips}}" as="c" hint-placeholder-count="3"><button type="button" role="radio" class="ct-chip" aria-checked="{{c.on}}" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div></div>
+<div class="ct-fields"><div class="ct-f">Tu nombre</div><div class="ct-f ct-idea">Cuéntanos tu idea: {{ctHint}}</div>
+<label class="ct-date"><span class="ct-dl">{{ctDate.l}}</span><span class="ct-di"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg><input type="date" class="ct-in" aria-label="{{ctDate.l}}"></span><sc-if value="{{ctDate.tat}}" hint-placeholder-val="{{ false }}"><span class="ct-dn">La fecha se confirma según la disponibilidad del estudio.</span></sc-if></label>
+<sc-if value="{{ctDate.del}}" hint-placeholder-val="{{ true }}"><div class="ct-q"><span class="ct-l">¿Cómo lo recibes?</span><div class="ct-chips" role="radiogroup" aria-label="Entrega"><sc-for list="{{ctDel}}" as="c" hint-placeholder-count="4"><button type="button" role="radio" class="ct-chip ct-sm" aria-checked="{{c.on}}" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div></div></sc-if>
+<sc-if value="{{ctDate.tat}}" hint-placeholder-val="{{ false }}"><span class="ct-dn">El tatuaje se realiza en el estudio.</span></sc-if>
+</div>
+</sc-if>
+<div class="ct-go"><span class="btn ct-btn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M9 8.5c0 3.2 2.3 6 5.5 6.5l1-1.5-1.8-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-1.8z" fill="currentColor"></path></svg>Agendar por WhatsApp</span></div>
+<sc-if value="{{s.contactPlace.show}}" hint-placeholder-val="{{ true }}"><div class="ct-map">
+<svg class="ct-mapsvg" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="220" fill="#e8e4dc"></rect><path d="M0 60 C80 70 140 40 220 58 S360 90 400 80" stroke="#fff" stroke-width="14" fill="none"></path><path d="M0 160 L400 140" stroke="#fff" stroke-width="10" fill="none"></path><path d="M120 0 L150 220 M270 0 L250 220 M330 0 L350 220 M40 0 L60 220" stroke="#fff" stroke-width="7" fill="none"></path><path d="M0 110 L400 104" stroke="#f3d27a" stroke-width="9" fill="none"></path><rect x="160" y="68" width="80" height="30" rx="3" fill="#cfe3c4"></rect><rect x="272" y="114" width="54" height="24" rx="3" fill="#d6d2c9"></rect><rect x="66" y="116" width="48" height="36" rx="3" fill="#d6d2c9"></rect><circle cx="205" cy="96" r="22" fill="#c9a84c" opacity=".18"></circle><path d="M205 100s-15-13.5-15-25a15 15 0 0 1 30 0c0 11.5-15 25-15 25z" fill="#d1453b" stroke="#8f2a23" stroke-width="1.5"></path><circle cx="205" cy="75" r="5.5" fill="#fff"></circle></svg>
+<div class="ct-mapbar"><span><strong>RM21 Art &amp; Design</strong><small>Horario por confirmar con el estudio</small></span><a class="ct-maplink" href="https://maps.app.goo.gl/nDBkqFbCpZbm6hZw7" target="_blank" rel="noopener">Cómo llegar</a></div>
+</div></sc-if>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{s.blog.show}}" hint-placeholder-val="{{ false }}"><section style="{{s.blog.box}}"><div style="padding: 28px; display: flex; flex-direction: column; gap: 10px"><span class="badge">{{s.blog.num}}</span><div class="ph" style="height: 120px">Blog y noticias</div></div></section></sc-if>
+
+<sc-if value="{{s.footer.show}}" hint-placeholder-val="{{ true }}">
+<footer style="{{s.footer.box}}">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px; font-size: 13px; color: var(--mu); border-top: 1px solid var(--ln)">
+<span style="display: flex; align-items: center; gap: 10px"><span class="badge">{{s.footer.num}}</span><span class="dt" style="font-size: 18px; color: var(--ink)">RM21 Art &amp; Design</span></span>
+<span style="display: flex; gap: 8px"><span class="icob" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle><circle cx="16.8" cy="7.2" r="1" fill="currentColor"></circle></svg></span><span class="icob" title="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M9.2 8.2c-.4 0-.9.5-.9 1.3 0 2.6 3.6 6.2 6.2 6.2.8 0 1.3-.5 1.3-.9l-.2-1-1.8-.8-.9.9c-1.1-.5-2.1-1.5-2.6-2.6l.9-.9-.8-1.8z" fill="currentColor"></path></svg></span></span>
+</div>
+</footer>
+</sc-if>
+<div style="height: 10px"></div>
+</div></div></div></template>
+<div id="app"></div>
+<script src="runtime.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
