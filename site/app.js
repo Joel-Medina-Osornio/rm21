@@ -22,7 +22,7 @@ const PALS = [
   ['Medianoche y cobre', 'Azul muy oscuro con cobre envejecido', '#0f141c', '#1e2632', '#ebe7e1', '#a3a8b0', '#c27a4a', '#0f141c']
 ];
 const DESIGN_WORKS = 'works', MERCH_DESIGN_STEP = 3, ISO_DATE_LEN = 10, MS_PER_MIN = 60000;
-const MERCH_OWN = 0, MERCH_WORK = 1, MERCH_CUSTOM = 2, TATTOO_STYLE_STEP = 0, TATTOO_COLOR = 3, SINGLE = 1, SUBJECT_ONE = 1, TEXTS_MIN = 1;
+const MERCH_OWN = 0, MERCH_CUSTOM = 2, TATTOO_STYLE_STEP = 0, TATTOO_COLOR = 3, SINGLE = 1, SUBJECT_ONE = 1, TEXTS_MIN = 1;
 const UPLOADS_MAX = 10, FIELD_COLS = 2, MID_DOT = ' · ', TINT_NONE = 'none', TINT_GRAY = '#3a3936', BLUR_REF = 'url(#dblur)', UP_TO = 'hasta ' + UPLOADS_MAX;
 const pickedIn = (step, opts) => (c) => opts.indexOf(c.sel[step]) >= 0;
 const oneSubject = (c) => c.subjects <= SUBJECT_ONE, manySubjects = (c) => c.subjects > SUBJECT_ONE;
@@ -45,16 +45,16 @@ const QUOTES = {
       ['Color', '¿De qué color?', '', [['Blanco', '', 1, 1], ['Negro', '', 1.05, 1.08], ['Arena', '', 1.05, 1.08], ['Gris', '', 1.03, 1.05], ['Termocromático', 'Cambia de color con el calor', 1.25, 1.35], ['Fluorescente', 'Neón, brilla con luz negra', 1.15, 1.25]]],
       ['Cantidad', '¿Cuántas piezas?', 'El precio por pieza baja con el volumen', [['1 a 5', '', 1, 1], ['6 a 20', '', 0.88, 0.92], ['21 a 50', '', 0.78, 0.84], ['Más de 50', '', 0.7, 0.76]]],
       ['Diseño', '¿De dónde sale el diseño?', 'En el siguiente paso subes tus fotos o nos cuentas la idea', [['Tengo mi diseño', 'Subes ' + UP_TO + ' fotos o logos', 1, 1], ['Obra de RM21', 'Del portafolio del artista', 1.15, 1.25, DESIGN_WORKS], ['Diseño a medida', 'El artista lo crea con tus referencias', 1.4, 1.7]]]
-    ], fields: [['Detalles del pedido', 'text', 'Ej. 2 M y 1 G, texto en la espalda'],
-      ['Textos que van impresos', 'texts', 'Ej. «Campeones 2026» y el número 10', pickedIn(MERCH_DESIGN_STEP, [MERCH_OWN, MERCH_CUSTOM])],
+    ], fields: [['Textos que van impresos', 'texts', 'Ej. «Campeones 2026» y el número 10', pickedIn(MERCH_DESIGN_STEP, [MERCH_OWN, MERCH_CUSTOM])],
       ['Tus figuras' + MID_DOT + UP_TO + ' fotos o logos', 'files', '', pickedIn(MERCH_DESIGN_STEP, [MERCH_OWN])],
       ['Fotos de referencia' + MID_DOT + UP_TO, 'files', '', pickedIn(MERCH_DESIGN_STEP, [MERCH_CUSTOM])],
-      ['Carta abierta', 'area', 'Cómo acomodar tus figuras: collage, frente y espalda, tamaños', pickedIn(MERCH_DESIGN_STEP, [MERCH_OWN])],
       ['Cuéntanos la idea', 'area', 'Ej. playera de fútbol con mi nombre, el 10 y el escudo de mi equipo', pickedIn(MERCH_DESIGN_STEP, [MERCH_CUSTOM])],
-      ['Algo más que debamos saber', 'area', 'Ej. la obra al frente y en tamaño pequeño', pickedIn(MERCH_DESIGN_STEP, [MERCH_WORK])]] }
+      ['Detalles del pedido', 'area', 'Ej. 2 M y 1 G · figuras en collage al frente, texto en la espalda']] }
 };
 const FIELD = { TEXT: 'text', TEXTS: 'texts', AREA: 'area', DATE: 'date', FILE: 'file', FILES: 'files' };
 const TEXTS_MAX = 6, TEXTS_ADD = '+ Agregar otro texto', TEXTS_DROP = 'Quitar texto ', TEXTS_NTH = 'Texto ', TEXTS_SEP = ' / ';
+const PRINT_FONTS = [['Moderna', 'Helvetica, Arial, sans-serif'], ['Clásica', 'Georgia, "Times New Roman", serif'], ['Manuscrita', '"Brush Script MT", "Segoe Script", cursive'], ['Máquina', '"Courier New", Courier, monospace'], ['Impacto', 'Impact, "Arial Black", sans-serif']];
+const FONT_LAB = 'Fuente', FONT_PICK = 'Usar fuente ', FONT_KV = ' · fuente ';
 const TEXTS_MORE_PH = 'Otro texto, ej. «Familia López» en la espalda';
 const UPLOADS_ADD = 'Agregar fotos', UPLOADS_FULL = 'Llegaste al máximo', UPLOADS_OF = ' de ', UPLOADS_DROP = 'Quitar ', FILE_LIST_SEP = ', ';
 const FILE_ACCEPT = 'image/*,.pdf,.svg,.ai,.psd';
@@ -223,6 +223,32 @@ const decToParams = (p, P) => {
   if (p[11]) { const s = P[2] - p[2] >= 0 ? 1 : -1, sp = Math.max(-0.98, Math.min(0.98, (P[0] - p[1]) / ab[0])); let phi = Math.asin(sp) * 180 / Math.PI; if (s < 0) phi = 180 - phi; return { part: p[0], phi: Math.round(phi), y: Math.round(P[1]) }; }
   return { part: p[0], phi: Math.round(Math.atan2((P[0] - p[1]) / ab[0], (P[2] - p[2]) / ab[1]) * 180 / Math.PI), y: Math.round(P[1]) };
 };
+const DECAL_FACING = 0.06, PH_ART = 'M24 30H76V70H24Z M31 63L44 47L53 57L61 50L70 63 M62 41a4 4 0 1 0 0.1 0', PH_ALPHA = 0.45;
+const PRINT_ART_SHARE = 0.58, PRINT_GAP = 4, PRINT_TOP = -8, PRINT_BOTTOM = 108, PRINT_LINE_MAX = 24, PRINT_EM = 0.8, PRINT_W = 104, ART_BOX = 100, ART_STROKE = 1.9;
+const IMGS = new Map();
+const imgOf = (u, onLoad) => {
+  let im = IMGS.get(u);
+  if (!im) { im = new Image(); im.onload = onLoad; im.src = u; IMGS.set(u, im); }
+  return im.complete && im.naturalWidth ? im : null;
+};
+const printDecal = (g, c, lu) => {
+  const tx = c.texts || [], hasArt = !!(c.img || c.art), share = tx.length ? (hasArt ? PRINT_ART_SHARE : 0) : 1;
+  g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = c.ink; g.fillStyle = c.ink;
+  if (share > 0) {
+    g.save(); g.translate(ART_BOX / 2 * (1 - share), 0); g.scale(share, share);
+    if (c.img) { const w = c.img.naturalWidth, h = c.img.naturalHeight, f = ART_BOX / Math.max(w, h); g.drawImage(c.img, (ART_BOX - w * f) / 2, (ART_BOX - h * f) / 2, w * f, h * f); }
+    else { try { g.lineWidth = ART_STROKE * lu / share; if (!c.art) g.globalAlpha = PH_ALPHA; g.stroke(new Path2D(c.art || PH_ART)); } catch (e) { } }
+    g.restore();
+  }
+  if (!tx.length) return;
+  const top = share > 0 ? ART_BOX * share + PRINT_GAP : PRINT_TOP, lh = Math.min(PRINT_LINE_MAX, (PRINT_BOTTOM - top) / tx.length), y0 = (top + PRINT_BOTTOM - lh * tx.length) / 2;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  tx.forEach((t, i) => {
+    let fs = lh * PRINT_EM; g.font = '700 ' + fs + 'px ' + c.face;
+    const w = g.measureText(t).width; if (w > PRINT_W) { fs *= PRINT_W / w; g.font = '700 ' + fs + 'px ' + c.face; }
+    g.fillText(t, ART_BOX / 2, y0 + lh * (i + 0.5));
+  });
+};
 const m3draw = (cv, ctx3) => {
   const mdl = ctx3.mdl, st = ctx3.st, mesh = meshOf(mdl), V = viewOf(st, mesh);
   const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
@@ -239,7 +265,8 @@ const m3draw = (cv, ctx3) => {
   const items = [];
   mesh.faces.forEach((f) => { const nv = V.rotN(f.n); if (nv[2] <= 0.001) return; const vs = f.pts.map(V.rot); const z = vs.reduce((a, q) => a + q[2], 0) / vs.length; items.push({ f, vs, nv, z }); });
   let dinfo = null;
-  if (sf) { let zt = -1e9; items.forEach((it) => { if (it.f && it.f.p[0] === st.dec.part) { const zm2 = Math.max(...it.vs.map((q) => q[2])); if (zm2 > zt) zt = zm2; } }); if (zt < -1e8) zt = V.rot(sf.P)[2]; items.push({ decal: true, z: zt + 0.01 }); }
+  const dFlat = !!sf && (() => { const dp = mdl.parts.find((q) => q[0] === st.dec.part); return !dp || !!dp[11]; })();
+  if (sf && !(dFlat && V.rotN(sf.n)[2] <= DECAL_FACING)) { let zt = -1e9; items.forEach((it) => { if (it.f && it.f.p[0] === st.dec.part) { const zm2 = Math.max(...it.vs.map((q) => q[2])); if (zm2 > zt) zt = zm2; } }); if (zt < -1e8) zt = V.rot(sf.P)[2]; items.push({ decal: true, z: zt + 0.01 }); }
   items.sort((a, b) => a.z - b.z);
   const drawn = [];
   items.forEach((it) => {
@@ -262,7 +289,7 @@ const m3draw = (cv, ctx3) => {
         if (!flat) { g.beginPath(); g.rect(x0 - 0.7, -20, x1 - x0 + 1.4, 140); g.clip(); }
         const lu = 1 / Math.max(0.05, Math.hypot(A.c, A.d));
         g.beginPath(); g.arc(50, 50, 58, 0, Math.PI * 2); g.fillStyle = ctx3.ac + '14'; g.fill(); g.setLineDash([5 * lu, 4 * lu]); g.lineWidth = 1.1 * lu; g.strokeStyle = ctx3.ac; g.globalAlpha = 0.7; g.stroke(); g.globalAlpha = 1; g.setLineDash([]);
-        try { g.lineWidth = 1.9 * lu; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = ctx3.ink; g.stroke(new Path2D(ctx3.art)); } catch (e) { }
+        printDecal(g, ctx3, lu);
         g.restore();
       }
       const o = C.o, pu = C.pu, pv = C.pv;
@@ -519,7 +546,7 @@ class Component extends DCLogic {
         const key = cv.getAttribute('data-m'), c = this._m3 && this._m3[key]; if (!c) return;
         const fill = c.fill.indexOf('var(') === 0 ? gv(c.fill.slice(4, -1)) : c.fill, ink = c.ink.indexOf('var(') === 0 ? gv(c.ink.slice(4, -1)) : c.ink;
         const acc = gv('--ac'); const ac = /^#[0-9a-f]{6}$/i.test(acc) ? acc : '#c9a84c';
-        this._m3i[key] = m3draw(cv, { mdl: c.mdl, st: c.st, art: c.art, fill: fill || '#cccccc', ink: ink || '#111', ac, bg: gv('--bg') || '#000', font: gv('--fb') || 'sans-serif' });
+        this._m3i[key] = m3draw(cv, { mdl: c.mdl, st: c.st, art: c.art, texts: c.texts, face: c.face, img: c.img ? imgOf(c.img, () => this.m3paint()) : null, fill: fill || '#cccccc', ink: ink || '#111', ac, bg: gv('--bg') || '#000', font: gv('--fb') || 'sans-serif' });
       });
     } catch (e) { }
   }
@@ -714,12 +741,12 @@ class Component extends DCLogic {
     const m3s = S.m3 || {};
     const m3st = (mk) => { const v = m3s[mk] || M3DEF[mk]; return Object.assign({}, M3DEF[mk], v); };
     this._m3 = this._m3 || {};
-    const m3view = (K, mk, art, fill, ink) => {
+    const m3view = (K, mk, art, fill, ink, pr) => {
       const st = m3st(mk), mdl = mk === 'body' ? bodyModel(!!st.au, !!st.lo) : MODELS[mk], dec = st.dec;
       const set = (nx) => this.setState({ m3: Object.assign({}, m3s, { [mk]: Object.assign({}, st, nx) }) });
-      this._m3[K] = { mdl, st, sk: mk, art, fill, ink };
+      this._m3[K] = Object.assign({ mdl, st, sk: mk, art, fill, ink, texts: [], img: '', face: '' }, pr);
       let vis = false;
-      if (dec) { const sf = surf(mdl, dec); if (sf) { const V = viewOf(st, meshOf(mdl)); vis = V.rotN(sf.n)[2] > 0.06; } }
+      if (dec) { const sf = surf(mdl, dec); if (sf) { const V = viewOf(st, meshOf(mdl)); vis = V.rotN(sf.n)[2] > DECAL_FACING; } }
       const def = { th: M3DEF[mk].th, ph: 0, zm: 1 };
       return { mdl, st, set, cm: st.cm, show: vis, hidden: !!dec && !vis, empty: !dec,
         reset: () => set(def), clear: () => set(Object.assign({ dec: null }, def)) };
@@ -774,13 +801,17 @@ class Component extends DCLogic {
         if (cap === SINGLE) prev.forEach(revoke);
         setFiles(i, keep.concat(picked.slice(0, cap - keep.length).map((fl) => ({ n: fl.name, u: fl.type.indexOf(IMG_MIME) === 0 ? URL.createObjectURL(fl) : '' }))));
       };
-      const fctx = { sel, subjects: sjN };
+      const fctx = { sel, subjects: sjN }, fo = z.font == null ? 0 : z.font, prTexts = [];
+      let prImg = '';
       const fields = d.fields.reduce((acc, fd, i) => {
         if (fd[3] && !fd[3](fctx)) return acc;
         const kind = fd[1], many = kind === FIELD.FILES, cap = many ? UPLOADS_MAX : SINGLE, fl = ff[i] || [], fi = fl[0];
         const isTexts = kind === FIELD.TEXTS, tl = isTexts ? (Array.isArray(fv[i]) && fv[i].length ? fv[i] : ['']) : [];
-        const setTexts = (a) => set({ fv: Object.assign({}, fv, { [i]: a }) });
-        return acc.concat([{ t: fd[0], ph: fd[2] || '', v: isTexts ? tl.map((x) => x.trim()).filter(Boolean).join(TEXTS_SEP) : fv[i] || '', min: today, accept: FILE_ACCEPT, wide: kind === FIELD.AREA || many || isTexts,
+        const setTexts = (a) => set({ fv: Object.assign({}, fv, { [i]: a }) }), tv = tl.map((x) => x.trim()).filter(Boolean);
+        if (isTexts) tv.forEach((x) => prTexts.push(x));
+        if (many && !prImg) { const im = fl.find((x) => x.u); if (im) prImg = im.u; }
+        return acc.concat([{ t: fd[0], ph: fd[2] || '', v: isTexts ? (tv.length ? tv.join(TEXTS_SEP) + FONT_KV + PRINT_FONTS[fo][0] : '') : fv[i] || '',
+          fontLab: FONT_LAB, fonts: PRINT_FONTS.map((x, j) => ({ t: x[0], on: j === fo ? 'true' : 'false', aria: FONT_PICK + x[0], st: 'font-family:' + x[1], pick: () => set({ font: j }) })), min: today, accept: FILE_ACCEPT, wide: kind === FIELD.AREA || many || isTexts,
           isTexts, canAddText: tl.length < TEXTS_MAX, addTextT: TEXTS_ADD, addText: () => setTexts(tl.concat([''])),
           texts: tl.map((v, j) => ({ v, ph: j ? TEXTS_MORE_PH : fd[2] || '', aria: TEXTS_NTH + (j + 1), canDrop: tl.length > TEXTS_MIN, xT: TEXTS_DROP + (j + 1),
             input: (e) => { const a = tl.slice(); a[j] = e.target.value; setTexts(a); }, drop: () => setTexts(tl.filter((_, k) => k !== j)) })), maxT: TEXT_MAX, maxA: AREA_MAX, rows: AREA_ROWS, clearT: FILE_CLEAR,
@@ -839,7 +870,7 @@ class Component extends DCLogic {
         msgStyle: 'font-size:12px;line-height:1.4;' + (on ? 'color:var(--ink);font-weight:600;' : 'color:var(--mu);'),
         toggle: () => this.setState({ qc: Object.assign({}, qc, { [key]: !on }) }),
         waUrl, doneT: DONE_T, doneSub: DONE_SUB + folio, againT: DONE_AGAIN,
-        submit: () => set({ done: true }), reset: () => { dropUrls(); set({ st: 0, sel: [], subj: [0, 0, 0], scn: null, ob: null, tm: null, wx: null, fx: null, skip: false, fv: {}, ff: {}, done: false }); }, z, set, sel, cm, ai,
+        submit: () => set({ done: true }), reset: () => { dropUrls(); set({ st: 0, sel: [], subj: [0, 0, 0], scn: null, ob: null, tm: null, wx: null, fx: null, skip: false, fv: {}, ff: {}, font: null, done: false }); }, z, set, sel, cm, ai, prTexts, prImg, prFont: PRINT_FONTS[fo][1],
         back: () => set({ st: Math.max(0, st - 1) }), backSt: st === 0 ? 'visibility:hidden' : '',
         next: () => { if (canNext && st < nPick + 1) set({ st: st + 1 }); },
         nextT: st === nPick ? 'Ver rango aproximado' : 'Siguiente', hasNeed: !canNext, needT: isSubjStep ? NEED_SUBJ : NEED_PICK, detHint: DETAILS_HINT,
@@ -851,7 +882,9 @@ class Component extends DCLogic {
     const m3T = m3view('T', 'body', ASSETS[qT.ai][1], '#a39d95', '#151515');
     const mProd = PRODS[Math.max(0, qM.sel[0])][1], mCol = PCOLS[Math.max(0, qM.sel[1])];
     const mDesign = QUOTES.merch.steps[MERCH_DESIGN_STEP][3][Math.max(0, qM.sel[MERCH_DESIGN_STEP])];
-    const m3M = m3view('M', mProd, ASSETS[mDesign[4] === DESIGN_WORKS ? qM.wi : [2, 4, 1][Math.max(0, qM.sel[3])]][1], mCol[1], [1, 3, 4].indexOf(qM.sel[1]) >= 0 ? '#f2f2f2' : '#1d1d1d');
+    const mPick = qM.sel[MERCH_DESIGN_STEP], mWork = mDesign[4] === DESIGN_WORKS && mPick >= 0;
+    const m3M = m3view('M', mProd, mWork ? ASSETS[qM.wi][1] : '', mCol[1], [1, 3, 4].indexOf(qM.sel[1]) >= 0 ? '#f2f2f2' : '#1d1d1d',
+      { texts: mWork ? [] : qM.prTexts, img: mPick === MERCH_OWN ? qM.prImg : '', face: qM.prFont });
     const bst = m3st('body');
     const body = {
       cm: bst.cm, meter: 'width:' + Math.round((bst.cm - 3) / 37 * 100) + '%',
@@ -977,7 +1010,7 @@ class Component extends DCLogic {
       gal: GAL_KEYS.reduce((o, k) => { o[k] = { open: (e) => window.rmGallery.open(GAL_TITLES[k], GAL_ITEMS[k], window.rmGallery.GRID, e.currentTarget) }; return o; }, {}),
       qOpen: ['tattoo', 'drawing', 'merch'].reduce((o, k) => { const on = !!(S.qo || {})[k]; const flip = () => this.setState({ qo: Object.assign({}, S.qo || {}, { [k]: !on }) }); o[k] = { on, closed: !on, t: Q_OPEN_T, closeT: Q_CLOSE_T,
         open: (e) => { const sc = e.currentTarget.closest(Q_SECTION); flip(); requestAnimationFrame(() => { const q = sc && sc.querySelector(Q_PANEL); if (q) q.scrollIntoView({ block: 'start', behavior: 'smooth' }); }); },
-        close: (e) => { const sc = e.currentTarget.closest(Q_SECTION); flip(); requestAnimationFrame(() => { const b = sc && sc.querySelector(Q_OPEN_BTN); if (b) { b.scrollIntoView({ block: 'center', behavior: 'smooth' }); b.focus({ preventScroll: true }); } }); } }; return o; }, {}),
+        close: (e) => { const sc = e.currentTarget.closest(Q_SECTION); flip(); requestAnimationFrame(() => { if (!sc) return; sc.scrollIntoView({ block: 'start', behavior: 'smooth' }); const b = sc.querySelector(Q_OPEN_BTN); if (b) b.focus({ preventScroll: true }); }); } }; return o; }, {}),
       six: [{ t: 'Trabajo reciente' }, { t: '' }, { t: '' }, { t: '' }, { t: '' }, { t: '' }],
       products: [{ t: 'Tazas' }, { t: 'Playeras' }, { t: 'Termos' }, { t: 'Otros productos' }],
       reviewCards: [{ t: 'Cliente de tatuaje' }, { t: 'Cliente de retrato' }, { t: 'Cliente de impresión' }, { t: 'Cliente de tatuaje' }, { t: 'Cliente de retrato' }, { t: 'Cliente de impresión' }],
