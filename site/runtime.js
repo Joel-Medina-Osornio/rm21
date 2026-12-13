@@ -1,6 +1,8 @@
 /* Mini runtime: renders the RM21 template (sc-if / sc-for / {{path}}) and patches the DOM in place. */
 (function () {
   const RX = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const EV = { onclick: 'click', oninput: 'input', onchange: 'change' };
+  const wire = (el, ev) => { for (const k in EV) { const fn = ev[EV[k]]; el[k] = fn ? (e) => fn(e) : null; } };
   const get = (scope, path) => {
     path = path.trim();
     if (path === 'true') return true; if (path === 'false') return false;
@@ -25,10 +27,10 @@
         list.forEach((it, i) => { const sc = Object.create(scope); sc[as] = it; sc.$index = i; build(n, sc, out); });
         continue;
       }
-      const el = n.cloneNode(false); const attrs = {}; let click = null;
+      const el = n.cloneNode(false); const attrs = {}; const ev = {};
       for (const a of Array.from(el.attributes)) {
         if (a.name.startsWith('hint-placeholder')) { el.removeAttribute(a.name); continue; }
-        if (a.name === 'onclick') { click = get(scope, a.value.replace(/^\{\{|\}\}$/g, '')); el.removeAttribute(a.name); continue; }
+        if (EV[a.name]) { ev[EV[a.name]] = get(scope, a.value.replace(/^\{\{|\}\}$/g, '')); el.removeAttribute(a.name); continue; }
         if (a.value.indexOf('{{') >= 0) {
           const v = interp(a.value, scope);
           if (v == null || v === false) { el.removeAttribute(a.name); continue; }
@@ -37,7 +39,7 @@
         attrs[a.name] = 1;
       }
       for (const a of Array.from(el.attributes)) attrs[a.name] = 1;
-      el._ta = attrs; el._click = click;
+      el._ta = attrs; el._ev = ev;
       const kids = []; build(n.localName === 'template' ? n.content : n, scope, kids); kids.forEach((k) => el.appendChild(k));
       out.push(el);
     }
@@ -52,14 +54,14 @@
       const prev = o._ta || {};
       for (const name in prev) if (!f._ta[name] && o.hasAttribute(name)) o.removeAttribute(name);
       for (const a of Array.from(f.attributes)) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
-      o._ta = f._ta; o.onclick = f._click ? (e) => f._click(e) : null;
+      o._ta = f._ta; o._ev = f._ev; wire(o, f._ev);
       patchChildren(o, Array.from(f.childNodes));
     }
     while (old.length > fresh.length) parent.removeChild(parent.lastChild);
   }
   function bind(el) {
     if (el.nodeType !== 1) return;
-    if (el._click) { const c = el._click; el.onclick = (e) => c(e); }
+    if (el._ev) wire(el, el._ev);
     for (const k of el.childNodes) bind(k);
   }
   class DCLogic {
