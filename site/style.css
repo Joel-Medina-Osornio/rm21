@@ -430,3 +430,6 @@ html,body{background:#080808}
 @container sk (max-width: 640px){.sk[class] .q-close{padding:6px 10px}.sk[class] .q-close>span{display:none}.sk[class] .q-next{gap:8px}.sk[class] .q-need{font-size:11px;max-width:120px}}
 .q-head{flex-wrap:nowrap}
 .q-close{flex-shrink:0}
+a.btn,a.q-apply{text-decoration:none}
+a.q-apply{display:inline-flex;align-items:center}
+
