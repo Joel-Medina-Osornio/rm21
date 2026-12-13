@@ -1,0 +1,7 @@
+{
+  "name": "rm21-art-design",
+  "env": {
+    "production": {},
+    "preview": {}
+  }
+}
