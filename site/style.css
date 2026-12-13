@@ -433,3 +433,7 @@ html,body{background:#080808}
 a.btn,a.q-apply{text-decoration:none}
 a.q-apply{display:inline-flex;align-items:center}
 
+html{scroll-behavior:smooth}
+#tattoo,#drawing,#merch{scroll-margin-top:var(--navh,80px)}
+a.path{text-decoration:none;color:inherit;cursor:pointer;transition:transform .2s ease}
+a.path:hover{transform:translateY(-2px)}

@@ -59,14 +59,14 @@
 <div style="padding: 20px 28px 12px"><span class="badge">{{s.paths.num}} · Caminos</span></div>
 <div class="paths rv">
 <sc-for list="{{paths}}" as="pa" hint-placeholder-count="3">
-<div class="ph path"><span class="dt path-t">{{pa.t}}</span><span>{{pa.d}}</span></div>
+<a class="ph path" href="{{pa.href}}"><span class="dt path-t">{{pa.t}}</span><span>{{pa.d}}</span></a>
 </sc-for>
 </div>
 </section>
 </sc-if>
 
 <sc-if value="{{s.tattoo.show}}" hint-placeholder-val="{{ true }}">
-<section style="{{s.tattoo.box}}">
+<section id="tattoo" style="{{s.tattoo.box}}">
 <div class="sec">
 <div class="sec-head rv">
 <span class="badge">{{s.tattoo.num}}</span>
@@ -181,7 +181,7 @@
 </sc-if>
 
 <sc-if value="{{s.drawing.show}}" hint-placeholder-val="{{ true }}">
-<section style="{{s.drawing.box}}">
+<section id="drawing" style="{{s.drawing.box}}">
 <div class="sec" style="border-top: 1px solid var(--ln)">
 <div class="sec-head rv">
 <span class="badge">{{s.drawing.num}}</span>
@@ -290,7 +290,7 @@
 </sc-if>
 
 <sc-if value="{{s.merch.show}}" hint-placeholder-val="{{ true }}">
-<section style="{{s.merch.box}}">
+<section id="merch" style="{{s.merch.box}}">
 <div class="sec" style="border-top: 1px solid var(--ln)">
 <div class="sec-head rv">
 <span class="badge">{{s.merch.num}}</span>

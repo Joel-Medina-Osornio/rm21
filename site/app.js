@@ -50,6 +50,7 @@ const Q_WORK = 'q-work', Q_LATE = ' q-late', Q_FIELD = 'q-field', Q_WIDE = ' q-w
 const Q_CLOSE_T = 'Cerrar cotización', Q_SECTION = 'section', Q_OPEN_BTN = '.act-big', DETAILS_HINT = 'Opcional · sube un archivo o descríbelo, con uno basta';
 const WA_URL = 'https://wa.me/', WA_PHONE = '', WA_HI = 'Hola RM21, creé mi orden (folio ', WA_RANGE = 'Rango aproximado: ', WA_SEP = ' · ', WA_NL = '\n', WA_QUERY = '?text=', WA_HI_END = ').', WA_KV = ': ';
 const DONE_T = 'Creaste tu orden', DONE_SUB = 'Se abrió WhatsApp con tu orden lista: solo envía el mensaje · folio ', DONE_AGAIN = 'Abrir WhatsApp otra vez';
+const SEC_HASH = '#';
 const NEED_PICK = 'Elige una opción para continuar', NEED_SUBJ = 'Agrega al menos un sujeto para continuar';
 const DATE_NOON = 'T12:00:00', DATE_FMT = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
 const ASSETS = [
@@ -659,7 +660,7 @@ class Component extends DCLogic {
     const allOpen = {};
     Object.keys(TOPS).forEach((k) => { allOpen[k] = true; });
     const pathDefs = { tattoo: ['Tatuaje', 'Ver trabajo y cotizar'], drawing: ['Dibujo', 'Retratos por encargo y obra'], merch: ['Impresión', 'Tu diseño en tazas, playeras, termos'] };
-    const paths = seq.filter((id) => pathDefs[id] && s[id].show).map((id) => ({ t: pathDefs[id][0], d: pathDefs[id][1] }));
+    const paths = seq.filter((id) => pathDefs[id] && s[id].show).map((id) => ({ t: pathDefs[id][0], d: pathDefs[id][1], href: SEC_HASH + id }));
     const navLinks = seq.filter((id) => NAVL[id] && s[id].show).map((id) => ({ t: NAVL[id] }));
     const qc = S.qc || {};
     const money = (n) => '$' + Math.round(n).toLocaleString('es-MX');
