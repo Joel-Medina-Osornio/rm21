@@ -51,7 +51,7 @@ const Q_CLOSE_T = 'Cerrar cotización', Q_SECTION = 'section', Q_OPEN_BTN = '.ac
 const WA_URL = 'https://wa.me/', WA_PHONE = '', WA_HI = 'Hola RM21, creé mi orden (folio ', WA_RANGE = 'Rango aproximado: ', WA_SEP = ' · ', WA_NL = '\n', WA_QUERY = '?text=', WA_HI_END = ').', WA_KV = ': ';
 const DONE_T = 'Creaste tu orden', DONE_SUB = 'Se abrió WhatsApp con tu orden lista: solo envía el mensaje · folio ', DONE_AGAIN = 'Abrir WhatsApp otra vez';
 const SEC_HASH = '#';
-const GAL_KEYS = ['tattoo', 'drawing', 'merch'], MURAL_N = 8, MURAL_BG = 'background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.6)),url("', MURAL_BG_END = '") center/cover no-repeat;color:#fff';
+const GAL_KEYS = ['tattoo', 'drawing', 'merch'], MURAL_N = 8, MURAL_BG = '--img:url("', MURAL_BG_END = '")';
 const GAL_TITLES = { tattoo: 'Tatuaje · Obras', drawing: 'Dibujo · Obras', merch: 'Impresión · Pedidos' };
 const GAL_DIR = 'img/', GAL_EXT = '.jpg', GAL_PAD = 2, GAL_SEP = '-', GAL_ZERO = '0';
 const GAL_IMG = (k, n) => GAL_DIR + k + GAL_SEP + String(n).padStart(GAL_PAD, GAL_ZERO) + GAL_EXT;
