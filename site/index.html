@@ -82,10 +82,10 @@
 </div>
 </sc-if>
 <sc-if value="{{s.tattooRecent.show}}" hint-placeholder-val="{{ true }}">
-<div class="mural rv"><sc-for list="{{mural.tattoo}}" as="g" hint-placeholder-count="8"><div class="ph" style="{{g.st}}">{{g.t}}</div></sc-for></div>
+<div class="mural rv"><sc-for list="{{mural.tattoo}}" as="g" hint-placeholder-count="8"><button type="button" class="ph mural-it" style="{{g.st}}" onClick="{{g.open}}">{{g.t}}</button></sc-for></div>
 </sc-if>
 <div class="acts rv">
-<sc-if value="{{s.tattooGallery.show}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-more">Ver más obras</button></sc-if>
+<sc-if value="{{s.tattooGallery.show}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-more" aria-haspopup="dialog" onClick="{{gal.tattoo.open}}">Ver más obras</button></sc-if>
 <sc-if value="{{s.tattooQuote.show}}" hint-placeholder-val="{{ true }}"><sc-if value="{{qOpen.tattoo.closed}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-big" onClick="{{qOpen.tattoo.open}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>{{qOpen.tattoo.t}}</button></sc-if></sc-if>
 </div>
 <div class="row rv">
@@ -196,9 +196,9 @@
 </div>
 </div>
 </sc-if>
-<div class="mural rv"><sc-for list="{{mural.drawing}}" as="g" hint-placeholder-count="8"><div class="ph" style="{{g.st}}">{{g.t}}</div></sc-for></div>
+<div class="mural rv"><sc-for list="{{mural.drawing}}" as="g" hint-placeholder-count="8"><button type="button" class="ph mural-it" style="{{g.st}}" onClick="{{g.open}}">{{g.t}}</button></sc-for></div>
 <div class="acts rv">
-<sc-if value="{{s.drawingGallery.show}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-more">Ver más obras</button></sc-if>
+<sc-if value="{{s.drawingGallery.show}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-more" aria-haspopup="dialog" onClick="{{gal.drawing.open}}">Ver más obras</button></sc-if>
 <sc-if value="{{s.drawingQuote.show}}" hint-placeholder-val="{{ true }}"><sc-if value="{{qOpen.drawing.closed}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-big" onClick="{{qOpen.drawing.open}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>{{qOpen.drawing.t}}</button></sc-if></sc-if>
 </div>
 <sc-if value="{{s.drawingQuote.show}}" hint-placeholder-val="{{ true }}">
@@ -299,10 +299,10 @@
 </div>
 <div class="sec-body">
 <sc-if value="{{s.merchCatalog.show}}" hint-placeholder-val="{{ true }}">
-<div class="mural rv"><sc-for list="{{mural.merch}}" as="g" hint-placeholder-count="8"><div class="ph" style="{{g.st}}">{{g.t}}</div></sc-for></div>
+<div class="mural rv"><sc-for list="{{mural.merch}}" as="g" hint-placeholder-count="8"><button type="button" class="ph mural-it" style="{{g.st}}" onClick="{{g.open}}">{{g.t}}</button></sc-for></div>
 </sc-if>
 <div class="acts rv">
-<sc-if value="{{s.merchGallery.show}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-more">Ver más obras</button></sc-if>
+<sc-if value="{{s.merchGallery.show}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-more" aria-haspopup="dialog" onClick="{{gal.merch.open}}">Ver más obras</button></sc-if>
 <sc-if value="{{s.merchQuote.show}}" hint-placeholder-val="{{ true }}"><sc-if value="{{qOpen.merch.closed}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-big" onClick="{{qOpen.merch.open}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>{{qOpen.merch.t}}</button></sc-if></sc-if>
 </div>
 <sc-if value="{{s.merchQuote.show}}" hint-placeholder-val="{{ true }}">
@@ -500,6 +500,7 @@
 </div></div></div></template>
 <div id="app"></div>
 <script src="runtime.js"></script>
+<script src="gallery.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

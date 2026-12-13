@@ -51,6 +51,15 @@ const Q_CLOSE_T = 'Cerrar cotización', Q_SECTION = 'section', Q_OPEN_BTN = '.ac
 const WA_URL = 'https://wa.me/', WA_PHONE = '', WA_HI = 'Hola RM21, creé mi orden (folio ', WA_RANGE = 'Rango aproximado: ', WA_SEP = ' · ', WA_NL = '\n', WA_QUERY = '?text=', WA_HI_END = ').', WA_KV = ': ';
 const DONE_T = 'Creaste tu orden', DONE_SUB = 'Se abrió WhatsApp con tu orden lista: solo envía el mensaje · folio ', DONE_AGAIN = 'Abrir WhatsApp otra vez';
 const SEC_HASH = '#';
+const GAL_KEYS = ['tattoo', 'drawing', 'merch'], MURAL_N = 8, MURAL_BG = 'background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.6)),url("', MURAL_BG_END = '") center/cover no-repeat;color:#fff';
+const GAL_TITLES = { tattoo: 'Tatuaje · Obras', drawing: 'Dibujo · Obras', merch: 'Impresión · Pedidos' };
+const GAL_DIR = 'img/', GAL_EXT = '.jpg', GAL_PAD = 2, GAL_SEP = '-', GAL_ZERO = '0';
+const GAL_IMG = (k, n) => GAL_DIR + k + GAL_SEP + String(n).padStart(GAL_PAD, GAL_ZERO) + GAL_EXT;
+const GAL_ITEMS = {
+  tattoo: [['Tribal blackwork', 1], ['Geométrico tribal', 2], ['Colibrí y flores', 3], ['Figura oscura', 4], ['Realismo B&G'], ['Línea fina'], ['Rosa y golondrina'], ['Lettering']].map(([t, n]) => ({ t, src: n ? GAL_IMG('tattoo', n) : '' })),
+  drawing: [['Retrato a lápiz · Niño', 1], ['Retrato · Chica con mascota', 2], ['Ilustración clásica', 3], ['Retrato · Abuela', 4], ['Retrato · Pareja', 5], ['Retrato · Chica con samoyedo', 6], ['Retrato · Mujer', 7], ['Cine · Astronauta', 8]].map(([t, n]) => ({ t, src: GAL_IMG('drawing', n) })),
+  merch: ['Tazas', 'Playeras', 'Termos', 'Obra de RM21', 'Pedidos entregados', 'Tazas personalizadas'].map((t) => ({ t, src: '' }))
+};
 const NEED_PICK = 'Elige una opción para continuar', NEED_SUBJ = 'Agrega al menos un sujeto para continuar';
 const DATE_NOON = 'T12:00:00', DATE_FMT = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
 const ASSETS = [
@@ -895,7 +904,8 @@ class Component extends DCLogic {
       curP: { n: pi + 1, name: P[0] }, curF: { n: fi + 1, name: F[0] }, curL: { n: li + 1, name: L[0], why: L[1] },
       prods: PRODS.map((p, i) => ({ t: p[0], on: i === pri ? 'true' : 'false', btn: chip(i === pri), pick: () => this.setState({ pr: i }) })),
       pcols: PCOLS.map((c, i) => ({ t: c[0], btn: 'width:36px;height:36px;border-radius:50%;padding:0;background:' + c[1] + ';' + (i === ci ? 'border:2px solid var(--ac);box-shadow:0 0 0 3px var(--bg) inset;' : 'border:1px solid var(--ln);'), pick: () => this.setState({ pc: i }) })),
-      mural: { tattoo: [{ t: 'Realismo B&G', st: '' }, { t: '', st: '' }, { t: 'Línea fina', st: '' }, { t: '', st: '' }, { t: 'Retrato', st: '' }, { t: 'Rosa y golondrina', st: '' }, { t: '', st: '' }, { t: 'Lettering', st: '' }], drawing: [{ t: 'Retrato a lápiz', st: '' }, { t: '', st: '' }, { t: 'Estudio de figura', st: '' }, { t: 'Familia', st: '' }, { t: '', st: '' }, { t: 'Cine y retrato', st: '' }, { t: 'Mascota', st: '' }, { t: '', st: '' }], merch: [{ t: 'Tazas', st: '' }, { t: '', st: '' }, { t: 'Playeras', st: '' }, { t: '', st: '' }, { t: 'Termos', st: '' }, { t: 'Obra de RM21', st: '' }, { t: '', st: '' }, { t: 'Pedidos entregados', st: '' }] },
+      mural: GAL_KEYS.reduce((o, k) => { o[k] = GAL_ITEMS[k].slice(0, MURAL_N).map((it, i) => ({ t: it.t, st: it.src ? MURAL_BG + it.src + MURAL_BG_END : '', open: (e) => window.rmGallery.open(GAL_TITLES[k], GAL_ITEMS[k], i, e.currentTarget) })); return o; }, {}),
+      gal: GAL_KEYS.reduce((o, k) => { o[k] = { open: (e) => window.rmGallery.open(GAL_TITLES[k], GAL_ITEMS[k], window.rmGallery.GRID, e.currentTarget) }; return o; }, {}),
       qOpen: ['tattoo', 'drawing', 'merch'].reduce((o, k) => { const on = !!(S.qo || {})[k]; const flip = () => this.setState({ qo: Object.assign({}, S.qo || {}, { [k]: !on }) }); o[k] = { on, closed: !on, t: 'Simular mi ' + { tattoo: 'tatuaje', drawing: 'retrato', merch: 'impresión' }[k] + ' y su costo', closeT: Q_CLOSE_T, open: flip,
         close: (e) => { const sc = e.currentTarget.closest(Q_SECTION); flip(); requestAnimationFrame(() => { const b = sc && sc.querySelector(Q_OPEN_BTN); if (b) { b.scrollIntoView({ block: 'center', behavior: 'smooth' }); b.focus({ preventScroll: true }); } }); } }; return o; }, {}),
       six: [{ t: 'Trabajo reciente' }, { t: '' }, { t: '' }, { t: '' }, { t: '' }, { t: '' }],
