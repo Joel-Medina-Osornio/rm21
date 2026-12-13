@@ -22,33 +22,46 @@ const PALS = [
   ['Medianoche y cobre', 'Azul muy oscuro con cobre envejecido', '#0f141c', '#1e2632', '#ebe7e1', '#a3a8b0', '#c27a4a', '#0f141c']
 ];
 const DESIGN_WORKS = 'works', MERCH_DESIGN_STEP = 3, ISO_DATE_LEN = 10, MS_PER_MIN = 60000;
+const MERCH_OWN = 0, MERCH_WORK = 1, MERCH_CUSTOM = 2, TATTOO_STYLE_STEP = 0, TATTOO_COLOR = 3, SINGLE = 1, SUBJECT_ONE = 1, TEXTS_MIN = 1;
+const UPLOADS_MAX = 10, FIELD_COLS = 2, MID_DOT = ' · ', TINT_NONE = 'none', TINT_GRAY = '#3a3936', BLUR_REF = 'url(#dblur)', UP_TO = 'hasta ' + UPLOADS_MAX;
+const pickedIn = (step, opts) => (c) => opts.indexOf(c.sel[step]) >= 0;
+const oneSubject = (c) => c.subjects <= SUBJECT_ONE, manySubjects = (c) => c.subjects > SUBJECT_ONE;
 const QUOTES = {
   tattoo: { title: 'Cotiza tu tatuaje', sub: 'Pruébalo sobre un cuerpo en 3D; el precio aparece al final', cName: 'DICIEMBRE', cPct: 15, cUntil: '31 de diciembre', pre: 'T', unit: '', kind: 'Tatuaje', ask: 'Quiero agendar mi valoración sin costo.',
     steps: [
       ['Estilo', '¿Qué estilo buscas?', '', [['Línea fina', 'Trazo limpio y delicado', 1, 1], ['Realismo B&G', 'Negro y grises, retrato', 1.3, 1.35], ['Sombra y puntillismo', 'Texturas, geometría', 1.1, 1.2], ['Color', 'Paleta completa', 1.25, 1.35]]],
       ['Cuerpo', 'body']
-    ], fields: [['Foto de referencia o tu propio diseño', 'file'], ['Tu idea en pocas palabras', 'area', 'Ej. una golondrina con letras en el antebrazo']] },
+    ], fields: [['Foto de referencia o tu propio diseño', 'file'], ['Colores que te gustan', 'text', 'Ej. tonos cálidos, rojo y naranja', pickedIn(TATTOO_STYLE_STEP, [TATTOO_COLOR])], ['Tu idea en pocas palabras', 'area', 'Ej. una golondrina con letras en el antebrazo']] },
   drawing: { title: 'Cotiza tu retrato', sub: 'Elige formato y técnica; el precio aparece al final', cName: 'RETRATO10', cPct: 10, cUntil: '15 de enero', pre: 'D', unit: '', kind: 'Retrato', ask: 'Quiero confirmar mi retrato.',
     steps: [
       ['Formato', '¿Qué tamaño de papel?', '', [['Carta', '21.6 × 27.9 cm', 900, 1400], ['Doble carta', '28 × 43 cm', 1400, 2200], ['Pliego medio', '50 × 70 cm', 2400, 3800]]],
       ['Quiénes', 'subj'],
       ['Escena', 'scene'],
       ['Técnica', '¿Qué técnica prefieres?', '', [['Grafito', 'Detalle fino, tonos suaves', 1, 1], ['Carbón', 'Contraste profundo', 1.05, 1.1], ['Grafito y carbón', 'Lo mejor de ambos', 1.1, 1.2], ['Color', 'Lápices de color', 1.25, 1.4]]]
-    ], fields: [['Foto de referencia', 'file'], ['Fecha tentativa de entrega', 'date'], ['Algo más que debamos saber', 'area', 'Ej. es un regalo de aniversario, quiero que se vea su sonrisa']] },
+    ], fields: [['Foto de referencia', 'file', '', oneSubject], ['Fotos de referencia' + MID_DOT + 'una por persona o mascota', 'files', '', manySubjects], ['Fotos del fondo o lugar' + MID_DOT + UP_TO, 'files'], ['Fecha tentativa de entrega', 'date'], ['Algo más que debamos saber', 'area', 'Ej. es un regalo de aniversario, quiero que se vea su sonrisa']] },
   merch: { title: 'Cotiza tu impresión', sub: 'Ve tu producto en vivo mientras lo configuras', cName: 'MAYOREO', cPct: 8, cUntil: '20 de diciembre', pre: 'I', unit: ' por pieza', kind: 'Impresión', ask: 'Quiero confirmar mi pedido.',
     steps: [
       ['Producto', '¿Qué quieres personalizar?', '', [['Taza', 'Cerámica 11 oz', 180, 260], ['Playera', 'Algodón, varias tallas', 220, 340], ['Termo', 'Acero, 500 ml', 320, 480]]],
       ['Color', '¿De qué color?', '', [['Blanco', '', 1, 1], ['Negro', '', 1.05, 1.08], ['Arena', '', 1.05, 1.08], ['Gris', '', 1.03, 1.05], ['Termocromático', 'Cambia de color con el calor', 1.25, 1.35], ['Fluorescente', 'Neón, brilla con luz negra', 1.15, 1.25]]],
       ['Cantidad', '¿Cuántas piezas?', 'El precio por pieza baja con el volumen', [['1 a 5', '', 1, 1], ['6 a 20', '', 0.88, 0.92], ['21 a 50', '', 0.78, 0.84], ['Más de 50', '', 0.7, 0.76]]],
-      ['Diseño', '¿De dónde sale el diseño?', 'Puedes subir tu archivo en el siguiente paso', [['Tengo mi diseño', 'Lo subes tú', 1, 1], ['Obra de RM21', 'Del portafolio del artista', 1.15, 1.25, DESIGN_WORKS], ['Diseño a medida', 'El artista lo crea', 1.4, 1.7]]]
-    ], fields: [['Detalles del pedido', 'text', 'Ej. 2 M y 1 G, texto en la espalda'], ['Sube tu archivo', 'file'], ['O describe la idea', 'area', 'Ej. el logo de mi café en blanco, centrado']] }
+      ['Diseño', '¿De dónde sale el diseño?', 'En el siguiente paso subes tus fotos o nos cuentas la idea', [['Tengo mi diseño', 'Subes ' + UP_TO + ' fotos o logos', 1, 1], ['Obra de RM21', 'Del portafolio del artista', 1.15, 1.25, DESIGN_WORKS], ['Diseño a medida', 'El artista lo crea con tus referencias', 1.4, 1.7]]]
+    ], fields: [['Detalles del pedido', 'text', 'Ej. 2 M y 1 G, texto en la espalda'],
+      ['Textos que van impresos', 'texts', 'Ej. «Campeones 2026» y el número 10', pickedIn(MERCH_DESIGN_STEP, [MERCH_OWN, MERCH_CUSTOM])],
+      ['Tus figuras' + MID_DOT + UP_TO + ' fotos o logos', 'files', '', pickedIn(MERCH_DESIGN_STEP, [MERCH_OWN])],
+      ['Fotos de referencia' + MID_DOT + UP_TO, 'files', '', pickedIn(MERCH_DESIGN_STEP, [MERCH_CUSTOM])],
+      ['Carta abierta', 'area', 'Cómo acomodar tus figuras: collage, frente y espalda, tamaños', pickedIn(MERCH_DESIGN_STEP, [MERCH_OWN])],
+      ['Cuéntanos la idea', 'area', 'Ej. playera de fútbol con mi nombre, el 10 y el escudo de mi equipo', pickedIn(MERCH_DESIGN_STEP, [MERCH_CUSTOM])],
+      ['Algo más que debamos saber', 'area', 'Ej. la obra al frente y en tamaño pequeño', pickedIn(MERCH_DESIGN_STEP, [MERCH_WORK])]] }
 };
-const FIELD = { TEXT: 'text', AREA: 'area', DATE: 'date', FILE: 'file' };
+const FIELD = { TEXT: 'text', TEXTS: 'texts', AREA: 'area', DATE: 'date', FILE: 'file', FILES: 'files' };
+const TEXTS_MAX = 6, TEXTS_ADD = '+ Agregar otro texto', TEXTS_DROP = 'Quitar texto ', TEXTS_NTH = 'Texto ', TEXTS_SEP = ' / ';
+const TEXTS_MORE_PH = 'Otro texto, ej. «Familia López» en la espalda';
+const UPLOADS_ADD = 'Agregar fotos', UPLOADS_FULL = 'Llegaste al máximo', UPLOADS_OF = ' de ', UPLOADS_DROP = 'Quitar ', FILE_LIST_SEP = ', ';
 const FILE_ACCEPT = 'image/*,.pdf,.svg,.ai,.psd';
 const FILE_PROMPT = 'Elegir archivo', FILE_CLEAR = 'Quitar', IMG_MIME = 'image/', TEXT_MAX = 120, AREA_MAX = 600, AREA_ROWS = 3;
 const Q_WORK = 'q-work', Q_LATE = ' q-late', Q_FIELD = 'q-field', Q_WIDE = ' q-wide';
-const Q_CLOSE_T = 'Cerrar cotización', Q_SECTION = 'section', Q_OPEN_BTN = '.act-big', DETAILS_HINT = 'Opcional · sube un archivo o descríbelo, con uno basta';
-const WA_URL = 'https://wa.me/', WA_PHONE = '', WA_HI = 'Hola RM21, creé mi orden (folio ', WA_RANGE = 'Rango aproximado: ', WA_SEP = ' · ', WA_NL = '\n', WA_QUERY = '?text=', WA_HI_END = ').', WA_KV = ': ';
+const Q_OPEN_T = 'Cotizador gratuito', Q_CLOSE_T = 'Cerrar cotización', Q_SECTION = 'section', Q_OPEN_BTN = '.act-big', Q_PANEL = '.quote', DETAILS_HINT = 'Opcional' + MID_DOT + 'llena solo lo que aplique a tu pedido';
+const WA_URL = 'https://wa.me/', WA_PHONE = '', WA_HI = 'Hola RM21, creé mi orden (folio ', WA_RANGE = 'Rango aproximado: ', WA_NL = '\n', WA_QUERY = '?text=', WA_HI_END = ').', WA_KV = ': ';
 const DONE_T = 'Creaste tu orden', DONE_SUB = 'Se abrió WhatsApp con tu orden lista: solo envía el mensaje · folio ', DONE_AGAIN = 'Abrir WhatsApp otra vez';
 const SEC_HASH = '#';
 const GAL_KEYS = ['tattoo', 'drawing', 'merch'], MURAL_N = 8, MURAL_BG = '--img:url("', MURAL_BG_END = '")';
@@ -394,7 +407,7 @@ const TREE = [
   ['paths', 0, 'Tres caminos', 'Tatuaje, Dibujo e Impresión', 'use'],
   ['tattoo', 0, 'Tatuaje', '', 'use'],
   ['tattooStyle', 1, 'Estilo de trabajo', 'Realismo black & grey, línea fina', 'use'],
-  ['tattooMorph', 1, 'Transición del proceso al bajar', 'Boceto, stencil, línea y sombra se superponen con el scroll', 'use'],
+  ['tattooMorph', 1, 'Transición del proceso al bajar', 'Boceto, tatuaje fresco y cicatrizado se superponen con el scroll', 'use'],
   ['tattooRecent', 1, 'Trabajo reciente', 'Selección curada de 6 a 9 piezas', 'use'],
   ['tattooGallery', 1, 'Galería completa de tatuaje', 'Página propia con filtros por estilo', 'use'],
   ['tattooQuote', 1, 'Cotizador con cuerpo 3D', 'Paso a paso: estilo, diseño sobre el cuerpo, zona y tamaño en cm; cupón y código', 'use'],
@@ -402,7 +415,7 @@ const TREE = [
   ['drawing', 0, 'Dibujo', '', 'use'],
   ['drawingPortrait', 1, 'Retratos a lápiz por encargo', '', 'use'],
   ['drawingClassic', 1, 'Obra clásica y personal', 'Estudios de figura, arte sacro, cine', 'use'],
-  ['drawingMorph', 1, 'Transición del proceso al bajar', 'Referencia, encaje, grafito y terminado se superponen con el scroll', 'use'],
+  ['drawingMorph', 1, 'Transición del proceso al bajar', 'Referencia, boceto y retrato terminado se superponen con el scroll', 'use'],
   ['drawingGallery', 1, 'Galería completa de dibujo', '', 'use'],
   ['drawingQuote', 1, 'Cotizador de dibujo', 'Formato, personas y mascotas, escena con fondo y objetos, técnica; cupón activo y código promocional', 'use'],
   ['drawingFormats', 1, 'Formatos y precios orientativos', 'Tamaños de papel y tiempos de entrega', 'no'],
@@ -426,10 +439,34 @@ const TOPS = {}, KIDS = {};
 const DEF = {};
 TREE.forEach((t) => { DEF[t[0]] = t[4]; });
 const NAVL = { tattoo: 'Tatuaje', drawing: 'Dibujo', merch: 'Impresión', about: 'Sobre Reyes', process: 'Proceso', reviews: 'Testimonios', faq: 'Preguntas', contact: 'Contacto' };
-const SCENES = [['Sin fondo', 1, 1], ['Playa', 1.25, 1.35], ['Campo', 1.2, 1.3], ['Ciudad', 1.35, 1.5], ['Montaña', 1.25, 1.35], ['Interior', 1.15, 1.25], ['Otro', 1.3, 1.5]];
+const SCENES = [['Sin fondo', 1, 1, 'M20 20H80V80H20Z M20 80L80 20'],
+  ['Playa', 1.25, 1.35, 'M38 30a12 12 0 1 0 24 0a12 12 0 1 0 -24 0 M12 62Q24 52 36 62T60 62T84 62 M12 80Q24 70 36 80T60 80T84 80'],
+  ['Campo', 1.2, 1.3, 'M10 72Q30 52 50 66T90 60 M10 86H90 M30 58V38 M20 46L30 30L40 46Z'],
+  ['Ciudad', 1.35, 1.5, 'M14 86V46H34V86 M34 86V22H58V86 M58 86V54H86V86 M8 86H92'],
+  ['Montaña', 1.25, 1.35, 'M8 82L38 28L54 54L66 38L92 82Z'],
+  ['Interior', 1.15, 1.25, 'M18 18H82V82H18Z M50 18V82 M18 50H82'],
+  ['Otro', 1.3, 1.5, 'M50 12L60 40L90 40L66 58L75 88L50 70L25 88L34 58L10 40L40 40Z']];
+const TIME_NOON = 1, BLUR_STD = 2.4, TINT_CLOUD = ['', 1, 1, '', '#8d939c', 0.22], NO_FACTOR = ['', 1, 1];
+const SCENE_TIMES = [['Amanecer', 1.08, 1.12, 'M10 72H90 M30 72a20 20 0 0 1 40 0 M50 18V40 M41 27L50 18L59 27', '#f3a76b', 0.2],
+  ['Mediodía', 1, 1, 'M36 50a14 14 0 1 0 28 0a14 14 0 1 0 -28 0 M50 12V24 M50 76V88 M12 50H24 M76 50H88 M23 23L31 31 M69 69L77 77 M77 23L69 31 M31 69L23 77', TINT_NONE, 0],
+  ['Atardecer', 1.08, 1.12, 'M10 72H90 M30 72a20 20 0 0 1 40 0 M50 18V40 M41 31L50 40L59 31', '#e0703f', 0.26],
+  ['Noche', 1.12, 1.18, 'M60 14A36 36 0 1 0 86 62A28 28 0 1 1 60 14Z', '#1d2550', 0.42]];
+const SCENE_WEATHER = [['Soleado', 1, 1, 'M34 50a16 16 0 1 0 32 0a16 16 0 1 0 -32 0 M50 12V24 M50 76V88 M12 50H24 M76 50H88'],
+  ['Nublado', 1.03, 1.05, 'M28 72H72a14 14 0 0 0 0 -28a20 20 0 0 0 -38 -6a16 16 0 0 0 -6 34Z'],
+  ['Lluvioso', 1.12, 1.18, 'M28 58H72a14 14 0 0 0 0 -28a20 20 0 0 0 -38 -6a16 16 0 0 0 -6 34Z M36 70L32 84 M52 70L48 84 M68 70L64 84'],
+  ['Frío', 1.03, 1.05, 'M44 20a6 6 0 0 1 12 0V60a14 14 0 1 1 -12 0Z M50 44V72 M70 30H84 M70 44H80'],
+  ['Nevando', 1.12, 1.18, 'M50 12V88 M17 31L83 69 M83 31L17 69 M42 20L50 28L58 20 M42 80L50 72L58 80'],
+  ['Caluroso', 1, 1.02, 'M44 20a6 6 0 0 1 12 0V60a14 14 0 1 1 -12 0Z M50 28V72 M70 22Q76 30 70 38T70 54 M82 22Q88 30 82 38T82 54']];
+const SCENE_FX = [['Nítido', 1.1, 1.15, 'M20 20H80V80H20Z M32 68L46 46L56 58L64 48L76 68Z'],
+  ['Difuminado', 1, 1, 'M22 30H78 M14 44H86 M18 58H82 M28 72H72'],
+  ['Luces bokeh', 1.05, 1.1, 'M18 40a12 12 0 1 0 24 0a12 12 0 1 0 -24 0 M54 32a15 15 0 1 0 30 0a15 15 0 1 0 -30 0 M40 70a12 12 0 1 0 24 0a12 12 0 1 0 -24 0']];
+const FX_BLUR = 1, FX_BOKEH = 2, WX_RAIN = 2, WX_SNOW = 4, WX_CLOUD = 1;
+const SCENE_SKIP_HI = 1.35, OB_LO_STEP = 0.12, OB_HI_STEP = 0.15, NO_PICK = -1;
+const SKIP_T = 'Saltar por ahora', SKIP_ON_T = 'Lo definimos después', SKIP_TXT = 'Por definir con tus fotos';
+const SKIP_HINT = '¿Aún no lo tienes claro, o es una foto física o una mezcla de varias? Sáltalo y súbelas en el siguiente paso; el rango será más amplio. Si quieres más precisión, elige lo que visualizas.';
 const OBJS = [['Vehículo', 'RZR, moto o auto', 'M8 80L20 63L62 60L80 66L93 68L95 81Z M24 63L34 40L64 40L71 60L66 60L61 44L37 44L29 63Z M14 85a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z M64 85a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z', '#d2552f', 0.5],
-  ['Palmera', '', 'M48 100Q43 70 52 40L56 40Q50 70 54 100Z M54 40Q30 28 14 42Q34 34 54 43Z M54 40Q78 26 93 40Q72 34 54 43Z M54 40Q44 18 30 11Q48 22 55 42Z M54 40Q66 16 80 11Q62 24 55 42Z', '#3f8f4a', 0.62],
-  ['Sombrilla', '', 'M16 48Q50 12 84 48Z M49 46L51 46L52 100L48 100Z', '#e0457b', 0.48],
+  ['Vegetación', '', 'M46 100L46 62L54 62L54 100Z M50 8Q76 12 80 38Q92 60 66 68L34 68Q8 60 20 38Q24 12 50 8Z', '#3f8f4a', 0.58],
+  ['Personas', '', 'M38 20a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z M28 100L28 58Q28 38 50 38Q72 38 72 58L72 100Z', '#5b6b8a', 0.42],
   ['Casa', '', 'M16 100L16 56L50 28L84 56L84 100L58 100L58 76L42 76L42 100Z', '#c98a5b', 0.5],
   ['Otro', 'Lo que imagines', 'M50 8Q56 44 92 50Q56 56 50 92Q44 56 8 50Q44 44 50 8Z', '#8a6fd1', 0.42]];
 const PRODS = [
@@ -494,14 +531,13 @@ class Component extends DCLogic {
         const r = el.getBoundingClientRect(), top = parseFloat(getComputedStyle(pin).top) || 0;
         const range = r.height - pin.offsetHeight;
         let p = range > 0 ? (top - r.top) / range : 0; p = Math.max(0, Math.min(1, p));
-        const dq = Math.max(0, Math.min(1, p / 0.3)); el.style.setProperty('--d', (dq * dq * (3 - 2 * dq)).toFixed(3));
         const pq = Math.max(0, Math.min(1, (p - 0.3) / 0.7));
         if (r.bottom < -vh || r.top > vh * 2) return;
         const ls = el.querySelectorAll('.morph-l'), n = ls.length, xr = pq * (n - 1), f = Math.min(n - 2, Math.floor(xr));
         let t = Math.max(0, Math.min(1, (xr - f - 0.2) / 0.6)); t = t * t * (3 - 2 * t);
         const x = f + t;
         el.style.setProperty('--p', p.toFixed(3));
-        ls.forEach((l, i) => { l.style.setProperty('--w', Math.max(0, 1 - Math.abs(x - i)).toFixed(3)); });
+        ls.forEach((l, i) => { l.style.setProperty('--w', Math.max(0, 1 - Math.abs(x - i)).toFixed(3)); l.style.setProperty('--o', Math.max(0, Math.min(1, x - i + 1)).toFixed(3)); });
         el.querySelectorAll('.morph-steps li').forEach((li, i) => { if (Math.round(x) === i) li.setAttribute('data-on', ''); else li.removeAttribute('data-on'); });
       });
     } catch (e) { }
@@ -692,17 +728,20 @@ class Component extends DCLogic {
       const d = QUOTES[key], z = qz[key] || { st: 0, sel: [] }, on = !!qc[key];
       const nPick = d.steps.length, total = nPick + 2;
       const set = (nz) => this.setState({ qz: Object.assign({}, qz, { [key]: Object.assign({}, z, nz) }) });
+      const pickOf = (cur, field) => (c, i) => ({ t: c[0], i: c[3], on: cur === i ? 'true' : 'false', pick: () => set({ [field]: cur === i ? null : i, skip: false }) });
       const sel = d.steps.map((st, i) => z.sel[i] == null ? -1 : z.sel[i]);
       const ai = z.asset == null ? 0 : z.asset, mt = m3st('body'), cm = mt.cm, zinfo = zoneOf(mt.dec);
       const sj = z.subj || [0, 0, 0], sjN = sj[0] + sj[1] + sj[2];
-      const scn = z.scn == null ? -1 : z.scn, ob = z.ob || OBJS.map(() => false), obN = ob.filter(Boolean).length;
+      const scn = z.scn == null ? NO_PICK : z.scn, ob = z.ob || OBJS.map(() => false), obN = ob.filter(Boolean).length;
+      const tm = z.tm == null ? NO_PICK : z.tm, wx = z.wx == null ? NO_PICK : z.wx, fx = z.fx == null ? NO_PICK : z.fx, skip = !!z.skip;
+      const scAny = scn >= 0 || obN > 0 || tm >= 0 || wx >= 0 || fx >= 0, opt = (list, i) => i >= 0 ? list[i] : NO_FACTOR;
       const plur = (n, a, b) => n + ' ' + (n === 1 ? a : b);
-      const scTxt = scn < 0 ? '' : SCENES[scn][0] + (obN ? ' + ' + plur(obN, 'elemento', 'elementos') : '');
-      const wi = z.work == null ? 0 : z.work, optTxt = (o) => o[0] + (o[4] === DESIGN_WORKS ? ' · ' + ASSETS[wi][0] : '');
+      const scTxt = skip ? SKIP_TXT : [scn >= 0 ? SCENES[scn][0] : '', obN ? plur(obN, 'elemento', 'elementos') : '', opt(SCENE_TIMES, tm)[0], opt(SCENE_WEATHER, wx)[0], opt(SCENE_FX, fx)[0]].filter(Boolean).join(MID_DOT);
+      const wi = z.work == null ? 0 : z.work, optTxt = (o) => o[0] + (o[4] === DESIGN_WORKS ? MID_DOT + ASSETS[wi][0] : '');
       const sjTxt = [sj[0] ? plur(sj[0], 'persona', 'personas') : '', sj[1] ? plur(sj[1], 'perro', 'perros') : '', sj[2] ? plur(sj[2], 'gato', 'gatos') : ''].filter(Boolean).join(', ') || '—';
       let lo = 0, hi = 0;
       d.steps.forEach((x, i) => {
-        if (x[1] === 'scene') { const sc = SCENES[Math.max(0, scn)]; lo *= sc[1] * (1 + 0.12 * obN); hi *= sc[2] * (1 + 0.15 * obN); return; }
+        if (x[1] === 'scene') { if (skip) { hi *= SCENE_SKIP_HI; return; } const fs = [SCENES[Math.max(0, scn)], opt(SCENE_TIMES, tm), opt(SCENE_WEATHER, wx), opt(SCENE_FX, fx)]; lo *= fs.reduce((a, c) => a * c[1], 1 + OB_LO_STEP * obN); hi *= fs.reduce((a, c) => a * c[2], 1 + OB_HI_STEP * obN); return; }
         if (x[1] === 'subj') { const w = Math.max(1, sj[0] + 0.7 * (sj[1] + sj[2])); lo *= 1 + 0.55 * (w - 1); hi *= 1 + 0.62 * (w - 1); return; }
         if (x[1] === 'body') { const blo = 500 + cm * 160, bhi = 900 + cm * 280; lo = (lo || 1) * blo * zinfo[1]; hi = (hi || 1) * bhi * zinfo[2]; return; }
         const o = x[3][Math.max(sel[i], 0)]; if (i === 0) { lo = o[2]; hi = o[3]; } else { lo *= o[2]; hi *= o[3]; }
@@ -721,38 +760,58 @@ class Component extends DCLogic {
         const past = done || st > i;
         if (x[1] === 'body') { const f = done || st >= i; return acc.concat([['Diseño', ASSETS[ai][0]], ['Zona', zinfo[0]], ['Tamaño', cm + ' cm']].map((v) => ({ k: v[0], v: f ? v[1] : 'Por elegir', st: slotSt(f) }))); }
         if (x[1] === 'subj') return acc.concat([{ k: x[0], v: sjN ? sjTxt : 'Por elegir', st: slotSt(sjN > 0) }]);
-        if (x[1] === 'scene') return acc.concat([{ k: x[0], v: scn >= 0 ? scTxt : past ? SCENES[0][0] : 'Por elegir', st: slotSt(scn >= 0 || past) }]);
+        if (x[1] === 'scene') return acc.concat([{ k: x[0], v: skip || scAny ? scTxt : past ? SCENES[0][0] : 'Por elegir', st: slotSt(skip || scAny || past) }]);
         const f = sel[i] >= 0; return acc.concat([{ k: x[0], v: f ? optTxt(x[3][sel[i]]) : 'Por elegir', st: slotSt(f || past && f) }]);
       }, []);
       const swatch = key === 'merch' && st === 1;
       const fv = z.fv || {}, ff = z.ff || {}, now = new Date(), today = new Date(now.getTime() - now.getTimezoneOffset() * MS_PER_MIN).toISOString().slice(0, ISO_DATE_LEN);
-      const dropUrls = () => Object.keys(ff).forEach((k) => { if (ff[k] && ff[k].u) URL.revokeObjectURL(ff[k].u); });
-      const pickFile = (i) => (e) => {
-        const fl = e.target.files && e.target.files[0]; e.target.value = ''; if (!fl) return;
-        if (ff[i] && ff[i].u) URL.revokeObjectURL(ff[i].u);
-        set({ ff: Object.assign({}, ff, { [i]: { n: fl.name, u: fl.type.indexOf(IMG_MIME) === 0 ? URL.createObjectURL(fl) : '' } }) });
+      const revoke = (x) => { if (x.u) URL.revokeObjectURL(x.u); };
+      const dropUrls = () => Object.keys(ff).forEach((k) => (ff[k] || []).forEach(revoke));
+      const setFiles = (i, list) => { const nf = Object.assign({}, ff); if (list.length) nf[i] = list; else delete nf[i]; set({ ff: nf }); };
+      const pickFiles = (i, cap) => (e) => {
+        const picked = Array.from(e.target.files || []); e.target.value = ''; if (!picked.length) return;
+        const prev = ff[i] || [], keep = cap === SINGLE ? [] : prev;
+        if (cap === SINGLE) prev.forEach(revoke);
+        setFiles(i, keep.concat(picked.slice(0, cap - keep.length).map((fl) => ({ n: fl.name, u: fl.type.indexOf(IMG_MIME) === 0 ? URL.createObjectURL(fl) : '' }))));
       };
-      const fields = d.fields.map((fd, i) => {
-        const kind = fd[1], fi = ff[i];
-        return { t: fd[0], ph: fd[2] || '', v: fv[i] || '', min: today, accept: FILE_ACCEPT, cls: Q_FIELD + (kind === FIELD.AREA ? Q_WIDE : ''), maxT: TEXT_MAX, maxA: AREA_MAX, rows: AREA_ROWS, clearT: FILE_CLEAR,
-          isText: kind === FIELD.TEXT, isArea: kind === FIELD.AREA, isDate: kind === FIELD.DATE, isFile: kind === FIELD.FILE,
-          fileT: fi ? fi.n : FILE_PROMPT, hasFile: !!fi, thumb: fi && fi.u ? fi.u : '', hasThumb: !!(fi && fi.u),
-          input: (e) => set({ fv: Object.assign({}, fv, { [i]: e.target.value }) }), pick: pickFile(i),
-          clear: () => { if (fi && fi.u) URL.revokeObjectURL(fi.u); const nf = Object.assign({}, ff); delete nf[i]; set({ ff: nf }); } };
+      const fctx = { sel, subjects: sjN };
+      const fields = d.fields.reduce((acc, fd, i) => {
+        if (fd[3] && !fd[3](fctx)) return acc;
+        const kind = fd[1], many = kind === FIELD.FILES, cap = many ? UPLOADS_MAX : SINGLE, fl = ff[i] || [], fi = fl[0];
+        const isTexts = kind === FIELD.TEXTS, tl = isTexts ? (Array.isArray(fv[i]) && fv[i].length ? fv[i] : ['']) : [];
+        const setTexts = (a) => set({ fv: Object.assign({}, fv, { [i]: a }) });
+        return acc.concat([{ t: fd[0], ph: fd[2] || '', v: isTexts ? tl.map((x) => x.trim()).filter(Boolean).join(TEXTS_SEP) : fv[i] || '', min: today, accept: FILE_ACCEPT, wide: kind === FIELD.AREA || many || isTexts,
+          isTexts, canAddText: tl.length < TEXTS_MAX, addTextT: TEXTS_ADD, addText: () => setTexts(tl.concat([''])),
+          texts: tl.map((v, j) => ({ v, ph: j ? TEXTS_MORE_PH : fd[2] || '', aria: TEXTS_NTH + (j + 1), canDrop: tl.length > TEXTS_MIN, xT: TEXTS_DROP + (j + 1),
+            input: (e) => { const a = tl.slice(); a[j] = e.target.value; setTexts(a); }, drop: () => setTexts(tl.filter((_, k) => k !== j)) })), maxT: TEXT_MAX, maxA: AREA_MAX, rows: AREA_ROWS, clearT: FILE_CLEAR,
+          isText: kind === FIELD.TEXT, isArea: kind === FIELD.AREA, isDate: kind === FIELD.DATE, isFile: kind === FIELD.FILE, isFiles: many, isPlain: !many && !isTexts,
+          fileT: fi ? fi.n : FILE_PROMPT, hasFile: !!fi, thumb: fi && fi.u ? fi.u : '', hasThumb: !!(fi && fi.u), fileList: fl.map((x) => x.n).join(FILE_LIST_SEP),
+          canAdd: fl.length < cap, isFull: fl.length >= cap, addT: UPLOADS_ADD + MID_DOT + fl.length + UPLOADS_OF + cap, fullT: UPLOADS_FULL + MID_DOT + cap + UPLOADS_OF + cap,
+          files: fl.map((x, j) => ({ n: x.n, u: x.u, hasU: !!x.u, noU: !x.u, xT: UPLOADS_DROP + x.n, drop: () => { revoke(x); setFiles(i, fl.filter((_, k) => k !== j)); } })),
+          input: (e) => set({ fv: Object.assign({}, fv, { [i]: e.target.value }) }), pick: pickFiles(i, cap),
+          clear: () => { fl.forEach(revoke); setFiles(i, []); } }]);
+      }, []);
+      let run = 0;
+      fields.forEach((x, j) => {
+        run = x.wide ? 0 : run + 1;
+        const lone = run % FIELD_COLS !== 0 && (j === fields.length - 1 || fields[j + 1].wide);
+        x.cls = Q_FIELD + (x.wide || lone ? Q_WIDE : '');
       });
-      const details = fields.map((x) => ({ k: x.t, v: x.isFile ? (x.hasFile ? x.fileT : '') : x.isDate && x.v ? DATE_FMT.format(new Date(x.v + DATE_NOON)) : x.v })).filter((x) => x.v);
-      const picked = d.steps.reduce((acc, x, i) => acc.concat(x[1] === 'body' ? [{ k: 'Diseño', v: ASSETS[ai][0] }, { k: 'Zona', v: zinfo[0] }, { k: 'Tamaño', v: cm + ' cm' }] : x[1] === 'subj' ? [{ k: 'Quiénes', v: sjTxt }] : x[1] === 'scene' ? [{ k: 'Escena', v: scTxt || 'Sin fondo' }] : [{ k: x[0], v: optTxt(x[3][Math.max(sel[i], 0)]) }]), []).concat(key === 'merch' ? [{ k: 'Tamaño del diseño', v: m3st(PRODS[Math.max(0, sel[0])][1] === 'mug' ? 'mug' : PRODS[Math.max(0, sel[0])][1] === 'tee' ? 'tee' : 'tumbler').cm + ' cm' }] : []);
+      const details = fields.map((x) => ({ k: x.t, v: x.isFile || x.isFiles ? x.fileList : x.isDate && x.v ? DATE_FMT.format(new Date(x.v + DATE_NOON)) : x.v })).filter((x) => x.v);
+      const picked = d.steps.reduce((acc, x, i) => acc.concat(x[1] === 'body' ? [{ k: 'Diseño', v: ASSETS[ai][0] }, { k: 'Zona', v: zinfo[0] }, { k: 'Tamaño', v: cm + ' cm' }] : x[1] === 'subj' ? [{ k: 'Quiénes', v: sjTxt }] : x[1] === 'scene' ? [{ k: 'Escena', v: scTxt || SCENES[0][0] }] : [{ k: x[0], v: optTxt(x[3][Math.max(sel[i], 0)]) }]), []).concat(key === 'merch' ? [{ k: 'Tamaño del diseño', v: m3st(PRODS[Math.max(0, sel[0])][1] === 'mug' ? 'mug' : PRODS[Math.max(0, sel[0])][1] === 'tee' ? 'tee' : 'tumbler').cm + ' cm' }] : []);
       const folio = 'RM21-' + d.pre + '-0' + (142 + sel.reduce((a, b) => a + Math.max(b, 0), 0));
-      const waUrl = WA_URL + WA_PHONE + WA_QUERY + encodeURIComponent([WA_HI + folio + WA_HI_END, [d.kind].concat(picked.map((x) => x.v)).join(WA_SEP), WA_RANGE + rg(lo * f, hi * f)].concat(details.map((x) => x.k + WA_KV + x.v), [d.ask]).join(WA_NL));
+      const waUrl = WA_URL + WA_PHONE + WA_QUERY + encodeURIComponent([WA_HI + folio + WA_HI_END, [d.kind].concat(picked.map((x) => x.v)).join(MID_DOT), WA_RANGE + rg(lo * f, hi * f)].concat(details.map((x) => x.k + WA_KV + x.v), [d.ask]).join(WA_NL));
       const hasWorks = !done && !!cur && !special && sel[st] >= 0 && cur[3][sel[st]][4] === DESIGN_WORKS;
       return [{
         title: d.title, sub: d.sub, cName: d.cName, cPct: d.cPct, cUntil: d.cUntil,
         tabs: names.map((t, i) => ({ n: i + 1, t, st: 'display:inline-flex;align-items:center;gap:6px;' + (i === st && !done ? 'color:var(--ink);font-weight:600;' : i < st || done ? 'color:var(--ink);' : 'color:var(--mu);'),
           dot: 'display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:600;' + (i < st || done ? 'background:var(--ac);color:var(--on);' : i === st ? 'border:1.5px solid var(--ac);color:var(--ink);' : 'border:1px solid var(--ln);') })),
         barFill: 'width:' + (done ? 100 : Math.round((st + 1) / total * 100)) + '%',
-        slots, showSlots: !done, sj, scn, ob, isSubj: !done && isSubjStep, isScene: !done && isSceneStep,
-        scenes: SCENES.map((c, i) => ({ t: c[0], on: scn === i ? 'true' : 'false', st: 'padding:8px 14px;border-radius:999px;font-size:14px;' + (scn === i ? 'background:var(--ac);color:var(--on);border:1px solid var(--ac);' : 'background:var(--bg);color:var(--ink);border:1px solid var(--ln);'), pick: () => set({ scn: i }) })),
-        objs: OBJS.map((o, i) => ({ t: o[0], d: o[1], on: ob[i] ? 'true' : 'false', st: 'display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:14px;' + (ob[i] ? 'background:var(--ink);color:var(--bg);border:1px solid var(--ink);' : 'background:var(--bg);color:var(--ink);border:1px solid var(--ln);'), pick: () => { const a = ob.slice(); a[i] = !a[i]; set({ ob: a, scn: scn < 0 ? 0 : scn }); } })),
+        slots, showSlots: !done, sj, scn, ob, tm, wx, fx, isSubj: !done && isSubjStep, isScene: !done && isSceneStep,
+        scenes: SCENES.map(pickOf(scn, 'scn')), times: SCENE_TIMES.map(pickOf(tm, 'tm')), weather: SCENE_WEATHER.map(pickOf(wx, 'wx')), bgfx: SCENE_FX.map(pickOf(fx, 'fx')),
+        objs: OBJS.map((o, i) => ({ t: o[0], i: o[2], on: ob[i] ? 'true' : 'false', pick: () => { const a = ob.slice(); a[i] = !a[i]; set({ ob: a, skip: false }); } })),
+        skipOn: skip ? 'true' : 'false', skipT: skip ? SKIP_ON_T : SKIP_T, skipHint: SKIP_HINT,
+        skip: () => set(skip ? { skip: false } : { skip: true, scn: null, ob: null, tm: null, wx: null, fx: null, st: st + 1 }),
         subj: [['Personas', 0], ['Perros', 1], ['Gatos', 2]].map((o) => ({ t: o[0], n: sj[o[1]],
           minus: () => { const a = sj.slice(); a[o[1]] = Math.max(0, a[o[1]] - 1); set({ subj: a }); },
           plus: () => { const a = sj.slice(); if (a[0] + a[1] + a[2] < 6) a[o[1]] = Math.min(4, a[o[1]] + 1); set({ subj: a }); } })),
@@ -780,7 +839,7 @@ class Component extends DCLogic {
         msgStyle: 'font-size:12px;line-height:1.4;' + (on ? 'color:var(--ink);font-weight:600;' : 'color:var(--mu);'),
         toggle: () => this.setState({ qc: Object.assign({}, qc, { [key]: !on }) }),
         waUrl, doneT: DONE_T, doneSub: DONE_SUB + folio, againT: DONE_AGAIN,
-        submit: () => set({ done: true }), reset: () => { dropUrls(); set({ st: 0, sel: [], subj: [0, 0, 0], scn: null, ob: null, fv: {}, ff: {}, done: false }); }, z, set, sel, cm, ai,
+        submit: () => set({ done: true }), reset: () => { dropUrls(); set({ st: 0, sel: [], subj: [0, 0, 0], scn: null, ob: null, tm: null, wx: null, fx: null, skip: false, fv: {}, ff: {}, done: false }); }, z, set, sel, cm, ai,
         back: () => set({ st: Math.max(0, st - 1) }), backSt: st === 0 ? 'visibility:hidden' : '',
         next: () => { if (canNext && st < nPick + 1) set({ st: st + 1 }); },
         nextT: st === nPick ? 'Ver rango aproximado' : 'Siguiente', hasNeed: !canNext, needT: isSubjStep ? NEED_SUBJ : NEED_PICK, detHint: DETAILS_HINT,
@@ -827,7 +886,7 @@ class Component extends DCLogic {
       d: [58, 'M36 26Q50 16 64 26Q70 40 62 52Q50 60 38 52Q30 40 36 26Z M36 27Q22 31 25 52Q32 52 38 41Z M64 27Q78 31 75 52Q68 52 62 41Z M31 100Q28 72 42 59Q50 55 58 59Q72 72 69 100Z'],
       g: [52, 'M30 42L33 16L45 29Q50 27 55 29L67 16L70 42Q72 58 50 60Q28 58 30 42Z M33 100Q27 76 40 62Q50 58 60 62Q73 76 67 100Z M65 97Q92 96 86 66Q83 63 81 67Q86 88 65 90Z']
     };
-    const dsel = qD.sel, dsj = qD.sj, fmt = dsel[0], tec = dsel[3], dscn = qD.scn, dob = qD.ob, colr = tec === 3;
+    const dsel = qD.sel, dsj = qD.sj, fmt = dsel[0], tec = dsel[3], dscn = qD.scn, dob = qD.ob, dtm = qD.tm, dwx = qD.wx, dfx = qD.fx, colr = tec === 3;
     const PAP = [[132, 170], [128, 197], [150, 210]];
     const pp = fmt >= 0 ? PAP[fmt] : [140, 180];
     const ppx = 110 - pp[0] / 2, ppy = 122 - pp[1] / 2;
@@ -852,6 +911,16 @@ class Component extends DCLogic {
       if (dscn === 5) { bg.push({ d: R(X, Y, PW, PH * .7), fill: mono('#efe3d0', '#ecebe6') }, { d: R(X + PW * .12, Y + PH * .14, PW * .26, PH * .24), fill: mono('#cfe8f5', '#f7f7f4') }, { d: R(X + PW * .62, Y + PH * .2, PW * .2, PH * .16), fill: mono('#c9785b', '#d6d3cb') }, { d: R(X, Y + PH * .7, PW, PH * .3), fill: mono('#b98a5e', '#d6d3cb') }); }
       if (dscn === 6) { bg.push({ d: R(X, Y, PW, PH), fill: mono('#ece6f6', '#efeee9') }, { d: R(X, Y + PH * .72, PW, PH * .28), fill: mono('#d9cfe9', '#dedcd4') }); }
     }
+    const wxs = [];
+    const WX_COLS = 7, WX_ROWS = 6, WX_RAIN_W = 1.2, WX_RAIN_H = 7, WX_SNOW_R = 1.6, WX_TOP = 0.08;
+    if (fmt >= 0 && (dwx === WX_RAIN || dwx === WX_SNOW)) {
+      for (let r = 0; r < WX_ROWS; r++) for (let c = 0; c < WX_COLS; c++) {
+        const wx0 = X + PW * (c + (r % 2 ? 0.75 : 0.25)) / WX_COLS, wy0 = Y + PH * (WX_TOP + r / WX_ROWS);
+        wxs.push(dwx === WX_RAIN ? { d: 'M' + f1(wx0) + ' ' + f1(wy0) + 'l' + f1(WX_RAIN_W) + ' 0l' + f1(-WX_RAIN_W * 2) + ' ' + f1(WX_RAIN_H) + 'l' + f1(-WX_RAIN_W) + ' 0Z', fill: mono('#6f8fb3', '#9c9a94') }
+          : { d: 'M' + f1(wx0 - WX_SNOW_R) + ' ' + f1(wy0) + 'a' + WX_SNOW_R + ' ' + WX_SNOW_R + ' 0 1 0 ' + f1(WX_SNOW_R * 2) + ' 0a' + WX_SNOW_R + ' ' + WX_SNOW_R + ' 0 1 0 ' + f1(-WX_SNOW_R * 2) + ' 0Z', fill: '#ffffff' });
+      }
+    }
+    const tint = fmt >= 0 && dtm >= 0 ? SCENE_TIMES[dtm] : fmt >= 0 && dwx === WX_CLOUD ? TINT_CLOUD : SCENE_TIMES[TIME_NOON];
     const objs = [];
     const OB_PAD = 6, OB_GAP = 4, OB_LIFT = 0.17, OB_SIZE = 0.78, OB_BOX = 100, OB_MIN = 0.11;
     const picks = fmt < 0 ? [] : OBJS.filter((o, i) => dob[i]);
@@ -867,9 +936,9 @@ class Component extends DCLogic {
       list.forEach((o, j) => { const w = ws[j] * k, sc = w / OB_BOX, ox = x0 + slot * (j + 0.5) - w / 2; objs.push({ d: o[2], fill: mono(o[3], '#a9a6a0'), stroke: tc[1], sw: f1(1.2 / sc), tf: 'translate(' + f1(ox) + ' ' + f1(base - PH * OB_LIFT - w) + ') scale(' + sc.toFixed(3) + ')' }); });
     });
     const dp = {
-      bg, objs,
+      bg, objs, wx: wxs, tint: tint[4] === TINT_NONE ? TINT_NONE : mono(tint[4], TINT_GRAY), tintO: String(tint[5]), blurStd: BLUR_STD, bgFx: fmt >= 0 && (dfx === FX_BLUR || dfx === FX_BOKEH) ? BLUR_REF : null,
       px: f1(ppx), py: f1(ppy), pw: pp[0], ph: pp[1], paper: fmt >= 0 ? '#fbfaf6' : 'none', edge: fmt >= 0 ? 'rgba(0,0,0,.18)' : 'var(--mu)', dash: fmt >= 0 ? '0' : '5 4',
-      empty: kinds.length === 0, hasFmt: fmt >= 0, fmt: fmt >= 0 ? QUOTES.drawing.steps[0][3][fmt][0] + ' · ' + QUOTES.drawing.steps[0][3][fmt][1] : '',
+      empty: kinds.length === 0, hasFmt: fmt >= 0, fmt: fmt >= 0 ? QUOTES.drawing.steps[0][3][fmt][0] + MID_DOT + QUOTES.drawing.steps[0][3][fmt][1] : '',
       figs: kinds.map((k, i) => {
         const w = FIG[k][0] * 0.82 * fit, sc = w / 76 * (k === 'p' ? 1.05 : 1.1);
         const x = cx0 + w * 0.8 / 2; cx0 += w * 0.8;
@@ -906,7 +975,8 @@ class Component extends DCLogic {
       pcols: PCOLS.map((c, i) => ({ t: c[0], btn: 'width:36px;height:36px;border-radius:50%;padding:0;background:' + c[1] + ';' + (i === ci ? 'border:2px solid var(--ac);box-shadow:0 0 0 3px var(--bg) inset;' : 'border:1px solid var(--ln);'), pick: () => this.setState({ pc: i }) })),
       mural: GAL_KEYS.reduce((o, k) => { o[k] = GAL_ITEMS[k].slice(0, MURAL_N).map((it, i) => ({ t: it.t, st: it.src ? MURAL_BG + it.src + MURAL_BG_END : '', open: (e) => window.rmGallery.open(GAL_TITLES[k], GAL_ITEMS[k], i, e.currentTarget) })); return o; }, {}),
       gal: GAL_KEYS.reduce((o, k) => { o[k] = { open: (e) => window.rmGallery.open(GAL_TITLES[k], GAL_ITEMS[k], window.rmGallery.GRID, e.currentTarget) }; return o; }, {}),
-      qOpen: ['tattoo', 'drawing', 'merch'].reduce((o, k) => { const on = !!(S.qo || {})[k]; const flip = () => this.setState({ qo: Object.assign({}, S.qo || {}, { [k]: !on }) }); o[k] = { on, closed: !on, t: 'Simular mi ' + { tattoo: 'tatuaje', drawing: 'retrato', merch: 'impresión' }[k] + ' y su costo', closeT: Q_CLOSE_T, open: flip,
+      qOpen: ['tattoo', 'drawing', 'merch'].reduce((o, k) => { const on = !!(S.qo || {})[k]; const flip = () => this.setState({ qo: Object.assign({}, S.qo || {}, { [k]: !on }) }); o[k] = { on, closed: !on, t: Q_OPEN_T, closeT: Q_CLOSE_T,
+        open: (e) => { const sc = e.currentTarget.closest(Q_SECTION); flip(); requestAnimationFrame(() => { const q = sc && sc.querySelector(Q_PANEL); if (q) q.scrollIntoView({ block: 'start', behavior: 'smooth' }); }); },
         close: (e) => { const sc = e.currentTarget.closest(Q_SECTION); flip(); requestAnimationFrame(() => { const b = sc && sc.querySelector(Q_OPEN_BTN); if (b) { b.scrollIntoView({ block: 'center', behavior: 'smooth' }); b.focus({ preventScroll: true }); } }); } }; return o; }, {}),
       six: [{ t: 'Trabajo reciente' }, { t: '' }, { t: '' }, { t: '' }, { t: '' }, { t: '' }],
       products: [{ t: 'Tazas' }, { t: 'Playeras' }, { t: 'Termos' }, { t: 'Otros productos' }],
