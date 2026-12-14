@@ -118,7 +118,7 @@ const CM_MIN = 3, CM_MAX = 40, BODY_LO = [500, 160], BODY_HI = [900, 280];
 const NEED_PHOTO = 'Sube al menos una imagen para continuar', NEED_EL = 'Cada tatuaje necesita al menos un elemento';
 const EL_TOOLS = { flip: 'Invertir', left: 'Girar a la izquierda (mantén para seguir)', right: 'Girar a la derecha (mantén para seguir)', rot: 'Giro', size: 'Tamaño', dup: 'Duplicar', up: 'Pasar adelante', lock: 'Bloquear', unlock: 'Bloqueado', prev: 'Elemento anterior', next: 'Elemento siguiente', of: ' de ' };
 const TAT_THIN = 0.4, TAT_FORMS = [['Cuadrado', 1, 1], ['A lo largo', TAT_THIN, 1], ['A lo ancho', 1, TAT_THIN]], FORM_LAB = 'Forma', DEG_RAD = 180 / Math.PI, DIM_SEP = ' × ', DEG_SIGN = '°', WHEEL_ZOOM = 0.002, SWIPE_PX = 50, SWIPE_SKIP = 'input,.q-fonts,.q-tools,.q-car-d';
-const STEP_OPTS = 3, ROT_HOLD_MS = 320, ROT_EVERY_MS = 40, ROT_HOLD_STEP = 3, ROT_SEL = '[data-rot]', KEEP_SEL = '.q-tats,.q-where .q-chips,.q-shapes,.q-car-d', KEEP_ON = ':scope>[data-on="true"],:scope>[aria-pressed="true"]', KEEP_AT = 'data-on-i', KEEP_SLACK = 2;
+const STEP_OPTS = 3, ROT_HOLD_MS = 320, ROT_EVERY_MS = 40, ROT_HOLD_STEP = 3, ROT_SEL = '[data-rot]', CP_OPEN = '.q-cpw:has(.q-cplist)', CP_BTN = '.q-cpbtn', CP_LIST = '.q-cpw .q-cplist', CP_WRAP = '.q-cpw', CP_BLOCK = 'nearest', SMOOTH = 'smooth', REDUCED_MQ = '(prefers-reduced-motion: reduce)', ESC_KEY = 'Escape', KEEP_SEL = '.q-tats,.q-where .q-chips,.q-shapes,.q-car-d', KEEP_ON = ':scope>[data-on="true"],:scope>[aria-pressed="true"]', KEEP_AT = 'data-on-i', KEEP_SLACK = 2;
 const TATS_MAX = 3, TAT_ONE = 'Tatuaje', TAT_LAB = 'Tatuaje ', TAT_ADD = 'Otro tatuaje', TAT_DROP = 'Quitar tatuaje ', TATS_LAB = 'Tus tatuajes';
 const COUNT_ASK = '¿Cuántos elementos lleva este tatuaje?', COUNT_HINT = 'Los dejamos listos para que edites uno por uno', COUNT_LAB = 'Elementos', COUNT_OPTS = [1, 2, 3], SLOT_LAB = 'Elemento ', SLOT_ASK = '¿Qué es este elemento?';
 const UP_ADD = 'Subir imagen', UP_MORE = 'Subir otra', ADD_PHOTO = 'Foto', ADD_PHOTO_D = 'Tu imagen o dibujo', EDIT_HINT = 'Arrastra un elemento para moverlo, o el recuadro para mover todo. Pellizca o gira con dos dedos para ajustar el elegido.', SUM_LAB = 'Tu selección';
@@ -673,6 +673,17 @@ class Component extends DCLogic {
         ['pointerup', 'pointercancel', 'blur'].forEach((n) => (n === 'blur' ? window : document).addEventListener(n, stop));
         document.addEventListener('click', (e) => { const r = rotOf(e); if (r && e.detail === 0) this._qT.rotEl(r[0], r[1] * EL_ROT); });
       }
+      if (!this._cfn) {
+        const shut = (w, focus) => { const b = w.querySelector(CP_BTN); if (!b) return; b.click(); if (focus) b.focus(); };
+        this._cfn = (e) => document.querySelectorAll(CP_OPEN).forEach((w) => { if (!w.contains(e.target)) shut(w, false); });
+        document.addEventListener('pointerdown', this._cfn);
+        document.addEventListener('keydown', (e) => { if (e.key === ESC_KEY) document.querySelectorAll(CP_OPEN).forEach((w) => shut(w, true)); });
+      }
+      const cpl = document.querySelector(CP_LIST);
+      if (cpl && cpl !== this._cpl) cpl.scrollIntoView({ block: CP_BLOCK, behavior: matchMedia(REDUCED_MQ).matches ? JUMP_BEHAVIOR : SMOOTH });
+      if (!cpl && this._cpw && this._cpw.isConnected && (!document.activeElement || document.activeElement === document.body)) { const b = this._cpw.querySelector(CP_BTN); if (b) b.focus({ preventScroll: true }); }
+      this._cpl = cpl;
+      this._cpw = cpl ? cpl.closest(CP_WRAP) : null;
       document.querySelectorAll('input.q-slider').forEach((r) => { if (r.value !== r.getAttribute('value')) r.value = r.getAttribute('value'); });
       if (!this._mfn) { this._mfn = () => { if (this._mraf) return; this._mraf = requestAnimationFrame(() => { this._mraf = 0; this.morphPaint(); }); }; window.addEventListener('scroll', this._mfn, { capture: true, passive: true }); window.addEventListener('resize', this._mfn); }
       this.morphPaint();
