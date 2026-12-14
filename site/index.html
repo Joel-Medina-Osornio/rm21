@@ -186,7 +186,7 @@
 <div class="q-trace"><sc-for list="{{trace}}" as="tr" hint-placeholder-count="5"><span style="{{tr.st}}">{{tr.t}}</span></sc-for></div>
 <button type="button" class="q-apply" onClick="{{q.reset}}" style="align-self: center">Nueva cotización</button>
 </div></sc-if>
-<sc-if value="{{q.showNav}}" hint-placeholder-val="{{ true }}"><div class="q-nav"><button type="button" class="q-apply" onClick="{{q.back}}" style="{{q.backSt}}">Atrás</button><sc-if value="{{q.showLive}}" hint-placeholder-val="{{ true }}"><span class="q-live" aria-live="polite"><span class="q-live-k">{{q.liveK}}</span><span class="dt q-live-v">{{q.rangeDisc}}</span></span></sc-if><span class="q-next"><sc-if value="{{q.hasNeed}}" hint-placeholder-val="{{ false }}"><span class="q-need">{{q.needT}}</span></sc-if><sc-if value="{{q.isScene}}" hint-placeholder-val="{{ false }}"><button type="button" class="sc-skip" aria-pressed="{{q.skipOn}}" onClick="{{q.skip}}">{{q.skipT}}</button></sc-if><button type="button" class="btn" onClick="{{q.next}}" style="{{q.nextSt}}">{{q.nextT}}</button></span></div></sc-if>
+<sc-if value="{{q.showNav}}" hint-placeholder-val="{{ true }}"><div class="q-nav"><button type="button" class="q-apply" onClick="{{q.back}}" style="{{q.backSt}}">Atrás</button><sc-if value="{{q.showLive}}" hint-placeholder-val="{{ true }}"><span class="q-live" aria-live="polite"><span class="q-live-k">{{q.liveK}}</span><span class="dt q-live-v">{{q.rangeDisc}}</span></span></sc-if><span class="q-next"><sc-if value="{{q.hasNeed}}" hint-placeholder-val="{{ false }}"><span class="q-need">{{q.needT}}</span></sc-if><button type="button" class="btn" onClick="{{q.next}}" style="{{q.nextSt}}">{{q.nextT}}</button></span></div></sc-if>
 </div>
 </div>
 </div></dialog>
@@ -220,18 +220,16 @@
 </div>
 <sc-if value="{{s.drawingQuote.show}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{qOpen.drawing.on}}" hint-placeholder-val="{{ false }}"><sc-for list="{{q_drawing}}" as="q" hint-placeholder-count="1">
-<div class="quote rv">
+<dialog class="q-modal" aria-label="{{q.title}}"><div class="quote q-cfg">
 <div class="q-head"><div style="display: flex; flex-direction: column; gap: 6px"><span class="dt" style="font-size: 26px; line-height: 1.1">{{q.title}}</span><span style="font-size: 14px; color: var(--mu)">{{q.sub}}</span></div><button type="button" class="q-close" onClick="{{qOpen.drawing.close}}" aria-label="{{qOpen.drawing.closeT}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg><span>{{qOpen.drawing.closeT}}</span></button></div>
-<div class="q-steps"><sc-for list="{{q.tabs}}" as="tb" hint-placeholder-count="5"><span style="{{tb.st}}"><b style="{{tb.dot}}">{{tb.n}}</b>{{tb.t}}</span></sc-for></div>
+<div class="q-steps"><sc-for list="{{q.tabs}}" as="tb" hint-placeholder-count="5"><sc-if value="{{tb.can}}" hint-placeholder-val="{{ false }}"><button type="button" class="q-tab" style="{{tb.st}}" onClick="{{tb.go}}" aria-label="{{tb.goT}}"><b style="{{tb.dot}}">{{tb.n}}</b>{{tb.t}}</button></sc-if><sc-if value="{{tb.cant}}" hint-placeholder-val="{{ true }}"><span style="{{tb.st}}" aria-current="{{tb.cur}}"><b style="{{tb.dot}}">{{tb.n}}</b>{{tb.t}}</span></sc-if></sc-for></div>
 <div class="q-bar"><span style="{{q.barFill}}"></span></div>
 <sc-if value="{{q.showSel}}" hint-placeholder-val="{{ false }}"><div class="q-sel"><button type="button" class="q-sel-b" onClick="{{q.selToggle}}" aria-expanded="{{q.selOpenA}}"><span class="q-sel-k">{{q.selPh}}</span><span class="q-sel-v">{{q.selLine}}</span><svg class="q-sel-c" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><sc-if value="{{q.selOpen}}" hint-placeholder-val="{{ false }}"><div class="q-slotgrid"><sc-for list="{{q.slots}}" as="sl" hint-placeholder-count="4"><span style="{{sl.st}}"><span style="opacity: .55; font-size: 10px; letter-spacing: .06em; text-transform: uppercase">{{sl.k}}</span>{{sl.v}}</span></sc-for></div></sc-if></div></sc-if>
 <div class="{{q.workCls}}">
 <div class="q-left"><div class="q-stage"><div class="dpv">
-<svg viewBox="0 0 220 260" class="dsvg" role="img" aria-label="Vista previa del dibujo"><defs><clipPath id="dclip"><rect x="{{dp.px}}" y="{{dp.py}}" width="{{dp.pw}}" height="{{dp.ph}}"></rect></clipPath></defs>
+<svg viewBox="0 0 220 260" class="dsvg" role="img" aria-label="Vista previa del dibujo">
 <rect x="{{dp.px}}" y="{{dp.py}}" width="{{dp.pw}}" height="{{dp.ph}}" fill="{{dp.paper}}" stroke="{{dp.edge}}" stroke-dasharray="{{dp.dash}}" stroke-width="1.2" rx="2"></rect>
 <sc-if value="{{dp.empty}}" hint-placeholder-val="{{ false }}"><text x="110" y="134" text-anchor="middle" font-size="10" fill="var(--mu)" font-family="var(--fb)">Tu dibujo aparecerá aquí</text></sc-if>
-<g clip-path="url(#dclip)"><sc-for list="{{dp.bg}}" as="bg" hint-placeholder-count="0"><path d="{{bg.d}}" fill="{{bg.fill}}"></path></sc-for></g>
-<sc-for list="{{dp.objs}}" as="ob" hint-placeholder-count="0"><g transform="{{ob.tf}}"><g class="dfig"><path d="{{ob.d}}" fill="{{ob.fill}}" stroke="{{ob.stroke}}" stroke-width="{{ob.sw}}" stroke-linejoin="round"></path></g></g></sc-for>
 <sc-for list="{{dp.figs}}" as="fg" hint-placeholder-count="2"><g transform="{{fg.tf}}"><g class="dfig"><path d="{{fg.d}}" fill="{{fg.fill}}" stroke="{{fg.stroke}}" stroke-width="{{fg.sw}}" stroke-linejoin="round" stroke-linecap="round"></path></g></g></sc-for>
 <sc-if value="{{dp.hasFmt}}" hint-placeholder-val="{{ false }}"><text x="110" y="252" text-anchor="middle" font-size="9" fill="var(--mu)" font-family="var(--fb)">{{dp.fmt}}</text></sc-if>
 </svg>
@@ -241,15 +239,6 @@
 <sc-if value="{{q.isPick}}" hint-placeholder-val="{{ true }}"><div class="q-panel">
 <span class="dt" style="font-size: 22px; line-height: 1.15">{{q.ask}}</span><span style="font-size: 13px; color: var(--mu)">{{q.hint}}</span>
 <div class="q-opts"><sc-for list="{{q.opts}}" as="op" hint-placeholder-count="4"><button type="button" aria-pressed="{{op.on}}" onClick="{{op.pick}}" style="{{op.st}}"><span style="{{op.sw}}"></span><span style="font: 600 15px/1.25 var(--fb)">{{op.t}}</span><span style="font-size: 12px; line-height: 1.35; opacity: .75">{{op.d}}</span></button></sc-for></div>
-</div></sc-if>
-<sc-if value="{{q.isScene}}" hint-placeholder-val="{{ false }}"><div class="q-panel">
-<span class="dt" style="font-size: 22px; line-height: 1.15">¿Cómo visualizas el fondo?</span>
-<span style="font-size: 13px; line-height: 1.45; color: var(--mu)">{{q.skipHint}}</span>
-<span class="q-lab">Lugar</span>
-<div class="sgrid"><sc-for list="{{q.scenes}}" as="sc" hint-placeholder-count="7"><button type="button" class="sopt" aria-pressed="{{sc.on}}" onClick="{{sc.pick}}"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><path d="{{sc.i}}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{sc.t}}</span></button></sc-for></div>
-<span class="q-lab">Elementos en la escena</span>
-<div class="sgrid"><sc-for list="{{q.objs}}" as="ob" hint-placeholder-count="5"><button type="button" class="sopt" aria-pressed="{{ob.on}}" onClick="{{ob.pick}}"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><path d="{{ob.i}}" fill="currentColor" stroke="none"></path></svg><span>{{ob.t}}</span></button></sc-for></div>
-<span style="font-size: 12px; color: var(--mu)">Todo es opcional: puedes describir más detalles del fondo en el siguiente paso</span>
 </div></sc-if>
 <sc-if value="{{q.isSubj}}" hint-placeholder-val="{{ false }}"><div class="q-panel">
 <span class="dt" style="font-size: 22px; line-height: 1.15">¿Quién aparece?</span>
@@ -288,10 +277,10 @@
 <div class="q-trace"><sc-for list="{{trace}}" as="tr" hint-placeholder-count="5"><span style="{{tr.st}}">{{tr.t}}</span></sc-for></div>
 <button type="button" class="q-apply" onClick="{{q.reset}}" style="align-self: center">Nueva cotización</button>
 </div></sc-if>
-<sc-if value="{{q.showNav}}" hint-placeholder-val="{{ true }}"><div class="q-nav"><button type="button" class="q-apply" onClick="{{q.back}}" style="{{q.backSt}}">Atrás</button><span class="q-next"><sc-if value="{{q.hasNeed}}" hint-placeholder-val="{{ false }}"><span class="q-need">{{q.needT}}</span></sc-if><sc-if value="{{q.isScene}}" hint-placeholder-val="{{ false }}"><button type="button" class="sc-skip" aria-pressed="{{q.skipOn}}" onClick="{{q.skip}}">{{q.skipT}}</button></sc-if><button type="button" class="btn" onClick="{{q.next}}" style="{{q.nextSt}}">{{q.nextT}}</button></span></div></sc-if>
+<sc-if value="{{q.showNav}}" hint-placeholder-val="{{ true }}"><div class="q-nav"><button type="button" class="q-apply" onClick="{{q.back}}" style="{{q.backSt}}">Atrás</button><sc-if value="{{q.showLive}}" hint-placeholder-val="{{ true }}"><span class="q-live" aria-live="polite"><span class="q-live-k">{{q.liveK}}</span><span class="dt q-live-v">{{q.rangeDisc}}</span></span></sc-if><span class="q-next"><sc-if value="{{q.hasNeed}}" hint-placeholder-val="{{ false }}"><span class="q-need">{{q.needT}}</span></sc-if><button type="button" class="btn" onClick="{{q.next}}" style="{{q.nextSt}}">{{q.nextT}}</button></span></div></sc-if>
 </div>
 </div>
-</div>
+</div></dialog>
 </sc-for></sc-if>
 </sc-if>
 </div>
@@ -317,9 +306,9 @@
 </div>
 <sc-if value="{{s.merchQuote.show}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{qOpen.merch.on}}" hint-placeholder-val="{{ false }}"><sc-for list="{{q_merch}}" as="q" hint-placeholder-count="1">
-<div class="quote rv">
+<dialog class="q-modal" aria-label="{{q.title}}"><div class="quote q-cfg">
 <div class="q-head"><div style="display: flex; flex-direction: column; gap: 6px"><span class="dt" style="font-size: 26px; line-height: 1.1">{{q.title}}</span><span style="font-size: 14px; color: var(--mu)">{{q.sub}}</span></div><button type="button" class="q-close" onClick="{{qOpen.merch.close}}" aria-label="{{qOpen.merch.closeT}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg><span>{{qOpen.merch.closeT}}</span></button></div>
-<div class="q-steps"><sc-for list="{{q.tabs}}" as="tb" hint-placeholder-count="5"><span style="{{tb.st}}"><b style="{{tb.dot}}">{{tb.n}}</b>{{tb.t}}</span></sc-for></div>
+<div class="q-steps"><sc-for list="{{q.tabs}}" as="tb" hint-placeholder-count="5"><sc-if value="{{tb.can}}" hint-placeholder-val="{{ false }}"><button type="button" class="q-tab" style="{{tb.st}}" onClick="{{tb.go}}" aria-label="{{tb.goT}}"><b style="{{tb.dot}}">{{tb.n}}</b>{{tb.t}}</button></sc-if><sc-if value="{{tb.cant}}" hint-placeholder-val="{{ true }}"><span style="{{tb.st}}" aria-current="{{tb.cur}}"><b style="{{tb.dot}}">{{tb.n}}</b>{{tb.t}}</span></sc-if></sc-for></div>
 <div class="q-bar"><span style="{{q.barFill}}"></span></div>
 <sc-if value="{{q.showSel}}" hint-placeholder-val="{{ false }}"><div class="q-sel"><button type="button" class="q-sel-b" onClick="{{q.selToggle}}" aria-expanded="{{q.selOpenA}}"><span class="q-sel-k">{{q.selPh}}</span><span class="q-sel-v">{{q.selLine}}</span><svg class="q-sel-c" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><sc-if value="{{q.selOpen}}" hint-placeholder-val="{{ false }}"><div class="q-slotgrid"><sc-for list="{{q.slots}}" as="sl" hint-placeholder-count="4"><span style="{{sl.st}}"><span style="opacity: .55; font-size: 10px; letter-spacing: .06em; text-transform: uppercase">{{sl.k}}</span>{{sl.v}}</span></sc-for></div></sc-if></div></sc-if>
 <div class="{{q.workCls}}">
@@ -334,15 +323,6 @@
 <span class="dt" style="font-size: 22px; line-height: 1.15">{{q.ask}}</span><span style="font-size: 13px; color: var(--mu)">{{q.hint}}</span>
 <div class="q-opts"><sc-for list="{{q.opts}}" as="op" hint-placeholder-count="4"><button type="button" aria-pressed="{{op.on}}" onClick="{{op.pick}}" style="{{op.st}}"><span style="{{op.sw}}"></span><span style="font: 600 15px/1.25 var(--fb)">{{op.t}}</span><span style="font-size: 12px; line-height: 1.35; opacity: .75">{{op.d}}</span></button></sc-for></div>
 <sc-if value="{{q.hasWorks}}" hint-placeholder-val="{{ false }}"><span class="q-lab">Elige la obra</span><div class="hrow"><sc-for list="{{q.works}}" as="wk" hint-placeholder-count="5"><button type="button" aria-pressed="{{wk.on}}" onClick="{{wk.pick}}" style="{{wk.st}}"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><path d="{{wk.d}}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{wk.t}}</button></sc-for></div></sc-if>
-</div></sc-if>
-<sc-if value="{{q.isScene}}" hint-placeholder-val="{{ false }}"><div class="q-panel">
-<span class="dt" style="font-size: 22px; line-height: 1.15">¿Cómo visualizas el fondo?</span>
-<span style="font-size: 13px; line-height: 1.45; color: var(--mu)">{{q.skipHint}}</span>
-<span class="q-lab">Lugar</span>
-<div class="sgrid"><sc-for list="{{q.scenes}}" as="sc" hint-placeholder-count="7"><button type="button" class="sopt" aria-pressed="{{sc.on}}" onClick="{{sc.pick}}"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><path d="{{sc.i}}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{sc.t}}</span></button></sc-for></div>
-<span class="q-lab">Elementos en la escena</span>
-<div class="sgrid"><sc-for list="{{q.objs}}" as="ob" hint-placeholder-count="5"><button type="button" class="sopt" aria-pressed="{{ob.on}}" onClick="{{ob.pick}}"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><path d="{{ob.i}}" fill="currentColor" stroke="none"></path></svg><span>{{ob.t}}</span></button></sc-for></div>
-<span style="font-size: 12px; color: var(--mu)">Todo es opcional: puedes describir más detalles del fondo en el siguiente paso</span>
 </div></sc-if>
 <sc-if value="{{q.isSubj}}" hint-placeholder-val="{{ false }}"><div class="q-panel">
 <span class="dt" style="font-size: 22px; line-height: 1.15">¿Quién aparece?</span>
@@ -381,10 +361,10 @@
 <div class="q-trace"><sc-for list="{{trace}}" as="tr" hint-placeholder-count="5"><span style="{{tr.st}}">{{tr.t}}</span></sc-for></div>
 <button type="button" class="q-apply" onClick="{{q.reset}}" style="align-self: center">Nueva cotización</button>
 </div></sc-if>
-<sc-if value="{{q.showNav}}" hint-placeholder-val="{{ true }}"><div class="q-nav"><button type="button" class="q-apply" onClick="{{q.back}}" style="{{q.backSt}}">Atrás</button><span class="q-next"><sc-if value="{{q.hasNeed}}" hint-placeholder-val="{{ false }}"><span class="q-need">{{q.needT}}</span></sc-if><sc-if value="{{q.isScene}}" hint-placeholder-val="{{ false }}"><button type="button" class="sc-skip" aria-pressed="{{q.skipOn}}" onClick="{{q.skip}}">{{q.skipT}}</button></sc-if><button type="button" class="btn" onClick="{{q.next}}" style="{{q.nextSt}}">{{q.nextT}}</button></span></div></sc-if>
+<sc-if value="{{q.showNav}}" hint-placeholder-val="{{ true }}"><div class="q-nav"><button type="button" class="q-apply" onClick="{{q.back}}" style="{{q.backSt}}">Atrás</button><sc-if value="{{q.showLive}}" hint-placeholder-val="{{ true }}"><span class="q-live" aria-live="polite"><span class="q-live-k">{{q.liveK}}</span><span class="dt q-live-v">{{q.rangeDisc}}</span></span></sc-if><span class="q-next"><sc-if value="{{q.hasNeed}}" hint-placeholder-val="{{ false }}"><span class="q-need">{{q.needT}}</span></sc-if><button type="button" class="btn" onClick="{{q.next}}" style="{{q.nextSt}}">{{q.nextT}}</button></span></div></sc-if>
 </div>
 </div>
-</div>
+</div></dialog>
 </sc-for></sc-if>
 </sc-if>
 </div>
