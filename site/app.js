@@ -1047,7 +1047,7 @@ class Component extends DCLogic {
         tabs: vis.map((i, p) => ({ n: p + 1, t: names[i], st: 'display:inline-flex;align-items:center;gap:6px;' + (i === st && !done ? 'color:var(--ink);font-weight:600;' : i < st || done ? 'color:var(--ink);' : 'color:var(--mu);'),
           dot: 'display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:600;' + (i < st || done ? 'background:var(--ac);color:var(--on);' : i === st ? 'border:1.5px solid var(--ac);color:var(--ink);' : 'border:1px solid var(--ln);') })),
         barFill: 'width:' + (done ? 100 : Math.round((pos + 1) / vis.length * 100)) + '%',
-        slots, showSlots: !done, sj, scn, ob, tm, wx, fx, isSubj: !done && isSubjStep, isScene: !done && isSceneStep,
+        slots, sj, scn, ob, tm, wx, fx, isSubj: !done && isSubjStep, isScene: !done && isSceneStep,
         scenes: SCENES.map(pickOf(scn, 'scn')), times: SCENE_TIMES.map(pickOf(tm, 'tm')), weather: SCENE_WEATHER.map(pickOf(wx, 'wx')), bgfx: SCENE_FX.map(pickOf(fx, 'fx')),
         objs: OBJS.map((o, i) => ({ t: o[0], i: o[2], on: ob[i] ? 'true' : 'false', pick: () => { const a = ob.slice(); a[i] = !a[i]; set({ ob: a, skip: false }); } })),
         skipOn: skip ? 'true' : 'false', skipT: skip ? SKIP_ON_T : SKIP_T, skipHint: SKIP_HINT,
