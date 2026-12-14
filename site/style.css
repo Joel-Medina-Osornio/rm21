@@ -656,7 +656,7 @@ label.q-kind:focus-within,.q-file:focus-within{outline:2px solid var(--ac);outli
 .q-el[data-lk="true"]{border-color:var(--ac);border-style:dashed}
 .q-lock{min-height:32px;padding:0 10px;font-size:12px}
 .q-deg{font-weight:600;color:var(--ink);margin-left:6px}
-.q-shapes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.q-shapes{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 .q-shapes>*{flex:none}
 @container sk (min-width: 641px){
 .quote .q-work:not(.q-solo){align-items:stretch}
@@ -730,3 +730,5 @@ html:has(.q-modal[open]){overflow:hidden}
 .q-del:hover,.q-del:focus-visible{background:color-mix(in srgb,var(--q-del) 14%,transparent);border-color:var(--q-del)}
 .q-panel .q-add[data-first="false"]{margin-top:6px;padding-top:14px;border-top:1px solid var(--ln)}
 @container sk (max-width: 640px){.sk[class] .q-del-t{display:none}}
+.q-modal,.q-modal *{scrollbar-width:none}
+.q-modal ::-webkit-scrollbar,.q-modal::-webkit-scrollbar{display:none}
