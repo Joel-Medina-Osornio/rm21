@@ -666,7 +666,7 @@ html:has(.q-modal[open]){overflow:hidden}
 :is(.q-sel-b,.q-cpbtn,.q-recap-c):is(:hover,:focus-visible){border-color:var(--ac);background:color-mix(in srgb,var(--bg),var(--ink) var(--q-hov-hi))}
 .q-apply{transition:filter var(--q-hov-t) ease,outline-color var(--q-hov-t) ease;outline:var(--q-hov-ring) solid transparent;outline-offset:var(--q-hov-gap)}
 .q-apply:is(:hover,:focus-visible){outline-color:var(--ac);filter:brightness(var(--q-hov-bright))}
-.q-zoomc{position:absolute;left:var(--q-corner);bottom:var(--q-corner);z-index:3;display:flex;gap:6px}
+
 .q-build{position:absolute;right:var(--q-corner);bottom:var(--q-corner);z-index:3;display:flex;padding:3px;border:1px solid var(--ln);border-radius:999px;background:var(--bg);box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .q-build-b{min-height:32px;padding:0 11px;border:0;border-radius:999px;background:none;color:var(--mu);font:600 12px/1 var(--fb);cursor:pointer}
 .q-build-b:hover,.q-build-b:focus-visible{color:var(--ink)}
@@ -819,7 +819,7 @@ a.path[style*="--img"] .path-t{color:#fff}
 .gal-play{position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.6);pointer-events:none}
 .gal-play::before{content:"";position:absolute;left:12px;top:9px;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #fff}
 @container sk (max-width: 640px){.sk[class] .q-sub-zone{gap:10px}.sk[class] .q-sub-zone .q-sub-t{font-size:19px}.sk[class] .q-sub-zone .q-tone{gap:6px}.sk[class] .q-sub-zone .q-tones{flex-wrap:nowrap;gap:4px}.sk[class] .q-sub-zone .q-swb{flex:none;width:30px;height:30px}.sk[class] .q-sub-zone .q-sw{width:22px;height:22px}}
-@container sk (max-width: 640px){.sk[class] .q-stage .q-float{gap:2px;padding:3px;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}.sk[class] .q-stage .q-float .q-fbtn{width:32px;height:32px;border:0;background:none;box-shadow:none;color:#fff}.sk[class] .q-stage .q-zoomc .q-fbtn{width:32px;height:32px}}
+@container sk (max-width: 640px){.sk[class] .q-stage .q-float{gap:2px;padding:3px;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}.sk[class] .q-stage .q-float .q-fbtn{width:32px;height:32px;border:0;background:none;box-shadow:none;color:#fff}}
 .q-car{--q-add-w:44px}
 .q-car-t{position:relative;display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:2px;min-width:0}
 .q-car-t::-webkit-scrollbar{display:none}
