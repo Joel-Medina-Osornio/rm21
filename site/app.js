@@ -213,7 +213,7 @@ const zoneSided = (zn, side) => (SIDE_RE.test(zn[1]) && side === SIDE_L ? [zn[0]
 const RIB_TOP_Y = 108; const NAPE_MIN_DEG = 120;
 const FAMILY = { head: ['Cabeza', 1.2, 1.3], hand: ['Mano', 1.15, 1.25], foot: ['Pie', 1.15, 1.25], calf: ['Pantorrilla', 1, 1.05], leg: ['Muslo', 1, 1.05], farm: ['Antebrazo', 1, 1], uarm: ['Brazo', 1, 1.05], sh: ['Hombro', 1.05, 1.1], neck: ['Cuello', 1.1, 1.2] };
 const SIL = (half) => half.concat(half.slice(1, -1).reverse().map((q) => [-q[0], q[1]]));
-const PROF_I = 13, FLAT_I = 14, SEG_RINGS = 8, CYL_SUB = 2, SEG_THIN = 3, CAP_FINE = 4, CAP_THIN = 2, RING_FINE = 32, CYL_N_FINE = 56, CYL_N_BASE = 36, CYL_N_UPC = 5, ZONE_FADE = 0.62, QUAD = 4, ARM_CHAIN_RE = /^(uarm|farm|hand|fg)/, VN_Q = 100, SMOOTH_MIN_PX = 3, ZONE_FRAME = 0.6, ZONE_FRAME_TORSO = 0.45, TORSO_PARTS = new Set(['torso', 'abdomen']), RING_THIN = 8, NO_PICK_RE = /^hd|^fg|straw/;
+const PROF_I = 13, FLAT_I = 14, SEG_RINGS = 16, CYL_SUB = 5, SEG_THIN = 3, CAP_FINE = 6, CAP_THIN = 3, RING_FINE = 44, CYL_N_FINE = 64, CYL_N_BASE = 48, ELL_LAT = 16, ELL_LON = 32, CYL_N_UPC = 5, ZONE_FADE = 0.62, QUAD = 4, ARM_CHAIN_RE = /^(uarm|farm|hand|fg)/, VN_Q = 100, SMOOTH_MIN_PX = 3, ZONE_FRAME = 0.6, ZONE_FRAME_TORSO = 0.45, TORSO_PARTS = new Set(['torso', 'abdomen']), RING_THIN = 8, NO_PICK_RE = /^hd|^fg|straw/;
 const BUILDS = [['Delgado', 0.86], ['Medio', 1], ['Amplio', 1.2]], BUILD_DEF = 1;
 const buildK = (bd) => (BUILDS[bd == null ? BUILD_DEF : bd] || BUILDS[BUILD_DEF])[1];
 const knot = (ks, x, j) => {
@@ -352,7 +352,7 @@ const meshOf = (mdl) => {
       return;
     }
     if (t === 'e') {
-      const cx = p[1], cz = p[2], yc = (p[3] + p[4]) / 2, ry = (p[4] - p[3]) / 2, ax = p[5], bz = p[7], LAT = 10, LON = 20, ctr = [cx, yc, cz];
+      const cx = p[1], cz = p[2], yc = (p[3] + p[4]) / 2, ry = (p[4] - p[3]) / 2, ax = p[5], bz = p[7], LAT = ELL_LAT, LON = ELL_LON, ctr = [cx, yc, cz];
       const P = (i, j) => { const th = i / LAT * Math.PI, ph = j / LON * Math.PI * 2; return [cx + ax * Math.sin(th) * Math.sin(ph), yc - ry * Math.cos(th), cz + bz * Math.sin(th) * Math.cos(ph)]; };
       for (let i = 0; i < LAT; i++) for (let j = 0; j < LON; j++) { const q = i === 0 ? [P(i, j), P(i + 1, j + 1), P(i + 1, j)] : i === LAT - 1 ? [P(i, j), P(i, j + 1), P(i + 1, j)] : [P(i, j), P(i, j + 1), P(i + 1, j + 1), P(i + 1, j)]; push(p, q, ctr); }
       return;
@@ -392,14 +392,14 @@ const frontOf = (mdl, dec, th, wcm) => {
   const ha = wcm * mdl.upc / 2 / rr * DEG_RAD, at = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
   return { limb: span(at(FRONT_N, (u) => u * FULL_TURN), false), ink: wcm ? span(at(FRONT_N, (u) => dec.phi - ha + 2 * ha * u), true) : 0, len: isSeg(p) ? Math.hypot(...v3.sub(p[2], p[1])) / mdl.upc : null };
 };
-const viewOf = (st, mesh) => { const c = Math.cos(rad(st.th)), s = Math.sin(rad(st.th)), c2 = Math.cos(rad(st.ph || 0)), s2 = Math.sin(rad(st.ph || 0)), cy = mesh.cy;
+const viewOf = (st, mesh) => { const ph = Math.max(-PH_MAX, Math.min(PH_MAX, st.ph || 0)), c = Math.cos(rad(st.th)), s = Math.sin(rad(st.th)), c2 = Math.cos(rad(ph)), s2 = Math.sin(rad(ph)), cy = mesh.cy;
   const rot = (q) => { const x1 = q[0] * c + q[2] * s, z1 = -q[0] * s + q[2] * c, dy = q[1] - cy; return [x1, c2 * dy + s2 * z1, -s2 * dy + c2 * z1]; };
   const rotN = (n) => { const x1 = n[0] * c + n[2] * s, z1 = -n[0] * s + n[2] * c; return [x1, c2 * n[1] + s2 * z1, -s2 * n[1] + c2 * z1]; };
   const inv = (v) => { const dy = c2 * v[1] - s2 * v[2], z1 = s2 * v[1] + c2 * v[2]; return [v[0] * c - z1 * s, dy + cy, v[0] * s + z1 * c]; };
   return { rot, rotN, inv };
 };
 const toRgb = (hex) => { const h = (hex || '').trim().replace('#', ''); if (h.length === 3) return [0, 1, 2].map((i) => parseInt(h[i] + h[i], 16)); if (h.length >= 6) return [0, 2, 4].map((i) => parseInt(h.substr(i, 2), 16)); const m = (hex || '').match(/\d+/g); return m ? m.slice(0, 3).map(Number) : [200, 200, 200]; };
-const LIGHT = v3.norm([-0.35, -0.55, 0.78]);
+const LIGHT = v3.norm([-0.35, -0.55, 0.78]), LIGHT_WRAP = 0.45, SHADE_AMB = 0.62, SHADE_DIF = 0.42, SPEC_EXP = 28, SPEC_K = 10, RIM_EXP = 3, RIM_K = 0.16, DPR_MAX = 2, PH_MAX = 30, PH_MAX_ZONE = 18;
 const decToParams = (p, P) => {
   if (p[9] === 's') { const f = segFrame(p), L = Math.hypot(...v3.sub(f.B, f.A)) || 1; let t = v3.dot(v3.sub(P, f.A), f.u) / L; t = Math.max(0.08, Math.min(0.92, t)); const r = v3.sub(P, v3.add(f.A, v3.mul(f.u, t * L))); return { part: p[0], t: Math.round(t * 100) / 100, phi: Math.round(Math.atan2(v3.dot(r, f.e2), v3.dot(r, f.e1)) * 180 / Math.PI) }; }
   const ab = dims(p, P[1]);
@@ -498,7 +498,7 @@ const printHit = (dinfo, sx, sy) => {
 };
 const m3draw = (cv, ctx3) => {
   const mdl = ctx3.mdl, st = ctx3.st, mesh = meshOf(mdl), V = viewOf(st, mesh);
-  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  const dpr = Math.min(DPR_MAX, window.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight;
   if (!W || !H) return null;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
@@ -552,7 +552,7 @@ const m3draw = (cv, ctx3) => {
     }
     const f = it.f, p = f.p, col = p[10] === 'ink' ? [17, 17, 17] : (p[10] === 'dark' || (f.top && p[12] === 'open')) ? dark : base;
     const fade = mdl.focus && p[0] !== mdl.focus ? ZONE_FADE : 0;
-    const tint = (nv) => { const L = Math.max(0, v3.dot(nv, LIGHT)), sh = 0.58 + 0.5 * L, spec = Math.pow(L, 14) * 45; return 'rgb(' + col.map((v, i) => Math.min(255, Math.round((v * sh + spec) * (1 - fade) + bgc[i] * fade))).join(',') + ')'; };
+    const tint = (nv) => { const L = Math.max(0, (v3.dot(nv, LIGHT) + LIGHT_WRAP) / (1 + LIGHT_WRAP)), sh = SHADE_AMB + SHADE_DIF * L, spec = Math.pow(L, SPEC_EXP) * SPEC_K, rim = Math.pow(1 - Math.max(0, Math.min(1, nv[2])), RIM_EXP) * RIM_K; return 'rgb(' + col.map((v, i) => Math.min(255, Math.round((v * sh + spec + (255 - v) * rim) * (1 - fade) + bgc[i] * fade))).join(',') + ')'; };
     const sp = it.vs.map(S);
     g.beginPath(); sp.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath();
     let cs = tint(it.nv);
@@ -895,7 +895,7 @@ class Component extends DCLogic {
       const apply = () => {
         raf = 0; if (!last || this._pinch) return;
         const R = (info && info.R) || 0, ex = last[0] - p0[0], ey = last[1] - p0[1], dx = ex * Math.cos(R) + ey * Math.sin(R), dy = ey * Math.cos(R) - ex * Math.sin(R);
-        if (mode === 'rot') commit({ th: Math.round(m0.th + dx * 0.7), ph: Math.max(-70, Math.min(70, Math.round((m0.ph || 0) + dy * 0.5))) });
+        if (mode === 'rot') commit({ th: Math.round(m0.th + dx * 0.7), ph: ((lim) => Math.max(-lim, Math.min(lim, Math.round((m0.ph || 0) + dy * 0.5))))((this._m3[key] || ctx).za > 1 ? PH_MAX_ZONE : PH_MAX) });
         else if (mode === 'it') { const q = printHit(info.dinfo, last[0], last[1]), c = this._m3[key] || ctx; if (q) c.move(hit.it.k, q.x + grab[0], q.y + grab[1]); }
         else if (mode === 'em') { const q = printHit(eh.A, last[0], last[1]); if (q) ed.move(eh.j, eh.e0[0] + (q.x - eh.m.ox) / eh.m.F - eh.q0[0], eh.e0[1] + (q.y - eh.m.oy) / eh.m.F - eh.q0[1]); }
         else if (mode === 'ero') ed.gest(eh.j, null, eh.r0 + eh.sg * (Math.atan2(last[1] - eh.c[1], last[0] - eh.c[0]) - eh.a0) * DEG_RAD);
