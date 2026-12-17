@@ -183,16 +183,18 @@ const LOCK_D = 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3', UNLOCK_D = 'M6 11h1
 const EL_TOOLS = { flip: 'Invertir', dup: 'Duplicar', up: 'Enviar adelante', back: 'Enviar atrás', del: 'Eliminar', menu: 'Opciones del elemento', lock: 'Bloquear', unlock: 'Desbloquear' };
 const SQUARE_ASP = [1, 1], DEG_RAD = 180 / Math.PI, DIM_SEP = ' × ', DEG_SIGN = '°', WHEEL_ZOOM = 0.002, SWIPE_PX = 50, SWIPE_SKIP = 'input,.q-fonts,.q-tools';
 const STEP_OPTS = 3, CP_OPEN = '.q-cpw:has(.q-cplist)', CP_BTN = '.q-cpbtn', CP_LIST = '.q-cpw .q-cplist', CP_WRAP = '.q-cpw', CP_BLOCK = 'nearest', SMOOTH = 'smooth', REDUCED_MQ = '(prefers-reduced-motion: reduce)', ESC_KEY = 'Escape', KEEP_SEL = '.q-tats,.q-where .q-chips,.q-shgrid,.q-car-d', KEEP_ON = ':scope>[data-on="true"],:scope>[aria-pressed="true"]', KEEP_AT = 'data-on-i', KEEP_SLACK = 2;
-const TATS_MAX = 3, TAT_ONE = 'Tatuaje', TAT_LAB = 'Tatuaje ', TAT_ADD = 'Agregar tatuaje ', TAT_DROP = 'Eliminar tatuaje ', TATS_LAB = 'Tus tatuajes';
-const WIDE_MQ = '(min-width: 600px)', ELS_LAB = 'Elementos', SHOW_T = 'Mostrar', EL_CLOSE_T = 'Ocultar', DEL_ICON = 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3';
+const TATS_MAX = 3, TAT_ONE = 'Tatuaje', TAT_LAB = 'Tatuaje ', TAT_ADD = 'Agregar tatuaje ', TAT_DROP = 'Eliminar tatuaje ';
+const DEL_ICON = 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3';
 const WHERE_LAB = 'Zona';
+const Q_TAT_SEL = '.quote-t'; const ICON_VB = '0 0 100 100', ICON_VB_SM = '0 0 24 24';
+const SUB_ZONE = 'zone', SUB_EDIT = 'edit', EDITING_T = 'Estás editando ', CHG_ZONE_T = 'Cambiar zona', ZONE_ASK = '¿Dónde lo quieres?', ZONE_HINT = 'Elige la zona; luego diseñas el tatuaje', GO_EDIT_T = 'Continuar con el diseño', ADD_TO_T = 'Agrega a tu tatuaje', ELS_FULL_T = 'Máximo ' + ELS_MAX + ' elementos';
 const LONG_PRESS_MS = 480, PT_MOUSE = 'mouse', EL_MENU_CLS = 'q-elmenu', EL_MENU_GAP = 8, EL_MENU_W = 180, EL_MENU_H = 256, DEG_HALF = 180, ROT_TIP_GAP = 28, Z_FRONT = 1, Z_BACK = -1;
-const ADD_PHOTO = 'Foto', ADD_PHOTO_D = 'Tu imagen o dibujo', UNDO_T = 'Deshacer', REDO_T = 'Rehacer', ZOOM_IN_T = 'Acercar', ZOOM_OUT_T = 'Alejar', ZOOM_STEP = 1.25, FLAT_ZOOM_MAX = 6, ZOOM_DBL = 2, M3_WHEEL_STEP = 1.12, ZOOM_PREC = 100, M3_KEY_T = 'T', NEXT_T = 'Siguiente', OPTS_CLS = 'q-opts', OPTS_SW_CLS = ' q-opts-sw', OPTS_TWO_CLS = ' q-opts-two', ADD_EL_T = 'Agregar elemento ', HIST_MAX = 50, HIST_GAP_MS = 500, SUM_LAB = 'Tu selección';
+const ADD_PHOTO = 'Foto', ADD_PHOTO_D = 'Tu imagen o dibujo', UNDO_T = 'Deshacer', REDO_T = 'Rehacer', ZOOM_IN_T = 'Acercar', ZOOM_OUT_T = 'Alejar', ZOOM_STEP = 1.25, FLAT_ZOOM_MAX = 6, ZOOM_DBL = 2, M3_WHEEL_STEP = 1.12, ZOOM_PREC = 100, M3_KEY_T = 'T', NEXT_T = 'Siguiente', OPTS_CLS = 'q-opts', OPTS_SW_CLS = ' q-opts-sw', OPTS_TWO_CLS = ' q-opts-two', HIST_MAX = 50, HIST_GAP_MS = 500, SUM_LAB = 'Tu selección';
 const VIEW_3D = 'Ver en 3D', VIEW_FLAT = 'Ver plano', VIEW_3D_ICON = 'M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5', VIEW_FLAT_ICON = 'M5 5h14v14H5zM5 12h14M12 5v14', FLAT_SKIN = '#a39d95', FLAT_INK = '#151515', FLAT_FIT = 84, M3_ROLL_MIN = 0.2, M3_ROLL_EXP = 3, M3_ZOOM_MAX = 4, FLAT_MID = 50, FLAT_VB = 100, HD_PX = 8, HD_FRAC = 0.22, ROT_PX = 16, ROT_FRAC = 0.4, ROT_OUT = 0.7, FLAT_PX_DEF = 420, HD_REACH_PX = 18, HD_CORNERS = [[0, 0, 'nw'], [1, 0, 'ne'], [0, 1, 'sw'], [1, 1, 'se']], HD_ROT = 'rot', ROT_CORNER = 'nw', ROT_ICON = 24, ROT_CLICK_DEG = 25, ROT_DRAG_PX = 4, ROT_T = 'Girar: toca para ' + ROT_CLICK_DEG + DEG_SIGN + ', arrastra para girar libre', TEXT_FIT = 160, TEXT_FS_MAX = 34;
 const ZONE_DIMS = { Antebrazo: [9, 26], Brazo: [11, 30], Hombro: [16, 18], Pecho: [34, 22], Costillas: [18, 25], Abdomen: [30, 26], Espalda: [40, 45], 'Espalda baja': [36, 20], Cuello: [12, 10], Cabeza: [16, 18], Mano: [9, 10], Nuca: [12, 10], Muslo: [18, 40], Pantorrilla: [12, 35], Pie: [9, 22], Cintura: [14, 18] }, ZONE_DEF = [20, 20];
 const SEL_PH = 'Tu selección', CM_UNIT = ' cm', IMG_ICON = 'M4 6h16v12H4z M4 16l5-5 4 4 3-3 4 4 M15 9.5a1.5 1.5 0 1 0 0.01 0';
 const ZONE_GROUPS = ['Superior', 'Medio', 'Inferior'], ZG_TOP = 0, ZG_MID = 1, ZG_LOW = 2;
-const ZONE_FIG = 'M16 6m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M16 10v3M10 13h12M11 13l1 15h8l1 -15M10 13l-2 8l-1 7l-0.5 3M22 13l2 8l1 7l0.5 3M13 28l-0.5 9v8l-1.5 2.5M19 28l0.5 9v8l1.5 2.5';
+const ZONE_FIG = 'M17.2 9.7C17.65 10 16.97 11.07 17.5 11.5C18.03 11.93 19.55 12.05 20.4 12.3C21.25 12.55 22.05 12.62 22.6 13C23.15 13.38 23.38 13.83 23.7 14.6C24.02 15.37 24.23 16.53 24.5 17.6C24.77 18.67 25.08 19.83 25.3 21C25.52 22.17 25.65 23.43 25.8 24.6C25.95 25.77 26.05 27 26.2 28C26.35 29 26.7 29.9 26.7 30.6C26.7 31.3 26.43 31.95 26.2 32.2C25.97 32.45 25.57 32.33 25.3 32.1C25.03 31.87 24.83 31.48 24.6 30.8C24.37 30.12 24.13 29.03 23.9 28C23.67 26.97 23.4 25.77 23.2 24.6C23 23.43 22.9 22.17 22.7 21C22.5 19.83 22.22 18.3 22 17.6C21.78 16.9 21.58 16.48 21.4 16.8C21.22 17.12 21.05 18.55 20.9 19.5C20.75 20.45 20.5 21.5 20.5 22.5C20.5 23.5 20.77 24.5 20.9 25.5C21.03 26.5 21.25 27.25 21.3 28.5C21.35 29.75 21.27 31.58 21.2 33C21.13 34.42 20.95 35.67 20.9 37C20.85 38.33 20.93 39.67 20.9 41C20.87 42.33 20.48 43.98 20.7 45C20.92 46.02 22 46.58 22.2 47.1C22.4 47.62 22.4 47.93 21.9 48.1C21.4 48.27 19.73 48.45 19.2 48.1C18.67 47.75 18.85 47.18 18.7 46C18.55 44.82 18.38 42.5 18.3 41C18.22 39.5 18.32 38.5 18.2 37C18.08 35.5 17.87 33.1 17.6 32C17.33 30.9 16.87 30.7 16.6 30.4C16.33 30.1 16.2 30.2 16 30.2C15.8 30.2 15.67 30.1 15.4 30.4C15.13 30.7 14.67 30.9 14.4 32C14.13 33.1 13.92 35.5 13.8 37C13.68 38.5 13.78 39.5 13.7 41C13.62 42.5 13.45 44.82 13.3 46C13.15 47.18 13.33 47.75 12.8 48.1C12.27 48.45 10.6 48.27 10.1 48.1C9.6 47.93 9.6 47.62 9.8 47.1C10 46.58 11.08 46.02 11.3 45C11.52 43.98 11.13 42.33 11.1 41C11.07 39.67 11.15 38.33 11.1 37C11.05 35.67 10.87 34.42 10.8 33C10.73 31.58 10.65 29.75 10.7 28.5C10.75 27.25 10.97 26.5 11.1 25.5C11.23 24.5 11.5 23.5 11.5 22.5C11.5 21.5 11.25 20.45 11.1 19.5C10.95 18.55 10.78 17.12 10.6 16.8C10.42 16.48 10.22 16.9 10 17.6C9.78 18.3 9.5 19.83 9.3 21C9.1 22.17 9 23.43 8.8 24.6C8.6 25.77 8.33 26.97 8.1 28C7.87 29.03 7.63 30.12 7.4 30.8C7.17 31.48 6.97 31.87 6.7 32.1C6.43 32.33 6.03 32.45 5.8 32.2C5.57 31.95 5.3 31.3 5.3 30.6C5.3 29.9 5.65 29 5.8 28C5.95 27 6.05 25.77 6.2 24.6C6.35 23.43 6.48 22.17 6.7 21C6.92 19.83 7.23 18.67 7.5 17.6C7.77 16.53 7.98 15.37 8.3 14.6C8.62 13.83 8.85 13.38 9.4 13C9.95 12.62 10.75 12.55 11.6 12.3C12.45 12.05 13.97 11.93 14.5 11.5C15.03 11.07 14.35 10 14.8 9.7C15.25 9.4 16.75 9.4 17.2 9.7ZM16 2a3.7 4.1 0 1 0 0.01 0Z';
 const ZONES = [
   ['Cabeza', 'head', 90, 30, ZG_TOP, 'M16 6m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0'], ['Nuca', 'neck', 180, 70, ZG_TOP, 'M16 10v3'],
   ['Hombro', 'shR', 75, 92, ZG_TOP, 'M10 13h2.5'], ['Brazo', 'uarmR', 35, 0.45, ZG_TOP, 'M10 13l-2 8'], ['Antebrazo', 'farmR', 0, 0.5, ZG_TOP, 'M8 21l-1 7'], ['Mano', 'handR', 180, 0.5, ZG_TOP, 'M7 28l-0.5 3'],
@@ -207,26 +209,70 @@ const zoneSided = (zn, side) => (SIDE_RE.test(zn[1]) && side === SIDE_L ? [zn[0]
 const RIB_TOP_Y = 108; const NAPE_MIN_DEG = 120;
 const FAMILY = { head: ['Cabeza', 1.2, 1.3], hand: ['Mano', 1.15, 1.25], foot: ['Pie', 1.15, 1.25], calf: ['Pantorrilla', 1, 1.05], leg: ['Muslo', 1, 1.05], farm: ['Antebrazo', 1, 1], uarm: ['Brazo', 1, 1.05], sh: ['Hombro', 1.05, 1.1], neck: ['Cuello', 1.1, 1.2] };
 const SIL = (half) => half.concat(half.slice(1, -1).reverse().map((q) => [-q[0], q[1]]));
-const SG = (n, A, B, r0, r1, dark) => [n, A, B, r0, r1, 0, 0, 0, 0, 's', dark ? 'dark' : ''];
-const bodyParts = (armsUp, legsOpen) => {
-  const out = [
-    ['abdomen', 0, 0, 146, 236, 33, 37, 19, 21, 'c'], ['torso', 0, 0, 78, 152, 39, 34, 21, 19, 'c'],
-    ['neck', 0, 0, 54, 84, 10, 11, 10, 11, 'c'], ['head', 0, 1, 8, 64, 20, 20, 23, 23, 'e'],
-    ['shL', -45, 0, 72, 112, 14, 14, 14, 14, 'e'], ['shR', 45, 0, 72, 112, 14, 14, 14, 14, 'e']
-  ];
+const PROF_I = 13, FLAT_I = 14, SEG_RINGS = 8, CYL_SUB = 2, SEG_THIN = 3, CAP_FINE = 4, CAP_THIN = 2, RING_FINE = 16, RING_THIN = 8, NO_PICK_RE = /^hd|^fg|straw/;
+const BUILDS = [['Delgado', 0.86], ['Medio', 1], ['Amplio', 1.2]], BUILD_DEF = 1, BUILD_LAB = 'Complexión';
+const buildK = (bd) => (BUILDS[bd == null ? BUILD_DEF : bd] || BUILDS[BUILD_DEF])[1];
+const knot = (ks, x, j) => {
+  const n = ks.length; if (x <= ks[0][0]) return ks[0][j]; if (x >= ks[n - 1][0]) return ks[n - 1][j];
+  let i = 0; while (x > ks[i + 1][0]) i++;
+  const a = ks[i], b = ks[i + 1], h = b[0] - a[0], u = (x - a[0]) / h, u2 = u * u, u3 = u2 * u;
+  const m = (k) => { const lo = ks[Math.max(0, k - 1)], hi = ks[Math.min(n - 1, k + 1)]; return (hi[j] - lo[j]) / (hi[0] - lo[0]) * h; };
+  return (2 * u3 - 3 * u2 + 1) * a[j] + (u3 - 2 * u2 + u) * m(i) + (-2 * u3 + 3 * u2) * b[j] + (u3 - u2) * m(i + 1);
+};
+const SG = (n, A, B, r0, r1, dark, prof, flat) => { const s = [n, A, B, r0, r1, 0, 0, 0, 0, 's', dark ? 'dark' : '', null, null]; if (prof) s[PROF_I] = prof; if (flat) s[FLAT_I] = flat; return s; };
+const segOff = (p, f, r, cp, sp) => { const k = p[FLAT_I] || [1, 1]; return v3.add(v3.mul(f.e1, r * cp * k[0]), v3.mul(f.e2, r * sp * k[1])); };
+const segR = (p, t) => (p[3] + (p[4] - p[3]) * t) * (p[PROF_I] ? knot(p[PROF_I], t, 1) : 1);
+const PROF = {
+  uarm: [[0, 1.04], [0.3, 1.08], [0.65, 0.97], [1, 0.92]], farm: [[0, 1], [0.22, 1.12], [0.6, 0.92], [1, 0.86]], hand: [[0, 0.92], [0.5, 1.04], [1, 1]],
+  leg: [[0, 1], [0.35, 0.97], [0.85, 0.88], [1, 0.94]], calf: [[0, 0.98], [0.28, 1.16], [0.7, 0.86], [1, 0.8]], foot: [[0, 1], [0.35, 0.92], [0.8, 1.05], [1, 0.95]], fg: [[0, 1], [1, 0.85]]
+};
+const HAND_FLAT = [1.55, 0.62], FOOT_FLAT = [0.7, 1.5];
+const TORSO_K = [[78, 30, 17, -1], [88, 41, 21, 0], [104, 42, 23, 2], [124, 39, 22.5, 1.5], [142, 35, 21, 0.5], [152, 33.5, 20, 0.5]];
+const ABDOMEN_K = [[146, 34, 20.5, 0.5], [166, 32.5, 19.5, 0.5], [186, 33, 20.5, 0], [206, 38, 22.5, -1.5], [224, 41, 23, -2], [236, 39, 21, -1]];
+const NECK_K = [[54, 11.5, 12, 1], [72, 12, 12.5, 0], [84, 18, 14, -1]];
+const FINGERS = [[5.2, 16, 2.15], [1.8, 18.5, 2.2], [-1.6, 17.5, 2.15], [-4.9, 13.5, 1.9]], THUMB = [0.25, 6.5, 13, 2.5, 0.75, 0.66];
+const CYL = (n, x, z, ks, k, cls) => { const sk = ks.map((q) => [q[0], q[1] * k, q[2] * k, q[3] * k]); const ma = Math.max(...sk.map((q) => q[1])), mb = Math.max(...sk.map((q) => q[2])), c = [n, x, z, ks[0][0], ks[ks.length - 1][0], ma, ma, mb, mb, 'c', cls || '', null, null]; c[PROF_I] = sk; return c; };
+const bodyParts = (armsUp, legsOpen, k) => {
+  const ax = 54 + (k - 1) * 40, sx = 47 + (k - 1) * 36, lx = 19 + (k - 1) * 16, hk = Math.sqrt(k), sr = 13 * k;
+  const out = [CYL('abdomen', 0, 0, ABDOMEN_K, k), CYL('torso', 0, 0, TORSO_K, k), CYL('neck', 0, 0, NECK_K, hk), ['head', 0, 1, 8, 64, 19, 19, 22, 22, 'e'],
+    ['shL', -sx, 0, 74, 108, sr, sr, sr, sr, 'e'], ['shR', sx, 0, 74, 108, sr, sr, sr, sr, 'e']];
+  const add3 = (a, b, m) => [a[0] + b[0] * m, a[1] + b[1] * m, a[2] + b[2] * m];
+  const hand = (S, A, B) => {
+    const d = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], L = Math.hypot(d[0], d[1], d[2]) || 1, u = d.map((v) => v / L), z = [0, 0, 1], hb = add3(B, u, -2 * hk);
+    FINGERS.forEach((f, i) => { const b0 = add3(hb, z, f[0] * hk); out.push(SG('fg' + i + S, b0, add3(b0, u, f[1]), f[2] * hk, f[2] * hk, false, PROF.fg)); });
+    const tb = add3(add3(A, u, L * THUMB[0]), z, THUMB[1] * hk), td = [u[0] * THUMB[4], u[1] * THUMB[4], u[2] * THUMB[4] + THUMB[5]];
+    out.push(SG('fgt' + S, tb, add3(tb, td, THUMB[2]), THUMB[3] * hk, THUMB[3] * hk * 0.85, false, PROF.fg));
+  };
   [-1, 1].forEach((sg) => {
-    const S = sg < 0 ? 'L' : 'R';
-    if (armsUp) out.push(SG('uarm' + S, [sg * 46, 92, 0], [sg * 116, 92, 0], 10.5, 8.5), SG('farm' + S, [sg * 116, 92, 1], [sg * 182, 92, 2], 8, 5.5), SG('hand' + S, [sg * 182, 92, 2], [sg * 202, 92, 3], 5.5, 4.5));
-    else out.push(SG('uarm' + S, [sg * 50, 90, 0], [sg * 52, 162, 0], 10.5, 8.5), SG('farm' + S, [sg * 52, 162, 1], [sg * 54, 232, 2], 8, 5.5), SG('hand' + S, [sg * 54, 232, 2], [sg * 55, 256, 3], 5.5, 4.5));
-    if (legsOpen) out.push(SG('leg' + S, [sg * 18, 230, 0], [sg * 32, 330, 0], 17.5, 12.5), SG('calf' + S, [sg * 32, 330, 1], [sg * 44, 412, 1], 11.5, 7), SG('foot' + S, [sg * 44, 412, 1], [sg * 46, 430, 2], 7, 5.5));
-    else out.push(SG('leg' + S, [sg * 17, 230, 0], [sg * 17, 330, 0], 17.5, 12.5), SG('calf' + S, [sg * 16, 330, 1], [sg * 16, 412, 1], 11.5, 7), SG('foot' + S, [sg * 16, 412, 1], [sg * 16, 430, 2], 7, 5.5));
+    const S = sg < 0 ? 'L' : 'R', arm = armsUp ? [[sg * (ax - 4), 92, 0], [sg * (ax + 66), 92, 0], [sg * (ax + 132), 92, 2], [sg * (ax + 152), 92, 3]] : [[sg * ax, 90, 0], [sg * (ax + 2), 162, 0], [sg * (ax + 4), 232, 2], [sg * (ax + 5), 254, 3]];
+    out.push(SG('uarm' + S, arm[0], arm[1], 11.5 * k, 9.5 * k, false, PROF.uarm), SG('farm' + S, arm[1], arm[2], 9.5 * k, 6.2 * k, false, PROF.farm), SG('hand' + S, arm[2], arm[3], 5.5 * hk, 5 * hk, false, PROF.hand, HAND_FLAT));
+    hand(S, arm[2], arm[3]);
+    const fx = legsOpen ? [lx + 1, lx + 15, lx + 27, lx + 29] : [lx, lx, lx - 1, lx - 1];
+    out.push(SG('leg' + S, [sg * fx[0], 230, 0], [sg * fx[1], 330, 0], 20.5 * k, 13.5 * k, false, PROF.leg), SG('calf' + S, [sg * fx[1], 330, 1], [sg * fx[2], 412, 1], 14 * k, 8 * k, false, PROF.calf),
+      SG('foot' + S, [sg * fx[3], 421, -6], [sg * fx[3], 427, 36], 7.5 * hk, 5.5 * hk, false, PROF.foot, FOOT_FLAT));
   });
   return out;
 };
 const BODIES = {};
-const bodyModel = (armsUp, legsOpen) => { const k = (armsUp ? 1 : 0) + '' + (legsOpen ? 1 : 0); return BODIES[k] || (BODIES[k] = { upc: 2.45, max: 40, parts: bodyParts(armsUp, legsOpen) }); };
+const GIRTHS = [['delgado', 0.8], ['medio-delgado', 0.9], ['medio', 1], ['medio-amplio', 1.15], ['amplio', 1.3]], GIRTH_LAB = 'Grosor de la zona', GIRTH_PRE = 'grosor ', GIRTH_AUTO = 'Según complexión';
+const SKIN_TONES = [['Muy claro', '#f1d3bf'], ['Claro', '#e2b99d'], ['Claro medio', '#cf9f7d'], ['Medio', '#b98664'], ['Oliva', '#a07850'], ['Moreno', '#86593b'], ['Moreno oscuro', '#664229'], ['Oscuro', '#4a2f1e']], SKIN_DEF = 3, SKIN_LAB = 'Tono de piel', SKIN_OWN = 'Otro tono', SKIN_OWN_T = 'Personalizado', INK_DARK = '#000000', INK_LIFT_L = 0.22, HEX_RE = /^#[0-9a-f]{6}$/i;
+const lumOf = (hex) => { const n = parseInt(hex.slice(1), 16); return (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; };
+const girthK = (i) => (GIRTHS[i] || GIRTHS[0])[1];
+const girthNear = (k) => GIRTHS.reduce((b, g, i) => (Math.abs(g[1] - k) < Math.abs(GIRTHS[b][1] - k) ? i : b), 0);
+const scalePart = (p, f) => { const q = p.slice(); if (isSeg(q)) { q[3] *= f; q[4] *= f; return q; } [5, 6, 7, 8].forEach((i) => { q[i] *= f; }); if (q[PROF_I]) q[PROF_I] = q[PROF_I].map((r) => [r[0], r[1] * f, r[2] * f, r[3] * f]); return q; };
+const shiftPart = (p, dx, dz) => { const q = p.slice(); if (isSeg(q)) { q[1] = [q[1][0] - dx, q[1][1], q[1][2] - dz]; q[2] = [q[2][0] - dx, q[2][1], q[2][2] - dz]; return q; } q[1] -= dx; q[2] -= dz; return q; };
+const zoneModel = (mdl, part) => {
+  const zc = mdl._zone || (mdl._zone = {}); if (zc[part]) return zc[part];
+  const p = mdl.parts.find((q) => q[0] === part); if (!p) return mdl;
+  const c = isSeg(p) ? v3.mul(v3.add(p[1], p[2]), 0.5) : [p[1], 0, p[2]];
+  return (zc[part] = { upc: mdl.upc, max: mdl.max, zone: true, parts: [shiftPart(p, c[0], c[2])] });
+};
+const bodyModel = (armsUp, legsOpen, bd, zk) => {
+  const b = bd == null ? BUILD_DEF : bd, ov = zk || {}, ks = Object.keys(ov).filter((n) => ov[n] != null).sort(), key = (armsUp ? 1 : 0) + '' + (legsOpen ? 1 : 0) + b + ks.map((n) => n + ov[n]).join('');
+  return BODIES[key] || (BODIES[key] = { upc: 2.45, max: 40, parts: bodyParts(armsUp, legsOpen, buildK(b)).map((p) => (ov[p[0]] != null ? scalePart(p, girthK(ov[p[0]]) / buildK(b)) : p)) });
+};
 const MODELS = {
-  body: bodyModel(false, false),
+  body: bodyModel(false, false, BUILD_DEF),
   mug: { upc: 10, max: 14, persp: true, parts: [SG('hdA', [50, 146, 0], [86, 160, 0], 7, 7), SG('hdB', [86, 160, 0], [86, 238, 0], 7, 7), SG('hdC', [86, 238, 0], [50, 254, 0], 7, 7), ['mug', 0, 0, 110, 280, 52, 52, 52, 52, 'c', '', null, 'open']] },
   tee: { upc: 3.2, max: 35, parts: [['tee', 0, 0, 85, 303, 56, 56, 16, 16, 'c', '', SIL([[0,98],[9,96],[15,91],[19,85],[50,94],[63,104],[86,138],[68,158],[56,144],[56,220],[58,300],[30,302.5],[0,303]])], ['collar', 0, 0, 85, 303, 56, 56, 16, 16, 'c', 'dark', SIL([[0,89.5],[12,88],[19,85],[15,91],[9,96],[0,98]])]] },
   tumbler: { upc: 11, max: 14, parts: [SG('straw', [10, 132, 0], [17, 84, 0], 4.2, 4.2, true), ['tum', 0, 0, 153.6, 330, 48, 40, 48, 40, 'c'], ['lid', 0, 0, 132, 154, 50, 49, 50, 49, 'c', 'dark'], ['hole', 10, 0, 132, 132, 6.5, 6.5, 6.5, 6.5, 'cap', 'ink']] }
@@ -242,9 +288,9 @@ const segFrame = (p) => {
   return { A, B, u, e1, e2 };
 };
 const segAt = (p, t, phi, th) => {
-  const f = segFrame(p), r = lerp(p[3], p[4], t), cp = Math.cos(rad(phi)), sp = Math.sin(rad(phi));
-  const n = [cp * f.e1[0] + sp * f.e2[0], cp * f.e1[1] + sp * f.e2[1], cp * f.e1[2] + sp * f.e2[2]];
-  const P = [lerp(f.A[0], f.B[0], t) + r * n[0], lerp(f.A[1], f.B[1], t) + r * n[1], lerp(f.A[2], f.B[2], t) + r * n[2]];
+  const f = segFrame(p), r = segR(p, t), cp = Math.cos(rad(phi)), sp = Math.sin(rad(phi));
+  const n = [cp * f.e1[0] + sp * f.e2[0], cp * f.e1[1] + sp * f.e2[1], cp * f.e1[2] + sp * f.e2[2]], o = segOff(p, f, r, cp, sp);
+  const P = [lerp(f.A[0], f.B[0], t) + o[0], lerp(f.A[1], f.B[1], t) + o[1], lerp(f.A[2], f.B[2], t) + o[2]];
   const q = rotP(P, th), c = Math.cos(rad(th)), s = Math.sin(rad(th));
   const a0 = rotP(f.A, th), b0 = rotP(f.B, th);
   return { X: q.X, Y: q.Y, NZ: -n[0] * s + n[2] * c, n, ang: Math.atan2(b0.Y - a0.Y, b0.X - a0.X) * 180 / Math.PI };
@@ -282,9 +328,11 @@ const meshOf = (mdl) => {
     const t = p[9];
     if (t === 's') {
       const f = segFrame(p), L = Math.hypot(...v3.sub(f.B, f.A)), ctr = v3.mul(v3.add(f.A, f.B), 0.5), rings = [];
-      for (let k = -4; k <= 0; k++) { const a = k / 4 * Math.PI / 2; rings.push([v3.add(f.A, v3.mul(f.u, p[3] * Math.sin(a))), p[3] * Math.cos(a)]); }
-      for (let k = 0; k <= 4; k++) { const a = k / 4 * Math.PI / 2; rings.push([v3.add(f.B, v3.mul(f.u, p[4] * Math.sin(a))), p[4] * Math.cos(a)]); }
-      const M = 16, ring = (c, r) => { const out = []; for (let i = 0; i < M; i++) { const a = i / M * Math.PI * 2; out.push(v3.add(c, v3.add(v3.mul(f.e1, r * Math.cos(a)), v3.mul(f.e2, r * Math.sin(a))))); } return out; };
+      const thin = p[3] < SEG_THIN, CK = thin ? CAP_THIN : CAP_FINE, ra = segR(p, 0), rb = segR(p, 1);
+      for (let k = -CK; k <= 0; k++) { const a = k / CK * Math.PI / 2; rings.push([v3.add(f.A, v3.mul(f.u, ra * Math.sin(a))), ra * Math.cos(a)]); }
+      for (let k = 1; k < SEG_RINGS; k++) { const tt = k / SEG_RINGS; rings.push([v3.add(f.A, v3.mul(f.u, L * tt)), segR(p, tt)]); }
+      for (let k = 0; k <= CK; k++) { const a = k / CK * Math.PI / 2; rings.push([v3.add(f.B, v3.mul(f.u, rb * Math.sin(a))), rb * Math.cos(a)]); }
+      const M = thin ? RING_THIN : RING_FINE, ring = (c, r) => { const out = []; for (let i = 0; i < M; i++) { const a = i / M * Math.PI * 2; out.push(v3.add(c, segOff(p, f, r, Math.cos(a), Math.sin(a)))); } return out; };
       const R = rings.map((q) => ring(q[0], q[1]));
       for (let j = 0; j < R.length - 1; j++) for (let i = 0; i < M; i++) { const i2 = (i + 1) % M; const loc = v3.add(rings[j][0], v3.mul(v3.sub(rings[j + 1][0], rings[j][0]), 0.5)); push(p, [R[j][i], R[j][i2], R[j + 1][i2], R[j + 1][i]], loc); }
       return;
@@ -305,9 +353,10 @@ const meshOf = (mdl) => {
       for (let i = 0; i < LAT; i++) for (let j = 0; j < LON; j++) { const q = i === 0 ? [P(i, j), P(i + 1, j + 1), P(i + 1, j)] : i === LAT - 1 ? [P(i, j), P(i, j + 1), P(i + 1, j)] : [P(i, j), P(i, j + 1), P(i + 1, j + 1), P(i + 1, j)]; push(p, q, ctr); }
       return;
     }
-    const ring = (y) => { const ab = dims(p, y), out = []; for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2; out.push([p[1] + ab[0] * Math.sin(a), y, p[2] + ab[1] * Math.cos(a)]); } return out; };
-    const r0 = ring(p[3]), r1 = ring(p[4]), ctr = [p[1], (p[3] + p[4]) / 2, p[2]];
-    for (let i = 0; i < N; i++) { const i2 = (i + 1) % N; push(p, [r0[i], r0[i2], r1[i2], r1[i]], ctr); }
+    const ring = (y) => { const ab = dims(p, y), out = []; for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2; out.push([p[1] + ab[0] * Math.sin(a), y, p[2] + (ab[2] || 0) + ab[1] * Math.cos(a)]); } return out; };
+    const ys = p[PROF_I] ? p[PROF_I].reduce((acc, q, i, ks) => i ? acc.concat(Array.from({ length: CYL_SUB }, (_, j) => ks[i - 1][0] + (q[0] - ks[i - 1][0]) * (j + 1) / CYL_SUB)) : [q[0]], []) : [p[3], p[4]];
+    const RS = ys.map(ring), r0 = RS[0], r1 = RS[RS.length - 1], ctr = [p[1], (p[3] + p[4]) / 2, p[2]];
+    for (let j = 0; j < RS.length - 1; j++) for (let i = 0; i < N; i++) { const i2 = (i + 1) % N; push(p, [RS[j][i], RS[j][i2], RS[j + 1][i2], RS[j + 1][i]], ctr); }
     faces.push({ p, pts: r0.slice().reverse(), n: [0, -1, 0], top: true });
     faces.push({ p, pts: r1, n: [0, 1, 0] });
   });
@@ -320,11 +369,11 @@ const meshOf = (mdl) => {
 };
 const surf = (mdl, dec) => {
   const p = mdl.parts.find((q) => q[0] === dec.part); if (!p) return null;
-  if (p[9] === 's') { const f = segFrame(p), t = dec.t == null ? 0.5 : dec.t, r = lerp(p[3], p[4], t), cp = Math.cos(rad(dec.phi)), sp = Math.sin(rad(dec.phi)); const n = v3.norm(v3.add(v3.mul(f.e1, cp), v3.mul(f.e2, sp))); const P = v3.add(v3.add(f.A, v3.mul(v3.sub(f.B, f.A), t)), v3.mul(n, r)); const tv = f.u; return { P, n, tv, tu: v3.norm(v3.cross(tv, n)) }; }
+  if (p[9] === 's') { const f = segFrame(p), t = dec.t == null ? 0.5 : dec.t, r = segR(p, t), cp = Math.cos(rad(dec.phi)), sp = Math.sin(rad(dec.phi)); const n = v3.norm(v3.add(v3.mul(f.e1, cp), v3.mul(f.e2, sp))); const P = v3.add(v3.add(f.A, v3.mul(v3.sub(f.B, f.A), t)), segOff(p, f, r, cp, sp)); const tv = f.u; return { P, n, tv, tu: v3.norm(v3.cross(tv, n)) }; }
   const y = dec.y == null ? (p[3] + p[4]) / 2 : dec.y, sp = Math.sin(rad(dec.phi)), cp = Math.cos(rad(dec.phi));
   if (p[11]) { const s = cp >= 0 ? 1 : -1, ab = dims(p, y); return { P: [p[1] + ab[0] * sp, y, p[2] + s * p[7]], n: [0, 0, s], tu: [s, 0, 0], tv: [0, 1, 0] }; }
   let ab = dims(p, y);
-  const P = [p[1] + ab[0] * sp, y, p[2] + ab[1] * cp], n = v3.norm([sp / ab[0], 0, cp / ab[1]]);
+  const P = [p[1] + ab[0] * sp, y, p[2] + (ab[2] || 0) + ab[1] * cp], n = v3.norm([sp / ab[0], 0, cp / ab[1]]);
   return { P, n, tu: v3.norm([cp * ab[0], 0, -sp * ab[1]]), tv: [0, 1, 0] };
 };
 const frontOf = (mdl, dec, th, wcm) => {
@@ -332,7 +381,7 @@ const frontOf = (mdl, dec, th, wcm) => {
   const c = Math.cos(rad(th || 0)), s = Math.sin(rad(th || 0)), pr = (q) => [q[0] * c + q[2] * s, q[1]], vz = (n) => -n[0] * s + n[2] * c;
   const ax = isSeg(p) ? pr(segFrame(p).u) : [0, 1], al = Math.hypot(ax[0], ax[1]) || 1, nx = -ax[1] / al, ny = ax[0] / al;
   const span = (phis, vis) => { let lo = Infinity, hi = -Infinity; phis.forEach((phi) => { const sf = surf(mdl, Object.assign({}, dec, { phi })); if (!sf || (vis && vz(sf.n) <= FACE_MIN)) return; const q = pr(sf.P), d = q[0] * nx + q[1] * ny; lo = Math.min(lo, d); hi = Math.max(hi, d); }); return hi > lo ? (hi - lo) / mdl.upc : 0; };
-  const rr = isSeg(p) ? lerp(p[3], p[4], dec.t == null ? SEG_MID : dec.t) : (() => { const ab = dims(p, dec.y == null ? (p[3] + p[4]) / 2 : dec.y); return (ab[0] + ab[1]) / 2; })();
+  const rr = isSeg(p) ? segR(p, dec.t == null ? SEG_MID : dec.t) : (() => { const ab = dims(p, dec.y == null ? (p[3] + p[4]) / 2 : dec.y); return (ab[0] + ab[1]) / 2; })();
   const ha = wcm * mdl.upc / 2 / rr * DEG_RAD, at = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
   return { limb: span(at(FRONT_N, (u) => u * FULL_TURN), false), ink: wcm ? span(at(FRONT_N, (u) => dec.phi - ha + 2 * ha * u), true) : 0, len: isSeg(p) ? Math.hypot(...v3.sub(p[2], p[1])) / mdl.upc : null };
 };
@@ -348,7 +397,7 @@ const decToParams = (p, P) => {
   if (p[9] === 's') { const f = segFrame(p), L = Math.hypot(...v3.sub(f.B, f.A)) || 1; let t = v3.dot(v3.sub(P, f.A), f.u) / L; t = Math.max(0.08, Math.min(0.92, t)); const r = v3.sub(P, v3.add(f.A, v3.mul(f.u, t * L))); return { part: p[0], t: Math.round(t * 100) / 100, phi: Math.round(Math.atan2(v3.dot(r, f.e2), v3.dot(r, f.e1)) * 180 / Math.PI) }; }
   const ab = dims(p, P[1]);
   if (p[11]) { const s = P[2] - p[2] >= 0 ? 1 : -1, sp = Math.max(-0.98, Math.min(0.98, (P[0] - p[1]) / ab[0])); let phi = Math.asin(sp) * 180 / Math.PI; if (s < 0) phi = 180 - phi; return { part: p[0], phi: Math.round(phi), y: Math.round(P[1]) }; }
-  return { part: p[0], phi: Math.round(Math.atan2((P[0] - p[1]) / ab[0], (P[2] - p[2]) / ab[1]) * 180 / Math.PI), y: Math.round(P[1]) };
+  return { part: p[0], phi: Math.round(Math.atan2((P[0] - p[1]) / ab[0], (P[2] - p[2] - (ab[2] || 0)) / ab[1]) * 180 / Math.PI), y: Math.round(P[1]) };
 };
 const DECAL_FACING = 0.06, SEG_MID = 0.5, DIM_PREC = 10, PART_CYL = 'c', FACE_MIN = 0.02, FRONT_N = 48, NEAR_CLIP = 4, PH_ART = 'M24 30H76V70H24Z M31 63L44 47L53 57L61 50L70 63 M62 41a4 4 0 1 0 0.1 0', PH_ALPHA = 0.45;
 const PRINT_ART_SHARE = 0.58, PRINT_GAP = 4, PRINT_TOP = -8, PRINT_BOTTOM = 108, PRINT_LINE_MAX = 24, PRINT_EM = 0.8, PRINT_W = 104, ART_BOX = 100, ART_STROKE = 1.9;
@@ -467,7 +516,7 @@ const m3draw = (cv, ctx3) => {
   items.forEach((it) => {
     if (it.decal) {
       const half = st.cm * mdl.upc / 2, dp = mdl.parts.find((q) => q[0] === st.dec.part);
-      const flat = !dp || dp[11], rr = dp ? (dp[9] === 's' ? lerp(dp[3], dp[4], st.dec.t == null ? 0.5 : st.dec.t) : (() => { const ab = dims(dp, st.dec.y == null ? (dp[3] + dp[4]) / 2 : st.dec.y); return (ab[0] + ab[1]) / 2; })()) : 1;
+      const flat = !dp || dp[11], rr = dp ? (dp[9] === 's' ? segR(dp, st.dec.t == null ? SEG_MID : st.dec.t) : (() => { const ab = dims(dp, st.dec.y == null ? (dp[3] + dp[4]) / 2 : st.dec.y); return (ab[0] + ab[1]) / 2; })()) : 1;
       const NS = flat ? 1 : 18, X0 = -12, X1 = 112;
       const aff = (P, tu, tv, n) => { const o = S(V.rot(v3.add(P, v3.mul(n, 0.3)))), pu = S(V.rot(v3.add(P, v3.mul(tu, half)))), pv = S(V.rot(v3.add(P, v3.mul(tv, half)))); return { o, pu, pv, a: (pu[0] - o[0]) / 50, b: (pu[1] - o[1]) / 50, c: (pv[0] - o[0]) / 50, d: (pv[1] - o[1]) / 50 }; };
       const C = aff(sf.P, sf.tu, sf.tv, sf.n), lay = printLayout(g, ctx3);
@@ -508,14 +557,43 @@ const m3pick = (info, mdl, sx, sy) => {
     const d = info.drawn[i], sp = d.sp; let c = false;
     for (let a = 0, b = sp.length - 1; a < sp.length; b = a++) { if (((sp[a][1] > sy) !== (sp[b][1] > sy)) && (sx < (sp[b][0] - sp[a][0]) * (sy - sp[a][1]) / (sp[b][1] - sp[a][1]) + sp[a][0])) c = !c; }
     if (!c) continue;
-    const p = d.it.f.p; if (p[10] === 'dark' || p[10] === 'ink' || p[9] === 'cap' || /^hd|straw/.test(p[0])) return null;
+    const p = d.it.f.p; if (p[10] === 'dark' || p[10] === 'ink' || p[9] === 'cap' || NO_PICK_RE.test(p[0])) return null;
     const R = info.R || 0, ux = sx - info.W / 2, uy = sy - info.H / 2, vx = (ux * Math.cos(R) + uy * Math.sin(R)) / info.k + info.F[0], vy = (uy * Math.cos(R) - ux * Math.sin(R)) / info.k + info.F[1], n = d.it.nv, q = d.it.vs[0];
     const vz = q[2] - (n[0] * (vx - q[0]) + n[1] * (vy - q[1])) / (Math.abs(n[2]) < 1e-3 ? 1e-3 : n[2]);
     return decToParams(p, info.V.inv([vx, vy, vz]));
   }
   return null;
 };
-const M3DEF = { body: { th: 20, dec: { part: 'farmR', phi: 0, t: 0.5 }, cm: 12, au: true, lo: true }, mug: { th: -35, dec: { part: 'mug', phi: 35, y: 195 }, cm: 8 }, tee: { th: 0, dec: { part: 'tee', phi: 0, y: 175 }, cm: 22 }, tumbler: { th: 0, dec: { part: 'tum', phi: 0, y: 236 }, cm: 8 } };
+const M3_HD_R = 6, M3_ROT_GAP = 24, M3_SEL_W = 1.5, M3_SEL_DASH = [5, 4], M3_HD_FILL = '#ffffff';
+const edMap = (ink) => { const F = ART_BOX / Math.max(ink.w, ink.h, 1); return { F, ox: (ART_BOX - ink.w * F) / 2 - ink.x * F, oy: (ART_BOX - ink.h * F) / 2 - ink.y * F }; };
+const artScr = (A, ax, ay) => [A.o[0] + (ax - FLAT_MID) * A.a + (ay - FLAT_MID) * A.c, A.o[1] + (ax - FLAT_MID) * A.b + (ay - FLAT_MID) * A.d];
+const elLocal = (e, x, y) => { const a = -rad(e.r || 0), dx = x - e.x, dy = y - e.y; return [(dx * Math.cos(a) - dy * Math.sin(a)) / (e.sc || 1), (dx * Math.sin(a) + dy * Math.cos(a)) / (e.sc || 1)]; };
+const elWorld = (e, u, v) => { const a = rad(e.r || 0), lx = u * (e.sc || 1), ly = v * (e.sc || 1); return [e.x + lx * Math.cos(a) - ly * Math.sin(a), e.y + lx * Math.sin(a) + ly * Math.cos(a)]; };
+const edAt = (info, ed, sx, sy) => {
+  if (!info || !info.dinfo || !ed || !ed.ink) return null;
+  const h = printHit(info.dinfo, sx, sy); if (!h) return null;
+  const m = edMap(ed.ink), ex = (h.x - m.ox) / m.F, ey = (h.y - m.oy) / m.F;
+  for (let j = ed.els.length - 1; j >= 0; j--) { const e = ed.els[j]; if (!e || !e.k) continue; const l = elLocal(e, ex, ey); if (Math.abs(l[0]) <= FLAT_MID && Math.abs(l[1]) <= FLAT_MID) return { j, e, ex, ey, h, m }; }
+  return { j: null, ex, ey, h, m };
+};
+const edGeo = (info, ed) => {
+  const e = ed && ed.els[ed.sel]; if (!info || !info.dinfo || !e || !e.k || !ed.ink) return null;
+  const m = edMap(ed.ink), A = info.dinfo.A, sc = (p) => artScr(A, p[0] * m.F + m.ox, p[1] * m.F + m.oy);
+  const cs = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map((q) => sc(elWorld(e, q[0] * FLAT_MID, q[1] * FLAT_MID))), c = sc([e.x, e.y]), tm = sc(elWorld(e, 0, -FLAT_MID));
+  const dl = Math.hypot(tm[0] - c[0], tm[1] - c[1]) || 1, ro = [tm[0] + (tm[0] - c[0]) / dl * M3_ROT_GAP, tm[1] + (tm[1] - c[1]) / dl * M3_ROT_GAP];
+  return { j: ed.sel, e, c, cs, tm, ro, flip: A.a * A.d - A.b * A.c < 0 };
+};
+const m3sel = (cv, info, ed, ac) => {
+  const G = edGeo(info, ed); info.sel = G; if (!G) return;
+  const g = cv.getContext('2d'); g.save(); g.strokeStyle = ac; g.lineWidth = M3_SEL_W; g.setLineDash(M3_SEL_DASH);
+  g.beginPath(); G.cs.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath(); g.stroke(); g.setLineDash([]);
+  if (!G.e.lk) {
+    g.beginPath(); g.moveTo(G.tm[0], G.tm[1]); g.lineTo(G.ro[0], G.ro[1]); g.stroke();
+    g.fillStyle = M3_HD_FILL; G.cs.concat([G.ro]).forEach((q) => { g.beginPath(); g.arc(q[0], q[1], M3_HD_R, 0, Math.PI * 2); g.fill(); g.stroke(); });
+  }
+  g.restore();
+};
+const M3DEF = { body: { th: 20, dec: { part: 'farmR', phi: 0, t: 0.5 }, cm: 12, au: true, lo: true, bd: BUILD_DEF }, mug: { th: -35, dec: { part: 'mug', phi: 35, y: 195 }, cm: 8 }, tee: { th: 0, dec: { part: 'tee', phi: 0, y: 175 }, cm: 22 }, tumbler: { th: 0, dec: { part: 'tum', phi: 0, y: 236 }, cm: 8 } };
 const COUPONS = {
   tattoo: [['DICIEMBRE', 15, 'Vigente hasta el 31 de diciembre'], ['PRIMERTATTOO', 10, 'Tu primer tatuaje en el estudio'], ['FLASH', 20, 'Solo diseños del catálogo flash']],
   drawing: [['RETRATO10', 10, 'Vigente hasta el 15 de enero'], ['DUO', 12, 'Retratos de dos personas o más']],
@@ -525,6 +603,7 @@ const rad = (d) => d * Math.PI / 180;
 const lerp = (a, b, t) => a + (b - a) * t;
 const dims = (p, y) => {
   let t = p[4] === p[3] ? 0 : (y - p[3]) / (p[4] - p[3]); t = Math.max(0, Math.min(1, t));
+  if (p[9] === 'c' && p[PROF_I]) return [knot(p[PROF_I], y, 1), knot(p[PROF_I], y, 2), knot(p[PROF_I], y, 3)];
   let a = lerp(p[5], p[6], t), b = lerp(p[7], p[8], t);
   if (p[9] === 'e') { const yc = (p[3] + p[4]) / 2, ry = (p[4] - p[3]) / 2, k = Math.sqrt(Math.max(0.05, 1 - Math.pow((y - yc) / ry, 2))); a *= k; b *= k; }
   return [a, b];
@@ -555,13 +634,13 @@ const decalAt = (p, phi, y, th) => {
   return { X, NZ: (-nx * q.s + nz * q.c) / Math.hypot(nx, nz) };
 };
 const hit3 = (mdl, th, px, py) => {
-  const ps = mdl.parts.filter((p) => p[10] !== 'dark' && p[10] !== 'ink' && p[9] !== 'cap' && !/^hd/.test(p[0])).map((p, i) => ({ p, i, Z: partZ(p, th) })).sort((a, b) => b.Z - a.Z || b.i - a.i);
+  const ps = mdl.parts.filter((p) => p[10] !== 'dark' && p[10] !== 'ink' && p[9] !== 'cap' && !NO_PICK_RE.test(p[0])).map((p, i) => ({ p, i, Z: partZ(p, th) })).sort((a, b) => b.Z - a.Z || b.i - a.i);
   for (const o of ps) {
     const p = o.p;
     if (isSeg(p)) {
       const a = rotP(p[1], th), b = rotP(p[2], th), dx = b.X - a.X, dy = b.Y - a.Y, L2 = dx * dx + dy * dy || 1;
       let t = ((px - a.X) * dx + (py - a.Y) * dy) / L2; t = Math.max(0, Math.min(1, t));
-      const r = lerp(p[3], p[4], t); if (Math.hypot(a.X + dx * t - px, a.Y + dy * t - py) > r) continue;
+      const r = segR(p, t); if (Math.hypot(a.X + dx * t - px, a.Y + dy * t - py) > r) continue;
       const tt = Math.max(0.08, Math.min(0.92, t));
       let best = null, bd = 1e9;
       for (let k = -180; k < 180; k += 4) { const d = segAt(p, tt, k, th); if (d.NZ <= 0.05) continue; const e = Math.hypot(d.X - px, d.Y - py); if (e < bd) { bd = e; best = k; } }
@@ -587,6 +666,44 @@ const zoneOf = (dec) => {
   }
   if (fam === 'neck' && Math.abs(((dec.phi + 540) % 360) - 180) >= NAPE_MIN_DEG) return ['Nuca', 1.05, 1.1];
   return FAMILY[fam] || ['Otra zona', 1.1, 1.2];
+};
+const CR_K = 6, SIL_PREC = 100;
+const capsule = (u, v0, v1, w, tip) => [[u - w, v0], [u - w, v1 - tip], [u - w * 0.55, v1 - tip * 0.15], [u, v1], [u + w * 0.55, v1 - tip * 0.15], [u + w, v1 - tip], [u + w, v0]];
+const tiltCap = (a, b, w) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * w, ny = dx / l * w, tx = dx / l * w, ty = dy / l * w; return [[a[0] + nx, a[1] + ny], [b[0] + nx - tx * 0.6, b[1] + ny - ty * 0.6], [b[0] + tx * 0.4, b[1] + ty * 0.4], [b[0] - nx - tx * 0.6, b[1] - ny - ty * 0.6], [a[0] - nx, a[1] - ny]]; };
+const ribArc = (v, s) => [[-0.92, v + s], [-0.3, v + s * 0.25], [0.35, v - s * 0.1], [0.95, v - s * 0.2]];
+const FLAT_SIL = {
+  Brazo: { o: [[[-1.1, -0.09], [0.2, -0.11], [1.3, -0.07], [1.42, 0.16], [1.3, 0.46], [1.12, 0.78], [1.06, 0.95], [1.1, 1.09], [0, 1.1], [-1.1, 1.09], [-1.06, 0.92], [-1.12, 0.7], [-1.24, 0.42], [-1.18, 0.15]]], l: [[[-0.55, 1.04], [0, 1], [0.5, 1.04]], [[0.5, -0.05], [1.05, 0.2], [1.24, 0.45]], [[-0.4, 0.2], [-0.5, 0.45], [-0.45, 0.72]]] },
+  Antebrazo: { o: [[[-1.2, -0.09], [0, -0.1], [1.26, -0.09], [1.38, 0.14], [1.28, 0.42], [1.12, 0.72], [1.02, 0.94], [0.86, 1.04], [0.8, 1.1], [0, 1.11], [-0.8, 1.1], [-0.86, 1.04], [-1.02, 0.94], [-1.1, 0.7], [-1.24, 0.36], [-1.26, 0.12]]], l: [[[-0.5, 0.01], [0, -0.03], [0.55, 0.02]], [[0.6, 0.05], [0.9, 0.3], [1.0, 0.6]], [[-0.62, 1.03], [0, 1.05], [0.62, 1.03]], [[-0.5, 1.075], [0, 1.09], [0.5, 1.075]]] },
+  Mano: { o: [[[-0.7, -0.09], [0, -0.1], [0.72, -0.09], [0.92, 0.12], [1.0, 0.36], [1.0, 0.56], [0.5, 0.6], [-0.5, 0.6], [-0.95, 0.56], [-0.98, 0.3], [-0.86, 0.06]], capsule(-0.71, 0.52, 0.98, 0.19, 0.1), capsule(-0.24, 0.52, 1.06, 0.2, 0.1), capsule(0.23, 0.52, 1.01, 0.19, 0.1), capsule(0.68, 0.5, 0.88, 0.17, 0.09), tiltCap([-0.78, 0.18], [-1.32, 0.58], 0.17)], l: [[[-0.55, -0.03], [0, -0.05], [0.55, -0.03]], [[-0.84, 0.56], [-0.71, 0.53], [-0.58, 0.56]], [[-0.38, 0.57], [-0.24, 0.54], [-0.1, 0.57]], [[0.1, 0.57], [0.23, 0.54], [0.37, 0.57]], [[0.56, 0.55], [0.68, 0.52], [0.8, 0.55]], [[-0.82, 0.77], [-0.71, 0.76], [-0.6, 0.77]], [[-0.36, 0.8], [-0.24, 0.79], [-0.12, 0.8]], [[0.11, 0.78], [0.23, 0.77], [0.35, 0.78]], [[0.58, 0.71], [0.68, 0.7], [0.78, 0.71]]] },
+  Hombro: { o: [[[-1.3, 0.02], [-0.6, -0.06], [0.2, -0.1], [0.9, -0.02], [1.14, 0.22], [1.14, 0.6], [1.06, 1.09], [0.2, 1.1], [-0.7, 1.09], [-1.06, 0.8], [-1.12, 0.45], [-1.24, 0.2]]], l: [[[-1.2, 0.12], [-0.6, 0.06], [0.05, 0.1]], [[0.45, 1.02], [0.7, 0.7], [0.98, 0.45]]] },
+  Pecho: { o: [[[-0.22, -0.42], [0.22, -0.42], [0.3, -0.26], [0.85, -0.2], [1.12, -0.1], [1.14, 0.45], [1.08, 1.0], [1.04, 1.3], [0, 1.32], [-1.04, 1.3], [-1.08, 1.0], [-1.14, 0.45], [-1.12, -0.1], [-0.85, -0.2], [-0.3, -0.26]]], l: [[[0.12, -0.14], [0.5, -0.2], [0.9, -0.12]], [[-0.12, -0.14], [-0.5, -0.2], [-0.9, -0.12]], [[0.06, 0.82], [0.5, 0.95], [0.92, 0.7]], [[-0.06, 0.82], [-0.5, 0.95], [-0.92, 0.7]], [[0, -0.02], [0, 0.4], [0, 0.72]]] },
+  Espalda: { o: [[[-0.2, -0.09], [0.2, -0.09], [0.3, -0.04], [0.9, 0.0], [1.12, 0.06], [1.1, 0.5], [1.04, 0.85], [1.06, 1.09], [0, 1.1], [-1.06, 1.09], [-1.04, 0.85], [-1.1, 0.5], [-1.12, 0.06], [-0.9, 0.0], [-0.3, -0.04]]], l: [[[0, 0.02], [0, 0.5], [0, 1.06]], [[0.25, 0.14], [0.62, 0.1], [0.72, 0.28], [0.4, 0.48]], [[-0.25, 0.14], [-0.62, 0.1], [-0.72, 0.28], [-0.4, 0.48]]] },
+  'Espalda baja': { o: [[[-1.04, -0.09], [0, -0.1], [1.04, -0.09], [1.02, 0.4], [1.08, 0.8], [1.14, 1.09], [0, 1.1], [-1.14, 1.09], [-1.08, 0.8], [-1.02, 0.4]]], l: [[[0, -0.06], [0, 0.5], [0, 1.08]], [[0.28, 0.78], [0.31, 0.82]], [[-0.28, 0.78], [-0.31, 0.82]]] },
+  Costillas: { o: [[[-1.06, -0.09], [0, -0.1], [1.06, -0.09], [1.12, 0.35], [1.06, 0.75], [1.0, 1.09], [0, 1.1], [-1.0, 1.09], [-1.06, 0.75], [-1.12, 0.35]]], l: [ribArc(0.18, 0.06), ribArc(0.42, 0.07), ribArc(0.66, 0.08), ribArc(0.9, 0.09)] },
+  Abdomen: { o: [[[-1.05, -0.09], [0, -0.1], [1.05, -0.09], [1.03, 0.25], [1.0, 0.5], [1.06, 0.8], [1.14, 1.09], [0, 1.1], [-1.14, 1.09], [-1.06, 0.8], [-1.0, 0.5], [-1.03, 0.25]]], l: [[[-0.92, 0.2], [-0.5, 0.06], [-0.12, -0.06]], [[0.92, 0.2], [0.5, 0.06], [0.12, -0.06]], [[0, 0.04], [0, 0.4]], [[0, 0.52], [0.05, 0.56], [0, 0.6], [-0.05, 0.56], [0, 0.52]], [[-0.95, 1.02], [-0.6, 1.06]], [[0.95, 1.02], [0.6, 1.06]]] },
+  Cintura: { o: [[[-1.1, -0.09], [0, -0.1], [1.1, -0.09], [1.02, 0.25], [1.0, 0.5], [1.08, 0.8], [1.16, 1.09], [0, 1.1], [-1.16, 1.09], [-1.08, 0.8], [-1.0, 0.5], [-1.02, 0.25]]], l: [[[-0.9, 0.86], [0, 0.76], [0.9, 0.7]], [[-0.85, 0.1], [0, 0.02], [0.85, 0.05]]] },
+  Muslo: { o: [[[-1.16, -0.09], [0, -0.11], [1.34, -0.09], [1.4, 0.22], [1.26, 0.6], [1.08, 0.86], [1.04, 0.96], [1.12, 1.09], [0, 1.1], [-1.12, 1.09], [-1.04, 0.96], [-1.06, 0.8], [-1.2, 0.45], [-1.24, 0.12]]], l: [[[-0.45, 1.06], [-0.32, 0.96], [0, 0.93], [0.32, 0.96], [0.45, 1.06]], [[-0.9, -0.05], [0, -0.02], [1.0, -0.06]], [[0.7, 0.1], [0.95, 0.45], [0.9, 0.8]]] },
+  Pantorrilla: { o: [[[-1.14, -0.09], [0, -0.1], [1.14, -0.09], [1.34, 0.12], [1.42, 0.28], [1.3, 0.48], [1.1, 0.72], [1.02, 0.9], [1.0, 1.0], [0.78, 1.1], [0, 1.11], [-0.78, 1.1], [-1.0, 1.0], [-1.04, 0.86], [-1.16, 0.62], [-1.44, 0.34], [-1.4, 0.14]]], l: [[[-0.8, 0.01], [0, 0.04], [0.8, 0.01]], [[0, 0.1], [0.03, 0.3], [0, 0.52]], [[-0.3, 0.62], [0, 0.72], [0.3, 0.62]], [[0.88, 1.0], [0.94, 1.06]], [[-0.88, 1.0], [-0.94, 1.06]]] },
+  Pie: { o: [[[-0.82, -0.09], [0, -0.1], [0.82, -0.09], [0.96, 0.28], [1.1, 0.6], [1.16, 0.82], [0.4, 0.88], [-0.6, 0.88], [-1.12, 0.84], [-1.1, 0.55], [-0.96, 0.24]], capsule(-0.74, 0.78, 1.06, 0.33, 0.14), capsule(-0.18, 0.82, 1.0, 0.18, 0.08), capsule(0.24, 0.82, 0.97, 0.17, 0.08), capsule(0.6, 0.8, 0.94, 0.16, 0.07), capsule(0.94, 0.78, 0.9, 0.15, 0.06)], l: [[[-0.7, 0.04], [0, 0], [0.7, 0.04]], [[-0.92, 0.08], [-0.97, 0.15]], [[0.88, 0.1], [0.92, 0.17]], [[-0.45, 0.2], [-0.52, 0.5], [-0.66, 0.78]], [[0.05, 0.2], [0.1, 0.5], [0.16, 0.8]], [[-0.94, 0.98], [-0.74, 1.0], [-0.54, 0.98]]] },
+  Cabeza: { o: [[[0, -0.1], [0.78, -0.04], [1.14, 0.3], [1.12, 0.7], [0.85, 1.02], [0.5, 1.09], [0.45, 1.2], [-0.45, 1.2], [-0.5, 1.09], [-0.88, 1.0], [-1.14, 0.7], [-1.14, 0.3], [-0.78, -0.04]]], l: [[[-0.1, 0.46], [0.08, 0.42], [0.2, 0.52], [0.18, 0.66], [0.04, 0.76], [-0.08, 0.72]], [[-0.9, 0.5], [-0.4, 0.32], [0.4, 0.3], [0.9, 0.46]]] },
+  Nuca: { o: [[[-0.88, -0.18], [0, -0.22], [0.88, -0.18], [1.02, 0.2], [1.06, 0.62], [1.3, 0.95], [1.5, 1.18], [0, 1.2], [-1.5, 1.18], [-1.3, 0.95], [-1.06, 0.62], [-1.02, 0.2]]], l: [[[-0.88, -0.02], [-0.3, 0.08], [0.3, 0.08], [0.88, -0.02]], [[0, 0.88], [0.04, 0.92], [0, 0.96], [-0.04, 0.92], [0, 0.88]], [[-1.1, 0.8], [-0.6, 0.98]], [[1.1, 0.8], [0.6, 0.98]]] }
+};
+const FLAT_ALIAS = { Cuello: 'Nuca' };
+const crPath = (ps, closed) => {
+  const n = ps.length, at = (i) => ps[closed ? (i + n) % n : Math.max(0, Math.min(n - 1, i))], r = (x) => Math.round(x * SIL_PREC) / SIL_PREC;
+  let d = 'M' + r(ps[0][0]) + ' ' + r(ps[0][1]);
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const a = at(i - 1), b = at(i), c = at(i + 1), e = at(i + 2);
+    d += 'C' + [b[0] + (c[0] - a[0]) / CR_K, b[1] + (c[1] - a[1]) / CR_K, c[0] - (e[0] - b[0]) / CR_K, c[1] - (e[1] - b[1]) / CR_K, c[0], c[1]].map(r).join(' ');
+  }
+  return d + (closed ? 'Z' : '');
+};
+const cw = (ps) => (ps.reduce((a, q, i) => { const n = ps[(i + 1) % ps.length]; return a + q[0] * n[1] - n[0] * q[1]; }, 0) < 0 ? ps.slice().reverse() : ps);
+const silOf = (dec, zx, zy, zw, zh) => {
+  const nm = zoneOf(dec)[0], sh = FLAT_SIL[FLAT_ALIAS[nm] || nm], s = sideOf(dec) === SIDE_L ? -1 : 1, cx = zx + zw / 2;
+  const map = (ls) => ls.map((q) => [cx + s * q[0] * zw / 2, zy + q[1] * zh]);
+  if (!sh) return { sil: crPath(map([[-1, 0], [1, 0], [1, 1], [-1, 1]]), true), lm: '' };
+  return { sil: sh.o.map((ls) => crPath(cw(map(ls)), true)).join(''), lm: sh.l.map((ls) => crPath(map(ls), false)).join('') };
 };
 const TRACE = ['Solicitud', 'Valoración', 'Orden', 'Producción', 'Entrega'];
 const PROMO = ['RM21AMIGO', 5];
@@ -654,7 +771,7 @@ const TOPS = {}, KIDS = {};
 const DEF = {};
 TREE.forEach((t) => { DEF[t[0]] = t[4]; });
 const NAVL = { tattoo: 'Tatuaje', drawing: 'Dibujo', merch: 'Impresión', about: 'Sobre Reyes', process: 'Proceso', reviews: 'Testimonios', faq: 'Preguntas', contact: 'Contacto' };
-const NO_PICK = -1, HD_EL = 'el', M3_TAT = 'T';
+const NO_PICK = -1, HD_EL = 'el', M3_TAT = 'T', ZONE_VIEW_T = 'Zona', BODY_VIEW_T = 'Cuerpo', ZV_LAB = 'Vista 3D';
 const PRODS = [
   ['Taza', 'mug', [96, 88, 88, 108]],
   ['Playera', 'tee', [112, 92, 76, 84]],
@@ -700,7 +817,7 @@ class Component extends DCLogic {
   m3Zoom(key, f, abs) {
     const ctx = this._m3 && this._m3[key]; if (!ctx) return;
     const all = (this.state || {}).m3 || {}, zm = Math.max(1 / (ctx.za || 1), Math.min(M3_ZOOM_MAX, abs ? f : (ctx.st.zm || 1) * f));
-    this.setState({ m3: Object.assign({}, all, { [ctx.sk]: Object.assign({}, ctx.st, { zm: Math.round(zm * ZOOM_PREC) / ZOOM_PREC }) }) });
+    this.setState({ m3: Object.assign({}, all, { [ctx.sk]: Object.assign({}, ctx.raw, { zm: Math.round(zm * ZOOM_PREC) / ZOOM_PREC }) }) });
   }
 
   m3Flip(key) {
@@ -735,24 +852,39 @@ class Component extends DCLogic {
       const rc = () => cv.getBoundingClientRect();
       const loc = (e) => { const r = rc(); return [e.clientX - r.left, e.clientY - r.top]; };
       const p0 = loc(ev), m0 = Object.assign({}, ctx.st), info = this._m3i && this._m3i[key];
-      let mode = 'rot';
+      let mode = 'rot', eh = null, lp = 0;
+      const ed = ctx.ed, G = ed && info && info.sel, near = (q) => q && Math.hypot(p0[0] - q[0], p0[1] - q[1]) <= HD_REACH_PX;
       const hit = ctx.move ? printHit(info && info.dinfo, p0[0], p0[1]) : null, grab = hit && hit.it ? [hit.it.x - hit.x, hit.it.y - hit.y] : null;
-      if (grab) mode = 'it';
-      else if (info && info.dinfo && Math.hypot(p0[0] - info.dinfo.o[0], p0[1] - info.dinfo.o[1]) < Math.max(14, info.dinfo.r)) mode = 'mv';
+      const eAt = ed && !grab ? edAt(info, ed, p0[0], p0[1]) : null, live = ed ? ed.els.filter((e) => e && e.k).length : 0;
+      if (G && !G.e.lk && near(G.ro)) { mode = 'ero'; eh = { j: G.j, c: G.c, a0: Math.atan2(p0[1] - G.c[1], p0[0] - G.c[0]), r0: G.e.r || 0, fx: G.e.fx, sg: G.flip ? -1 : 1 }; }
+      else if (G && !G.e.lk && G.cs.some(near)) { mode = 'ers'; eh = { j: G.j, c: G.c, d0: Math.max(1, Math.hypot(p0[0] - G.c[0], p0[1] - G.c[1])), v0: scWant(G.e), r0: G.e.r || 0 }; }
+      else if (eAt && eAt.j != null) {
+        ed.pick(eAt.j);
+        if (ev.pointerType !== PT_MOUSE) { const cx = ev.clientX, cy = ev.clientY; lp = setTimeout(() => { lp = 0; mode = 'lk'; ed.menu(eAt.j, cx, cy); }, LONG_PRESS_MS); }
+        if (eAt.e.lk) mode = 'lk';
+        else if (live > 1) { mode = 'em'; eh = { j: eAt.j, e0: [eAt.e.x, eAt.e.y], q0: [eAt.ex, eAt.ey], m: eAt.m, A: info.dinfo }; }
+        else mode = 'mv';
+      }
+      if (mode === 'rot' && grab) mode = 'it';
+      else if (mode === 'rot' && info && info.dinfo && Math.hypot(p0[0] - info.dinfo.o[0], p0[1] - info.dinfo.o[1]) < Math.max(14, info.dinfo.r)) mode = 'mv';
       if (cv.setPointerCapture) cv.setPointerCapture(ev.pointerId);
       document.documentElement.classList.add('m3drag'); try { window.getSelection().removeAllRanges(); } catch (e) { }
       let raf = 0, last = null, moved = false;
-      const commit = (nx) => { const S = this.state || {}, all = S.m3 || {}, cur = (this._m3[key] || ctx).st; this.setState({ m3: Object.assign({}, all, { [ctx.sk]: Object.assign({}, cur, nx) }) }); };
+      const commit = (nx) => { const S = this.state || {}, all = S.m3 || {}, cur = (this._m3[key] || ctx).raw; this.setState({ m3: Object.assign({}, all, { [ctx.sk]: Object.assign({}, cur, nx) }) }); };
       const apply = () => {
         raf = 0; if (!last || this._pinch) return;
         const R = (info && info.R) || 0, ex = last[0] - p0[0], ey = last[1] - p0[1], dx = ex * Math.cos(R) + ey * Math.sin(R), dy = ey * Math.cos(R) - ex * Math.sin(R);
         if (mode === 'rot') commit({ th: Math.round(m0.th + dx * 0.7), ph: Math.max(-70, Math.min(70, Math.round((m0.ph || 0) + dy * 0.5))) });
         else if (mode === 'it') { const q = printHit(info.dinfo, last[0], last[1]), c = this._m3[key] || ctx; if (q) c.move(hit.it.k, q.x + grab[0], q.y + grab[1]); }
-        else { const c = this._m3[key] || ctx, h = m3pick(this._m3i[key], c.mdl, last[0], last[1]); if (h) commit({ dec: h }); }
+        else if (mode === 'em') { const q = printHit(eh.A, last[0], last[1]); if (q) ed.move(eh.j, eh.e0[0] + (q.x - eh.m.ox) / eh.m.F - eh.q0[0], eh.e0[1] + (q.y - eh.m.oy) / eh.m.F - eh.q0[1]); }
+        else if (mode === 'ero') ed.gest(eh.j, null, eh.r0 + eh.sg * (Math.atan2(last[1] - eh.c[1], last[0] - eh.c[0]) - eh.a0) * DEG_RAD);
+        else if (mode === 'ers') ed.gest(eh.j, eh.v0 * Math.hypot(last[0] - eh.c[0], last[1] - eh.c[1]) / eh.d0, eh.r0);
+        else if (mode === 'mv') { const c = this._m3[key] || ctx, h = m3pick(this._m3i[key], c.mdl, last[0], last[1]); if (h) commit({ dec: h }); }
       };
-      const mv = (e) => { if (e.isPrimary === false) return; last = loc(e); if (Math.hypot(last[0] - p0[0], last[1] - p0[1]) > 4) moved = true; if (moved && !raf) raf = requestAnimationFrame(apply); };
-      const up = () => {
-        document.documentElement.classList.remove('m3drag');
+      const mv = (e) => { if (e.isPrimary === false) return; last = loc(e); if (Math.hypot(last[0] - p0[0], last[1] - p0[1]) > ROT_DRAG_PX) { moved = true; clearTimeout(lp); lp = 0; } if (moved && !raf) raf = requestAnimationFrame(apply); };
+      const up = (e) => {
+        document.documentElement.classList.remove('m3drag'); clearTimeout(lp);
+        if (!moved && mode === 'ero' && e && e.type === 'pointerup') ed.rot(eh.j, eh.fx ? ROT_CLICK_DEG : -ROT_CLICK_DEG);
         if (!moved && mode === 'rot' && !this._pinch) { const c = this._m3[key] || ctx; if (!c.st.dec) { const h = m3pick(this._m3i && this._m3i[key], c.mdl, p0[0], p0[1]); if (h) commit({ dec: h }); } }
         cv.removeEventListener('pointermove', mv); cv.removeEventListener('pointerup', up); cv.removeEventListener('pointercancel', up);
       };
@@ -770,6 +902,7 @@ class Component extends DCLogic {
         const acc = gv('--ac'); const ac = /^#[0-9a-f]{6}$/i.test(acc) ? acc : '#c9a84c';
         const x3 = { mdl: c.mdl, st: c.st, fit: c.fit, asp: c.asp, art: c.art, texts: c.texts, ap: c.ap, img: c.img ? imgOf(c.img, () => this.m3paint()) : null, fill: fill || '#cccccc', ink: ink || '#111', ac, bg: gv('--bg') || '#000', font: gv('--fb') || 'sans-serif' };
         this._m3i[key] = m3draw(cv, x3); c.za = x3.za;
+        if (c.ed && this._m3i[key]) m3sel(cv, this._m3i[key], c.ed, ac);
       });
     } catch (e) { }
   }
@@ -821,6 +954,7 @@ class Component extends DCLogic {
           if (e.key !== ESC_KEY) return;
           if (this.elMenuClose && this.elMenuClose()) return;
           if (this.fsClose()) return;
+          if (document.querySelector(Q_MODAL + ' ' + Q_TAT_SEL) && this._qT && this._qT.subBack()) return;
           const cps = document.querySelectorAll(CP_OPEN); cps.forEach((w) => shut(w, true));
           if (!cps.length) { const m = document.querySelector(Q_MODAL), b = m && m.querySelector(Q_CLOSE_BTN); if (b) b.click(); }
         });
@@ -848,6 +982,7 @@ class Component extends DCLogic {
       }
       document.querySelectorAll('.m3c:not([data-dr])').forEach((el) => {
         el.setAttribute('data-dr', ''); el.addEventListener('pointerdown', (ev) => this.m3down(ev, el));
+        el.addEventListener('contextmenu', (ev) => { const k = el.getAttribute('data-m'), c = this._m3 && this._m3[k]; if (!c || !c.ed) return; ev.preventDefault(); const r = el.getBoundingClientRect(), h = edAt(this._m3i && this._m3i[k], c.ed, ev.clientX - r.left, ev.clientY - r.top); if (h && h.j != null) c.ed.menu(h.j, ev.clientX, ev.clientY); });
         const zoomBy = (f) => this.m3Zoom(el.getAttribute('data-m'), f);
         el.addEventListener('wheel', (e) => { e.preventDefault(); zoomBy(e.deltaY < 0 ? M3_WHEEL_STEP : 1 / M3_WHEEL_STEP); }, { passive: false });
         el.addEventListener('dblclick', (e) => { e.preventDefault(); this.m3Flip(el.getAttribute('data-m')); });
@@ -1069,9 +1204,9 @@ class Component extends DCLogic {
     const m3st = (mk) => { const v = m3s[mk] || M3DEF[mk]; return Object.assign({}, M3DEF[mk], v); };
     this._m3 = this._m3 || {};
     const m3view = (K, mk, art, fill, ink, pr) => {
-      const st = m3st(mk), mdl = mk === 'body' ? bodyModel(!!st.au, !!st.lo) : MODELS[mk], dec = st.dec;
+      const st = m3st(mk), full = mk === 'body' ? bodyModel(!!st.au, !!st.lo, st.bd, (qz.tattoo || {}).zk) : MODELS[mk], dec = st.dec, mdl = pr && pr.zone && dec ? zoneModel(full, dec.part) : full;
       const set = (nx) => this.setState({ m3: Object.assign({}, m3s, { [mk]: Object.assign({}, st, nx) }) });
-      this._m3[K] = Object.assign({ mdl, st, sk: mk, art, fill, ink, texts: [], img: '', ap: null, move: null }, pr);
+      this._m3[K] = Object.assign({ mdl, st, sk: mk, art, fill, ink, texts: [], img: '', ap: null, move: null }, pr, { raw: st });
       let vis = false;
       if (dec) { const sf = surf(mdl, dec); if (sf) { const V = viewOf(st, meshOf(mdl)); vis = V.rotN(sf.n)[2] > DECAL_FACING; } }
       const def = { th: M3DEF[mk].th, ph: 0, zm: 1 };
@@ -1090,10 +1225,10 @@ class Component extends DCLogic {
       const set = (nz) => this.setState({ qz: Object.assign({}, qz, { [key]: Object.assign({}, z, nz) }) });
       const sel = d.steps.map((st, i) => z.sel[i] == null ? -1 : z.sel[i]);
       const hasEdit = d.steps.some((x) => x[1] === STEP_EDIT), editAt = d.steps.findIndex((x) => x[1] === STEP_EDIT);
-      const mt = m3st('body'), live = { dec: mt.dec, cm: mt.cm, th: mt.th };
+      const mt = m3st('body'), live = { dec: mt.dec, cm: mt.cm, th: mt.th }, tone = z.tone && HEX_RE.test(z.tone) ? z.tone : SKIN_TONES[SKIN_DEF][1], toneAt = SKIN_TONES.findIndex((x) => x[1] === tone), toneInk = lumOf(tone) < INK_LIFT_L ? INK_DARK : FLAT_INK;
       const tatsRaw = z.tats && z.tats.length ? z.tats : [{ els: [] }], at = Math.max(0, Math.min(z.at || 0, tatsRaw.length - 1));
       const tats = tatsRaw.map((t, i) => i === at ? Object.assign({}, t, live) : t), filled = (a) => (a || []).filter((e) => e.k);
-      const allEls = tats[at].els || [], whereOpen = z.zo == null ? !allEls.length || window.matchMedia(WIDE_MQ).matches : !!z.zo, els = allEls, mainEls = filled(els), ae = Math.max(0, Math.min(z.ae || 0, els.length - 1));
+      const allEls = tats[at].els || [], sub = z.sub || (allEls.length ? SUB_EDIT : SUB_ZONE), els = allEls, mainEls = filled(els), ae = Math.max(0, Math.min(z.ae || 0, els.length - 1));
       const sj = z.subj || [0, 0, 0], sjN = sj[0] + sj[1] + sj[2], emS = hasEdit ? (this.state || {}).em : null, rtS = hasEdit ? (this.state || {}).rt : null;
       const signDeg = (v) => { const n = (Math.round(v) % EL_DEG + EL_DEG) % EL_DEG; return n > DEG_HALF ? n - EL_DEG : n; };
       const kindName = (k) => k === KIND_IMG ? IMG_NAME : DESIGN_KINDS.find((x) => x[1] === k)[0], kindIcon = (k) => k === KIND_IMG ? IMG_ICON : DESIGN_KINDS.find((x) => x[1] === k)[2];
@@ -1104,7 +1239,7 @@ class Component extends DCLogic {
       const tn = (i) => tats.length > 1 ? TAT_LAB + (i + 1) : TAT_ONE;
       const reInk = () => this.setState({ ink: (this.state.ink || 0) + 1 }), inkT = (t) => inkOf(t.els || [], drawOf, reInk);
       const aspOf = (t) => { const ink = inkT(t); return ink ? [ink.w / EL_BOX, ink.h / EL_BOX] : SQUARE_ASP; };
-      const bdy = bodyModel(!!mt.au, !!mt.lo), capOf = (t) => ZONE_DIMS[zoneOf(t.dec)[0]] || ZONE_DEF, zdOf = (t) => { const cap = capOf(t), fr = frontOf(bdy, t.dec, t.th, 0); return fr ? [fr.limb, fr.len || cap[1]].map((v) => Math.round(v * DIM_PREC) / DIM_PREC) : cap; };
+      const zk = z.zk || {}, bdy = bodyModel(!!mt.au, !!mt.lo, mt.bd, zk), bk = buildK(mt.bd), partK = (t) => (t.dec && zk[t.dec.part] != null ? girthK(zk[t.dec.part]) : bk), capOf = (t) => { const c = ZONE_DIMS[zoneOf(t.dec)[0]] || ZONE_DEF; return [Math.round(c[0] * partK(t)), c[1]]; }, zdOf = (t) => { const cap = capOf(t), fr = frontOf(bdy, t.dec, t.th, 0); return fr ? [fr.limb, fr.len || cap[1]].map((v) => Math.round(v * DIM_PREC) / DIM_PREC) : cap; };
       const topOf = (t) => { const zd = capOf(t), a = aspOf(t); return Math.max(CM_MIN, Math.min(CM_MAX, Math.floor(Math.min(zd[0] / a[0], zd[1] / a[1])))); };
       const cmOf = (t) => Math.min(t.cm, topOf(t)), sizeOf = (t) => { const c = cmOf(t); return aspOf(t).map((v) => c * v); };
       const sizeTxt = (t) => sizeOf(t).map((v) => Math.max(DIM_MIN, Math.round(v))).join(DIM_SEP) + CM_UNIT, tatWhere = (t) => zoneTxt(t.dec) + SEP + sizeTxt(t), ink3 = (t) => { const ink = inkT(t); return ink ? ink.u : ''; };
@@ -1135,23 +1270,23 @@ class Component extends DCLogic {
       const dupEl = (j) => { const e = allEls[j]; if (e && allEls.length < ELS_MAX) setEls(allEls.slice(0, j + 1).concat([fitEl(Object.assign({}, e, { x: Math.min(EL_BOX, e.x + EL_DUP_OFF), y: Math.min(EL_BOX, e.y + EL_DUP_OFF) }))], allEls.slice(j + 1)), { ae: j + 1 }); };
       const flipEl = (j) => { if (allEls[j]) editEl(j, { fx: !allEls[j].fx }); };
       const dropEl = (j) => { const rest = allEls.filter((_, k) => k !== j); setEls(rest, { ae: Math.max(0, Math.min(j < ae ? ae - 1 : ae, rest.length - 1)) }); };
-      const addEl = (x) => { const n = allEls.length; if (n >= ELS_MAX) return; setEls(allEls.concat([mkEl(n, x[1] === KIND_SHAPE ? { k: x[1], s: 0 } : x[1] === KIND_TEXT ? { k: x[1], t: '', f: 0 } : { k: x[1] }, n + 1)]), { ae: n, addOpen: false, skin: false }); };
+      const addEl = (x) => { const n = allEls.length; if (n >= ELS_MAX) return; setEls(allEls.concat([mkEl(n, x[1] === KIND_SHAPE ? { k: x[1], s: 0 } : x[1] === KIND_TEXT ? { k: x[1], t: '', f: 0 } : { k: x[1] }, n + 1)]), { ae: n, sub: SUB_EDIT }); };
       const imgEl = (x) => ({ k: KIND_IMG, u: URL.createObjectURL(x), n: x.name }), imgFiles = (ev) => { const fl = Array.from(ev.target.files || []).filter((x) => x.type.indexOf(IMG_MIME) === 0); ev.target.value = ''; return fl; };
       const addImgs = (ev) => {
         const fl = imgFiles(ev), out = allEls.slice(), room = out.filter((o) => !o.k).length + ELS_MAX - out.length; if (!fl.length || room <= 0) return;
         let last = ae;
         fl.slice(0, room).forEach((x) => { const j = out.findIndex((o) => !o.k); if (j >= 0) { out[j] = Object.assign({}, out[j], imgEl(x)); last = j; } else { out.push(mkEl(out.length, imgEl(x), out.length + 1)); last = out.length - 1; } });
-        setEls(out, { ae: last, addOpen: false });
+        setEls(out, { ae: last, sub: SUB_EDIT });
       };
       const goTat = (i, list, step) => {
         clearHist(flat((list || tatsRaw).map((t) => t.els || [])).concat(allEls));
         const snap = (list || tatsRaw).map((t, k) => k === at ? Object.assign({}, t, live) : t), nt = snap[i];
-        this.setState({ qz: Object.assign({}, qz, { [key]: Object.assign({}, z, { tats: snap, at: i, ae: 0 }, step == null ? {} : { st: step }) }), m3: Object.assign({}, m3s, { body: Object.assign({}, mt, { dec: nt.dec, cm: nt.cm, th: nt.th }) }) });
+        this.setState({ qz: Object.assign({}, qz, { [key]: Object.assign({}, z, { tats: snap, at: i, ae: 0, sub: null }, step == null ? {} : { st: step }) }), m3: Object.assign({}, m3s, { body: Object.assign({}, mt, { dec: nt.dec, cm: nt.cm, th: nt.th }) }) });
       };
       const addTat = () => {
         if (tats.length >= TATS_MAX) return;
         const used = tats.map((t) => zoneOf(t.dec)[0]), zn = ZONES.find((x) => used.indexOf(x[0]) < 0) || ZONES[0];
-        goTat(tats.length, tatsRaw.concat([Object.assign({ els: [], cm: M3DEF.body.cm }, zoneDec(zn, bodyModel(!!mt.au, !!mt.lo)))]), editAt);
+        goTat(tats.length, tatsRaw.concat([Object.assign({ els: [], cm: M3DEF.body.cm }, zoneDec(zn, bdy))]), editAt);
       };
       const dropTat = (i) => {
         if (tats.length < 2) return;
@@ -1166,19 +1301,19 @@ class Component extends DCLogic {
       const drawOf = (e) => { const t = e.k === KIND_TEXT ? e.t.trim() || kindName(e.k) : ''; const pic = e.k === KIND_IMG; return { isPath: !pic && (e.k === KIND_SHAPE || e.k === KIND_FACE), fill: e.k === KIND_SHAPE && SHAPES[e.s][2] ? FLAT_INK : FILL_NONE, d: e.k === KIND_FACE ? ASSETS[FACE_ASSET][1] : e.k === KIND_SHAPE ? SHAPES[e.s][1] : '', isText: e.k === KIND_TEXT, t, ff: e.k === KIND_TEXT ? 'font-family:' + PRINT_FONTS[e.f][1] : '', fs: Math.round(Math.min(TEXT_FS_MAX, TEXT_FIT / Math.max(1, t.length))), isImg: pic, u: e.u || '' }; };
       const tfOf = (e, x, y, k) => 'translate(' + x + ' ' + y + ') rotate(' + e.r + ') scale(' + (e.fx ? -k : k) + ' ' + k + ') translate(' + -FLAT_MID + ' ' + -FLAT_MID + ')';
       const setTat = (nx) => set({ tats: tatsRaw.map((t, i) => i === at ? Object.assign({}, t, nx) : t) });
-      const roomOf = (t) => { const zd = zdOf(t), lim = Math.max(zd[0], zd[1]), k = FLAT_FIT / lim, sz = sizeOf(t), fr = frontOf(bdy, t.dec, t.th, sz[0]), sq = fr && sz[0] ? Math.min(1, fr.ink / sz[0]) : 1, bt = Math.min(sz[0], lim) * k, bw = bt * sq, bh = Math.min(sz[1], lim) * k; return { zd, k, lim, w: zd[0] * k, h: zd[1] * k, bt, sq, bw, bh, rx: Math.max(0, (zd[0] * k - bw) / 2), ry: Math.max(0, (zd[1] * k - bh) / 2) }; };
+      const roomOf = (t) => { const zd = zdOf(t), lim = Math.max(zd[0], zd[1]), k = FLAT_FIT / lim, sz = sizeOf(t), fr = frontOf(bdy, t.dec, t.th, sz[0]), fit = fr && sz[0] ? Math.min(1, fr.ink / sz[0]) : 1, bt = Math.min(sz[0], lim) * k * fit, bw = bt, bh = Math.min(sz[1], lim) * k * fit; return { zd, k, lim, w: zd[0] * k, h: zd[1] * k, bt, bw, bh, rx: Math.max(0, (zd[0] * k - bw) / 2), ry: Math.max(0, (zd[1] * k - bh) / 2) }; };
       const clampOff = (v, r) => Math.round(Math.max(-r, Math.min(r, v || 0)) * EL_PREC) / EL_PREC;
       const corners = (x, y, w, h, r) => HD_CORNERS.map((c) => ({ c: c[2], x: x + c[0] * w, y: y + c[1] * h, r }));
       const flatOf = (t, list, cur, mode) => {
         const edit = mode === STEP_EDIT, ink = edit ? null : inkT(t), rm = roomOf(t), zd = rm.zd;
-        const es = Math.min(cmOf(t), rm.lim) * rm.k, fe = edit && frontOf(bdy, t.dec, t.th, cmOf(t)), sq = edit ? (fe && cmOf(t) ? Math.min(1, fe.ink / cmOf(t)) : 1) : rm.sq, zw = rm.w, zh = rm.h, bt = edit ? es : rm.bt, bw = bt * sq, bh = edit ? es : rm.bh;
+        const es = Math.min(cmOf(t), rm.lim) * rm.k, fe = edit && frontOf(bdy, t.dec, t.th, cmOf(t)), fit = fe && cmOf(t) ? Math.min(1, fe.ink / cmOf(t)) : 1, zw = rm.w, zh = rm.h, bt = edit ? es * fit : rm.bt, bw = edit ? bt : rm.bw, bh = edit ? bt : rm.bh;
         const bx = FLAT_MID - bw / 2 + clampOff(t.ox, Math.max(0, (zw - bw) / 2)), by = FLAT_MID - bh / 2 + clampOff(t.oy, Math.max(0, (zh - bh) / 2));
         const k = ink ? bt / ink.w : bt / EL_BOX, ox = ink ? ink.x : 0, oy = ink ? ink.y : 0, cx = bx + bw / 2, ix = cx - bt / 2, fzw = FLAT_VB / (S.fz || 1), fzc = S.fc || [FLAT_MID, FLAT_MID], upx = fzw / (S.fpx || FLAT_PX_DEF);
-        const sqTf = 'translate(' + cx + ' 0) scale(' + sq + ' 1) translate(' + -cx + ' 0)';
-        const selOf = (e, x, y, s) => { const a = rad(e.r || 0), co = Math.cos(a), sn = Math.sin(a), f = e.fx ? -s : s, pt = (u, v) => { const lx = f * (u - FLAT_MID), ly = s * (v - FLAT_MID); return [cx + (x + lx * co - ly * sn - cx) * sq, y + lx * sn + ly * co]; }, px = FLAT_VB * s / upx, hr = Math.min(HD_PX, px * HD_FRAC) * upx / 2, ro = Math.min(ROT_PX, px * ROT_FRAC) * upx, mid = pt(FLAT_MID, FLAT_MID), rc = HD_CORNERS.find((c) => c[2] === ROT_CORNER), rp = pt(rc[0] * FLAT_VB, rc[1] * FLAT_VB), dl = Math.hypot(rp[0] - mid[0], rp[1] - mid[1]) || 1, ru = [rp[0] + (rp[0] - mid[0]) / dl * ro * ROT_OUT, rp[1] + (rp[1] - mid[1]) / dl * ro * ROT_OUT];
+        const selOf = (e, x, y, s) => { const a = rad(e.r || 0), co = Math.cos(a), sn = Math.sin(a), f = e.fx ? -s : s, pt = (u, v) => { const lx = f * (u - FLAT_MID), ly = s * (v - FLAT_MID); return [x + lx * co - ly * sn, y + lx * sn + ly * co]; }, px = FLAT_VB * s / upx, hr = Math.min(HD_PX, px * HD_FRAC) * upx / 2, ro = Math.min(ROT_PX, px * ROT_FRAC) * upx, mid = pt(FLAT_MID, FLAT_MID), rc = HD_CORNERS.find((c) => c[2] === ROT_CORNER), rp = pt(rc[0] * FLAT_VB, rc[1] * FLAT_VB), dl = Math.hypot(rp[0] - mid[0], rp[1] - mid[1]) || 1, ru = [rp[0] + (rp[0] - mid[0]) / dl * ro * ROT_OUT, rp[1] + (rp[1] - mid[1]) / dl * ro * ROT_OUT];
           return { hds: HD_CORNERS.filter((c) => c[2] !== ROT_CORNER).map((c) => { const p = pt(c[0] * FLAT_VB, c[1] * FLAT_VB); return { c: c[2], x: p[0], y: p[1], r: hr }; }), rotTf: 'translate(' + ru[0] + ' ' + ru[1] + ') scale(' + ro / ROT_ICON + ')' }; };
         const items = list.map((e, j) => ({ e, j })).filter((o) => o.e.k).map((o) => Object.assign({ j: o.j, on: o.j === cur ? 'true' : 'false', lk: !edit ? 'true' : 'false', fz: o.e.lk ? 'true' : 'false', tf: tfOf(o.e, ix + (o.e.x - ox) * k, by + (o.e.y - oy) * k, o.e.sc * k), hd: edit && o.j === cur && !o.e.lk, rotT: ROT_T }, edit && o.j === cur && !o.e.lk ? selOf(o.e, ix + (o.e.x - ox) * k, by + (o.e.y - oy) * k, o.e.sc * k) : {}, drawOf(o.e)));
-        return { sqTf, vb: [fzc[0] - fzw / 2, fzc[1] - fzw / 2, fzw, fzw].join(' '), fit: FS_FIT_X + FLAT_VB / zw + FS_FIT_Y + FLAT_VB / zh, boxHd: mode === STEP_BODY, hdBox: corners(bx, by, bw, bh, Math.min(HD_PX, bw / upx * HD_FRAC) * upx / 2), zw, zh, zx: FLAT_MID - zw / 2, zy: FLAT_MID - zh / 2, bw, bh, bx, by, skin: FLAT_SKIN, ink: FLAT_INK,
+        return { vb: [fzc[0] - fzw / 2, fzc[1] - fzw / 2, fzw, fzw].join(' '), fit: FS_FIT_X + FLAT_VB / zw + FS_FIT_Y + FLAT_VB / zh, boxHd: mode === STEP_BODY, hdBox: corners(bx, by, bw, bh, Math.min(HD_PX, bw / upx * HD_FRAC) * upx / 2), zw, zh, zx: FLAT_MID - zw / 2, zy: FLAT_MID - zh / 2, bw, bh, bx, by, skin: tone, ink: toneInk,
+          ...silOf(t.dec, FLAT_MID - zw / 2, FLAT_MID - zh / 2, zw, zh),
           zone: zoneTxt(t.dec),
           items, sel: items.filter((o) => o.hd) };
       };
@@ -1205,7 +1340,7 @@ class Component extends DCLogic {
       const names = d.steps.map((x, i) => { const s = scrOf(i); return s ? s[0] : x[0]; }).concat(['Detalles', 'Resumen']);
       const cur = st < nPick ? d.steps[st] : null, grp = cur ? grpOf(st) : [];
       const isSubjStep = !!cur && cur[1] === STEP_SUBJ, isEditStep = !!cur && cur[1] === STEP_EDIT, special = isSubjStep || isEditStep;
-      const hasBody = isEditStep && grp.some((i) => d.steps[i][1] === STEP_BODY), skinView = hasBody && !!z.skin;
+      const hasBody = isEditStep && grp.some((i) => d.steps[i][1] === STEP_BODY), skinView = hasBody && sub === SUB_ZONE;
       const stepOk = (i) => { const k = d.steps[i][1]; return k === STEP_BODY || (k === STEP_EDIT ? tats.every(tatOk) : k === STEP_SUBJ ? sjN > 0 : sel[i] >= 0); };
       const canNext = st < nPick ? grp.every(stepOk) : true;
       const vis = names.map((_, i) => i).filter((i) => i >= nPick || leadOf(i) === i), pos = Math.max(0, vis.indexOf(st));
@@ -1260,11 +1395,15 @@ class Component extends DCLogic {
         x.cls = Q_FIELD + (x.wide || lone ? Q_WIDE : '');
       });
       const details = fields.map((x) => ({ k: x.t, v: x.isFiles ? x.fileList : x.isDate && x.v ? DATE_FMT.format(new Date(x.v + DATE_NOON)) : x.v })).filter((x) => x.v);
-      const picked = d.steps.reduce((acc, x, i) => acc.concat(x[1] === STEP_BODY ? tats.map((t, ti) => ({ k: tn(ti), v: tatTxt(t) })) : x[1] === STEP_EDIT ? [] : x[1] === STEP_SUBJ ? [{ k: 'Quiénes', v: sjTxt }] : [{ k: x[0], v: optTxt(x[3][Math.max(sel[i], 0)]) }]), []).concat(key === 'merch' ? [{ k: 'Tamaño del diseño', v: m3st(PRODS[Math.max(0, sel[0])][1] === 'mug' ? 'mug' : PRODS[Math.max(0, sel[0])][1] === 'tee' ? 'tee' : 'tumbler').cm + ' cm' }] : []);
+      const curDec = tats[at] ? tats[at].dec : null;
+      const girthRows = tats.filter((t, i) => t.dec && zk[t.dec.part] != null && tats.findIndex((u) => u.dec && u.dec.part === t.dec.part) === i).map((t) => ({ k: zoneTxt(t.dec), v: GIRTH_PRE + GIRTHS[zk[t.dec.part]][0] }));
+      const buildRow = [{ k: BUILD_LAB, v: BUILDS[mt.bd == null ? BUILD_DEF : mt.bd][0] }].concat(girthRows, [{ k: SKIN_LAB, v: toneAt >= 0 ? SKIN_TONES[toneAt][0] : SKIN_OWN_T, sw: 'background:' + tone }]);
+      const picked = d.steps.reduce((acc, x, i) => acc.concat(x[1] === STEP_BODY ? tats.map((t, ti) => ({ k: tn(ti), v: tatTxt(t) })).concat(buildRow) : x[1] === STEP_EDIT ? [] : x[1] === STEP_SUBJ ? [{ k: 'Quiénes', v: sjTxt }] : [{ k: x[0], v: optTxt(x[3][Math.max(sel[i], 0)]) }]), []).concat(key === 'merch' ? [{ k: 'Tamaño del diseño', v: m3st(PRODS[Math.max(0, sel[0])][1] === 'mug' ? 'mug' : PRODS[Math.max(0, sel[0])][1] === 'tee' ? 'tee' : 'tumbler').cm + ' cm' }] : []);
       const folio = 'RM21-' + d.pre + '-0' + (142 + sel.reduce((a, b) => a + Math.max(b, 0), 0));
-      const waUrl = WA_URL + WA_PHONE + WA_QUERY + encodeURIComponent([WA_HI + folio + WA_HI_END, [d.kind].concat(picked.map((x) => x.v)).join(SEP), WA_RANGE + rg(lo * f, hi * f)].concat(details.map((x) => x.k + WA_KV + x.v), [d.ask]).join(WA_NL));
-      const addShown = allEls.length ? !!z.addOpen : z.addOpen !== false, adding = addShown && allEls.length > 0, pickAt = adding ? NO_PICK : ae;
-      const toSkin = () => { if (hasBody && !z.skin) set({ skin: true }); };
+      const waUrl = WA_URL + WA_PHONE + WA_QUERY + encodeURIComponent([WA_HI + folio + WA_HI_END, [d.kind].concat(picked.filter((x) => buildRow.indexOf(x) < 0).map((x) => x.v)).join(SEP), WA_RANGE + rg(lo * f, hi * f)].concat(picked.filter((x) => buildRow.indexOf(x) >= 0).concat(details).map((x) => x.k + WA_KV + x.v), [d.ask]).join(WA_NL));
+      const pickAt = ae, zoneSub = hasBody && skinView, fullEls = allEls.length >= ELS_MAX;
+      const v3on = z.v3 !== false, onEdit = flow && !done && st === 0 && !zoneSub && !!curDec, zoneV = v3on && onEdit && !z.zw;
+      const toSkin = () => { if (hasBody && !skinView) set({ sub: SUB_ZONE }); };
       const ilView = flow && !!paths && pi > 0;
       const ilSrc = ilView ? d.steps.reduce((acc, g, i) => g[STEP_IL] && sel[i] >= 0 ? g[STEP_IL][sel[i]] : acc, paths[pi].card[2]) : [];
       const armI = d.steps.findIndex((g) => g[0] === ARM_STEP), armSel = armI >= 0 ? sel[armI] : -1, ilTf = armSel === ARM_R ? IL_FLIP : '';
@@ -1273,7 +1412,7 @@ class Component extends DCLogic {
       const fsOk = flow && !done && (!!d.m3k || (isEditStep && !skinView));
       return [{
         title: d.title, sub: choosing ? PATH_SUB : ctxSub, cName: d.cName, cPct: d.cPct, cUntil: d.cUntil,
-        tabs: vis.map((i, p) => ({ n: p + 1, t: names[i], can: jumpOk(i) || (i === st && skinView), cant: !jumpOk(i) && !(i === st && skinView), go: () => set({ st: i, mx: reach, skin: false }), goT: TAB_GO + names[i], cur: i === st && !done ? STEP_CUR : 'false', st: 'display:inline-flex;align-items:center;gap:6px;' + (i === st && !done ? 'color:var(--ink);font-weight:600;' : i < st || done ? 'color:var(--ink);' : 'color:var(--mu);'),
+        tabs: vis.map((i, p) => ({ n: p + 1, t: names[i], can: jumpOk(i) || (i === st && skinView), cant: !jumpOk(i) && !(i === st && skinView), go: () => set({ st: i, mx: reach, sub: i === st ? SUB_EDIT : null }), goT: TAB_GO + names[i], cur: i === st && !done ? STEP_CUR : 'false', st: 'display:inline-flex;align-items:center;gap:6px;' + (i === st && !done ? 'color:var(--ink);font-weight:600;' : i < st || done ? 'color:var(--ink);' : 'color:var(--mu);'),
           dot: 'display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:600;' + (i < st || done ? 'background:var(--ac);color:var(--on);' : i === st ? 'border:1.5px solid var(--ac);color:var(--ink);' : 'border:1px solid var(--ln);') })),
         barFill: 'width:' + (done ? 100 : Math.round((pos + 1) / vis.length * 100)) + '%',
         slots, sj, isSubj: !done && isSubjStep,
@@ -1304,27 +1443,29 @@ class Component extends DCLogic {
         msgStyle: 'font-size:12px;line-height:1.4;' + (on ? 'color:var(--ink);font-weight:600;' : 'color:var(--mu);'),
         toggle: () => this.setState({ qc: Object.assign({}, qc, { [key]: !on }) }),
         waUrl, doneT: DONE_T, doneSub: DONE_SUB + folio, againT: DONE_AGAIN,
-        submit: () => set({ done: true }), reset: () => { dropUrls(); set({ path: null, pp: null, st: 0, mx: 0, sel: [], subj: [0, 0, 0], fv: {}, ff: {}, ap: null, tats: null, at: 0, ae: 0, v3: false, selo: false, skin: false, done: false }); }, z, set, sel, elArts, elTexts, 
+        submit: () => set({ done: true }), reset: () => { dropUrls(); set({ path: null, pp: null, st: 0, mx: 0, sel: [], subj: [0, 0, 0], fv: {}, ff: {}, ap: null, tats: null, at: 0, ae: 0, v3: null, zw: false, selo: false, sub: null, done: false }); }, z, set, sel, elArts, elTexts, 
         addImgs, imgAccept: IMG_ACCEPT, photoT: ADD_PHOTO, photoD: ADD_PHOTO_D, imgIcon: IMG_ICON, delIcon: DEL_ICON,
-        tatsLab: TATS_LAB, showTats: flow && !done && hasEdit && isEditStep,
         tatDots: tats.map((_, i) => ({ n: TAT_LAB + (i + 1), on: i === at ? 'true' : 'false', t: tn(i), pick: () => { if (i !== at) goTat(i); }, canDel: i === at && tats.length > 1, delT: TAT_DROP + (i + 1), del: () => dropTat(i) })),
         tatAdd: { can: tats.length < TATS_MAX, on: 'false', t: TAT_ADD + (tats.length + 1), pick: addTat },
-        elsLab: ELS_LAB, showEl: !adding, addBody: addShown && allEls.length < ELS_MAX,
-        elDots: allEls.map((e, j) => ({ n: elNum(allEls, j), on: j === ae && !adding ? 'true' : 'false', t: elNum(allEls, j), pick: () => set({ ae: j, addOpen: false }) })),
-        elAdd: { can: allEls.length < ELS_MAX, on: addShown ? 'true' : 'false', t: ADD_EL_T + (allEls.length + 1), pick: () => set({ addOpen: allEls.length ? !addShown : true }) },
-        whereNow: zoneTxt(tats[at].dec), whereTog: true, whereBody: whereOpen, whereOpenA: String(whereOpen), whereTogT: whereOpen ? EL_CLOSE_T : SHOW_T, whereToggle: () => set({ zo: !whereOpen }),
+        showEl: allEls.length > 0, hasEls: allEls.length > 0, isZoneSub: flow && !done && zoneSub, isEditSub: !zoneSub, zoneAsk: ZONE_ASK, tone, toneInk, toneT: SKIN_LAB, toneOwnT: SKIN_OWN, toneOwnOn: toneAt < 0 ? 'true' : 'false', toneSet: (e) => { const v = e.target.value; if (HEX_RE.test(v)) set({ tone: v }); },
+        tones: SKIN_TONES.map((x, i) => ({ t: x[0], sw: 'background:' + x[1], on: i === toneAt ? 'true' : 'false', pick: () => set({ tone: x[1] }) })),
+        girthT: GIRTH_LAB, girthMax: GIRTHS.length - 1, girthAutoT: GIRTH_AUTO, girthOver: !!(curDec && zk[curDec.part] != null), girthAt: curDec && zk[curDec.part] != null ? zk[curDec.part] : girthNear(bk), girthV: curDec && zk[curDec.part] != null ? GIRTHS[zk[curDec.part]][0] : GIRTH_AUTO,
+        girthSet: (e) => { if (!curDec) return; const v = Math.max(0, Math.min(GIRTHS.length - 1, Math.round(+e.target.value))); set({ zk: Object.assign({}, zk, { [curDec.part]: v }) }); },
+        girthAuto: () => { if (!curDec) return; const nz = Object.assign({}, zk); delete nz[curDec.part]; set({ zk: nz }); }, zoneHint: ZONE_HINT, goEditT: GO_EDIT_T, goEdit: () => set({ sub: SUB_EDIT }), editHdr: EDITING_T + TAT_LAB + (at + 1), hasEditHdr: flow && !done && hasBody && !zoneSub, chgZoneT: CHG_ZONE_T, chgZone: () => set({ sub: SUB_ZONE }), multiTat: tats.length > 1, addToT: ADD_TO_T, elsFull: fullEls, elsFullT: ELS_FULL_T, addDis: fullEls ? 'true' : 'false', subBack: () => { if (!hasBody || zoneSub || !flow || done) return false; set({ sub: SUB_ZONE }); return true; },
+        elDots: allEls.map((e, j) => ({ n: elNum(allEls, j), i: e.k === KIND_SHAPE ? SHAPES[e.s][1] : kindIcon(e.k), vb: e.k === KIND_IMG ? ICON_VB_SM : ICON_VB, on: j === ae ? 'true' : 'false', t: elNum(allEls, j), pick: () => set({ ae: j }) })),
+        whereNow: zoneTxt(tats[at].dec),
         undoT: UNDO_T, redoT: REDO_T, noUndo: hist.past.length ? 'false' : 'true', noRedo: hist.fut.length ? 'false' : 'true', undo: () => travel(hist.past, hist.fut), redo: () => travel(hist.fut, hist.past),
-        adds: DESIGN_KINDS.map((x) => ({ t: x[0], i: x[2], d: x[3], add: () => addEl(x) })),
+        adds: DESIGN_KINDS.map((x) => ({ dis: fullEls ? 'true' : 'false', t: x[0], i: x[2], d: x[3], add: () => addEl(x) })),
         sumLab: SUM_LAB, sumTats: !hasEdit ? [] : tats.map((t, i) => ({ t: tn(i), sub: tatWhere(t), on: i === at ? 'true' : 'false', pick: () => { if (i !== at) goTat(i); }, els: tatEls(t), flat: flatOf(t, t.els || [], NO_PICK) })),
-        sumOpts: d.steps.map((x, i) => ({ x, i })).filter((o) => o.x.length > STEP_OPTS && sel[o.i] >= 0).map((o) => ({ k: o.x[0], v: optTxt(o.x[STEP_OPTS][sel[o.i]]) })),
+        sumOpts: (d.steps.some((x) => x[1] === STEP_BODY) ? buildRow : []).concat(d.steps.map((x, i) => ({ x, i })).filter((o) => o.x.length > STEP_OPTS && sel[o.i] >= 0).map((o) => ({ k: o.x[0], v: optTxt(o.x[STEP_OPTS][sel[o.i]]) }))),
         rateNote: hasEdit ? RATE_NOTE : '',
-        inkU: ink3(tats[at]), fitCm: Math.max(...zdOf(tats[at])), aspNow: (() => { const sz = sizeOf(tats[at]), m = Math.max(...sz) || 1; return sz.map((v) => v / m); })(), cmNow: ink3(tats[at]) ? Math.max(...sizeOf(tats[at])) : cmOf(tats[at]), toSkin: () => toSkin(),
-        hasWhere: flow && !done && hasBody, whereLab: WHERE_LAB, toEdit: () => { if (skinView) set({ skin: false }); }, showUndo: flow && !done && isEditStep && !skinView, canFs: !!d.m3k && flow && !done, fs: !!S.qfs && fsOk, noFs: !S.qfs, stageCls: S.qfs && fsOk ? STAGE_FS_CLS : STAGE_CLS, fsRole: S.qfs && fsOk ? FS_ROLE_ON : FS_ROLE_OFF, fsModal: String(!!S.qfs && fsOk), fsOpenT: FS_OPEN, fsCloseT: FS_CLOSE, fsShort: FS_CLOSE_SHORT, fsIcon: FS_OPEN_ICON, fsOpen: () => this.fsOpen(), fsClose: () => this.fsClose(), fsBdClose: (e) => { if (e.target === e.currentTarget) this.fsClose(); },
+        inkU: ink3(tats[at]), inkR: onEdit ? inkT(tats[at]) : null, edEls: allEls, edSel: ae, fitCm: Math.max(...zdOf(tats[at])), aspNow: (() => { const sz = sizeOf(tats[at]), m = Math.max(...sz) || 1; return sz.map((v) => v / m); })(), cmNow: ink3(tats[at]) ? Math.max(...sizeOf(tats[at])) : cmOf(tats[at]), toSkin: () => toSkin(),
+        whereLab: WHERE_LAB, toEdit: () => { if (skinView) set({ sub: SUB_EDIT }); }, showUndo: flow && !done && isEditStep && !skinView, canFs: !!d.m3k && flow && !done, fs: !!S.qfs && fsOk, noFs: !S.qfs, stageCls: S.qfs && fsOk ? STAGE_FS_CLS : STAGE_CLS, fsRole: S.qfs && fsOk ? FS_ROLE_ON : FS_ROLE_OFF, fsModal: String(!!S.qfs && fsOk), fsOpenT: FS_OPEN, fsCloseT: FS_CLOSE, fsShort: FS_CLOSE_SHORT, fsIcon: FS_OPEN_ICON, fsOpen: () => this.fsOpen(), fsClose: () => this.fsClose(), fsBdClose: (e) => { if (e.target === e.currentTarget) this.fsClose(); },
         flat: skinView ? flatOf(tats[at], els, pickAt, STEP_BODY) : flatOf(tats[at], els, pickAt, cur && cur[1]),
-        v3: !!z.v3 && !ilView, v3T: z.v3 ? VIEW_FLAT : VIEW_3D, v3I: z.v3 ? VIEW_FLAT_ICON : VIEW_3D_ICON, v3Toggle: () => set({ v3: !z.v3 }), zInT: ZOOM_IN_T, zOutT: ZOOM_OUT_T, zIn: () => d.m3k ? this.m3Zoom(d.m3k, ZOOM_STEP) : z.v3 ? this.m3Zoom(M3_KEY_T, ZOOM_STEP) : this.fzTo((S.fz || 1) * ZOOM_STEP), zOut: () => d.m3k ? this.m3Zoom(d.m3k, 1 / ZOOM_STEP) : z.v3 ? this.m3Zoom(M3_KEY_T, 1 / ZOOM_STEP) : this.fzTo((S.fz || 1) / ZOOM_STEP), noV3: !z.v3 && !ilView,
+        v3: v3on && !ilView, v3T: v3on ? VIEW_FLAT : VIEW_3D, v3I: v3on ? VIEW_FLAT_ICON : VIEW_3D_ICON, v3Toggle: () => set({ v3: !v3on }), zoneV, hasZv: v3on && !ilView && onEdit, zvLab: ZV_LAB, zvs: [[ZONE_VIEW_T, true], [BODY_VIEW_T, false]].map((v) => ({ t: v[0], on: v[1] === zoneV ? 'true' : 'false', pick: () => set({ zw: !v[1] }) })), zInT: ZOOM_IN_T, zOutT: ZOOM_OUT_T, zIn: () => d.m3k ? this.m3Zoom(d.m3k, ZOOM_STEP) : v3on ? this.m3Zoom(M3_KEY_T, ZOOM_STEP) : this.fzTo((S.fz || 1) * ZOOM_STEP), zOut: () => d.m3k ? this.m3Zoom(d.m3k, 1 / ZOOM_STEP) : v3on ? this.m3Zoom(M3_KEY_T, 1 / ZOOM_STEP) : this.fzTo((S.fz || 1) / ZOOM_STEP), noV3: !v3on && !ilView,
         selOpen: !!z.selo, selOpenA: z.selo ? 'true' : 'false', selToggle: () => set({ selo: !z.selo }), selPh: SEL_PH, showSel: flow && !done && st > 0 && st <= nPick,
         selLine: slots.filter((x) => x.f).map((x) => x.v).join(SEP) || SEL_PH,
-        els: els.map((e, j) => adding || j !== ae || !e.k ? null : ({ k: elLab(e), i: e.k === KIND_SHAPE ? SHAPES[e.s][1] : kindIcon(e.k), iFill: e.k === KIND_SHAPE && SHAPES[e.s][2] ? FILL_CUR : FILL_NONE, full: true,
+        els: els.map((e, j) => j !== ae || !e.k ? null : ({ k: elLab(e), i: e.k === KIND_SHAPE ? SHAPES[e.s][1] : kindIcon(e.k), iFill: e.k === KIND_SHAPE && SHAPES[e.s][2] ? FILL_CUR : FILL_NONE, full: true,
           isImg: e.k === KIND_IMG, u: e.u || '',
           lkOn: e.lk ? 'true' : 'false', open: !e.lk, delT: EL_TOOLS.del, del: () => dropEl(j), lock: () => editEl(j, { lk: !e.lk }), lockT: e.lk ? EL_TOOLS.unlock : EL_TOOLS.lock, lockD: e.lk ? UNLOCK_D : LOCK_D,
           isShape: e.k === KIND_SHAPE, isText: e.k === KIND_TEXT, isFace: e.k === KIND_FACE, faceHint: FACE_HINT, v: e.t || '', ph: ELS_TEXT_PH, maxT: TEXT_MAX, input: (ev) => editEl(j, { t: ev.target.value }),
@@ -1332,9 +1473,9 @@ class Component extends DCLogic {
           groupsLab: SHAPE_GROUPS_LAB, shapesLab: SHAPES_LAB,
           groups: e.k === KIND_SHAPE ? SHAPE_GROUPS.map((g) => ({ t: g[0], on: e.s >= g[1] && e.s < g[2] ? 'true' : 'false', pick: () => { if (e.s < g[1] || e.s >= g[2]) editEl(j, { s: g[1] }); } })) : [],
           shapes: e.k === KIND_SHAPE ? SHAPES.map((a, si) => ({ a, si })).filter((o) => !o.a[2] === !SHAPES[e.s][2]).map((o) => ({ t: o.a[0], d: o.a[1], fill: o.a[2] ? FILL_CUR : FILL_NONE, on: o.si === e.s ? 'true' : 'false', pick: () => editEl(j, { s: o.si }) })) : [] })).filter(Boolean),
-        car: { l: ae > 0 ? 'true' : 'false', r: ae < els.length - 1 ? 'true' : 'false', prev: () => { if (ae > 0) set({ ae: ae - 1, addOpen: false }); }, next: () => { if (ae < els.length - 1) set({ ae: ae + 1, addOpen: false }); } },
+        car: { l: ae > 0 ? 'true' : 'false', r: ae < els.length - 1 ? 'true' : 'false', prev: () => { if (ae > 0) set({ ae: ae - 1 }); }, next: () => { if (ae < els.length - 1) set({ ae: ae + 1 }); } },
         prTexts, prImg, ap: z.ap || null,
-        moveEl: (j, x, y) => { const c = (v) => Math.round(Math.max(0, Math.min(EL_BOX, v))); const o = allEls[j]; if (!o || o.lk) return; const n = fitEl(Object.assign({}, o, { x: c(x), y: c(y) })); if (n.x === o.x && n.y === o.y && n.sc === o.sc) { if (j !== ae || adding) set({ ae: j, addOpen: false }); return; } setEls(allEls.map((e, k) => k === j ? n : e), { ae: j, addOpen: false }, true); },
+        moveEl: (j, x, y) => { const c = (v) => Math.round(Math.max(0, Math.min(EL_BOX, v))); const o = allEls[j]; if (!o || o.lk) return; const n = fitEl(Object.assign({}, o, { x: c(x), y: c(y) })); if (n.x === o.x && n.y === o.y && n.sc === o.sc) { if (j !== ae) set({ ae: j }); return; } setEls(allEls.map((e, k) => k === j ? n : e), { ae: j, addOpen: false }, true); },
         cmAt: () => cmOf(tats[at]),
         setCm: (v) => { const c = Math.round(Math.max(CM_MIN, Math.min(topOf(tats[at]), v))); if (c !== mt.cm) this.setState({ m3: Object.assign({}, m3s, { body: Object.assign({}, mt, { cm: c }) }) }); },
         hasMenu: !!emS && !!allEls[emS.j], menu: emS && allEls[emS.j] ? { st: 'left:' + emS.x + 'px;top:' + emS.y + 'px', lab: EL_TOOLS.menu, items: [[EL_TOOLS.back, emS.j > 0, () => swapEl(emS.j, Z_BACK)], [EL_TOOLS.up, emS.j < allEls.length - 1, () => swapEl(emS.j, Z_FRONT)], [EL_TOOLS.dup, allEls.length < ELS_MAX, () => dupEl(emS.j)], [EL_TOOLS.flip, true, () => flipEl(emS.j)], [allEls[emS.j].lk ? EL_TOOLS.unlock : EL_TOOLS.lock, true, () => editEl(emS.j, { lk: !allEls[emS.j].lk })], [EL_TOOLS.del, true, () => dropEl(emS.j)]].map((o, i, a) => ({ t: o[0], dis: o[1] ? 'false' : 'true', del: i === a.length - 1 ? 'true' : 'false', go: () => { if (!o[1]) return; this.elMenuClose(); o[2](); } })) } : null,
@@ -1345,16 +1486,16 @@ class Component extends DCLogic {
         gestEl: (j, sc, r) => { const e = allEls[j]; if (e && e.k && !e.lk) editEl(j, Object.assign({ r: (Math.round(r) % EL_DEG + EL_DEG) % EL_DEG }, sc == null ? {} : { sc: Math.round(Math.max(EL_SC_MIN, Math.min(EL_SC_MAX, sc)) * EL_GEST_PREC) / EL_GEST_PREC })); },
         rotEl: (j, dl) => { const e = allEls[j]; if (e && e.k && !e.lk) editEl(j, { r: ((e.r + dl) % EL_DEG + EL_DEG) % EL_DEG }); },
         moveItem: (k, x, y) => { const r = (v) => Math.round(v * PRINT_ROUND) / PRINT_ROUND; if (k === PRINT_ART) { set({ ap: { x: r(x), y: r(y) } }); return; } const pt = prTexts[k]; if (!pt) return; const a = fv[pt.fi].slice(); a[pt.j] = Object.assign({}, a[pt.j], { x: r(x), y: r(y) }); set({ fv: Object.assign({}, fv, { [pt.fi]: a }) }); },
-        back: () => { if (prevOf != null) set({ st: prevOf, mx: reach }); else if (paths) set({ path: null, pp: pi }); }, backSt: st === 0 && !paths ? 'visibility:hidden' : '',
-        next: () => { if (canNext && nextOf != null) set({ st: nextOf }); },
-        nextT: st === nPick ? SUM_NEXT_T : NEXT_T, hasNeed: !canNext, needT: isSubjStep ? NEED_SUBJ : isEditStep ? NEED_EL : NEED_PICK, detHint: DETAILS_HINT,
-        nextSt: 'border:0;background:var(--ac);color:var(--on);' + (st === nPick + 1 ? 'display:none;' : '') + (canNext ? '' : 'opacity:.35;pointer-events:none;')
+        back: () => { if (hasBody && !zoneSub && flow && !done) { set({ sub: SUB_ZONE }); return; } if (prevOf != null) set({ st: prevOf, mx: reach }); else if (paths) set({ path: null, pp: pi }); }, backSt: st === 0 && !paths && !(hasBody && !zoneSub) ? 'visibility:hidden' : '',
+        next: () => { if (zoneSub) { set({ sub: SUB_EDIT }); return; } if (canNext && nextOf != null) set({ st: nextOf }); },
+        nextT: zoneSub ? GO_EDIT_T : st === nPick ? SUM_NEXT_T : NEXT_T, hasNeed: !canNext && !zoneSub, needT: isSubjStep ? NEED_SUBJ : isEditStep ? NEED_EL : NEED_PICK, detHint: DETAILS_HINT,
+        nextSt: 'border:0;background:var(--ac);color:var(--on);' + (st === nPick + 1 || zoneSub ? 'display:none;' : '') + (canNext || zoneSub ? '' : 'opacity:.35;pointer-events:none;')
       }];
     };
     const qT = mkQuote('tattoo')[0], qM = mkQuote('merch')[0];
     const zT = zoneOf(m3st('body').dec);
     this._qT = qT;
-    const m3T = m3view(M3_TAT, 'body', qT.inkU ? [] : qT.elArts, FLAT_SKIN, FLAT_INK, { img: qT.inkU, texts: qT.inkU ? [] : qT.elTexts, fit: qT.fitCm, asp: qT.aspNow, st: Object.assign({}, m3st('body'), { cm: qT.cmNow }) });
+    const m3T = m3view(M3_TAT, 'body', qT.inkU ? [] : qT.elArts, qT.tone, qT.toneInk, { img: qT.inkU, texts: qT.inkU ? [] : qT.elTexts, fit: qT.fitCm, asp: qT.aspNow, zone: qT.zoneV, ed: qT.inkR ? { ink: qT.inkR, els: qT.edEls, sel: qT.edSel, pick: (j) => this._qT.pickEl(j), move: (j, x, y) => this._qT.moveEl(j, x, y), gest: (j, sc, r) => this._qT.gestEl(j, sc, r), rot: (j, dl) => this._qT.rotEl(j, dl), menu: (j, x, y) => this.elMenu(j, x, y) } : null, st: Object.assign({}, m3st('body'), { cm: qT.cmNow }) });
     const mProd = PRODS[Math.max(0, qM.sel[0])][1], mCol = PCOLS[Math.max(0, qM.sel[1])];
     const mDesign = QUOTES.merch.steps[MERCH_DESIGN_STEP][3][Math.max(0, qM.sel[MERCH_DESIGN_STEP])];
     const mPick = qM.sel[MERCH_DESIGN_STEP], mWork = mDesign[4] === DESIGN_WORKS && mPick >= 0;
@@ -1366,7 +1507,8 @@ class Component extends DCLogic {
       pose: { t: bst.au ? 'Cambiar a pose relajada' : 'Cambiar a pose extendida',
         d: bst.au ? 'M10.2 4.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M12 7v7M12 8.5l-2.5 5.5M12 8.5l2.5 5.5M12 14l-1.2 7M12 14l1.2 7' : 'M10.2 4.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M12 7v7M3.5 8.5h17M12 14l-4 7M12 14l4 7',
         pick: () => m3T.set({ au: !bst.au, lo: !bst.au }) },
-      fig: ZONE_FIG, zPrevT: ZROW_PREV, zNextT: ZROW_NEXT,
+      buildT: BUILD_LAB, builds: BUILDS.map((b, i) => ({ t: b[0], aria: BUILD_LAB + WA_KV + b[0], on: i === (bst.bd == null ? BUILD_DEF : bst.bd) ? 'true' : 'false', pick: () => m3T.set({ bd: i }) })),
+      fig: ZONE_FIG, skin: qT.tone, zPrevT: ZROW_PREV, zNextT: ZROW_NEXT,
       zPrev: (ev) => ev.currentTarget.parentElement.querySelector(ZROW_SEL).scrollBy({ left: -ZROW_STEP_PX, behavior: 'smooth' }),
       zNext: (ev) => ev.currentTarget.parentElement.querySelector(ZROW_SEL).scrollBy({ left: ZROW_STEP_PX, behavior: 'smooth' }),
       zgs: ZONE_GROUPS.map((t, g) => ({ t, on: g === zg ? 'true' : 'false', pick: () => this.setState({ zgp: { g, z: zT[0] } }) })),
