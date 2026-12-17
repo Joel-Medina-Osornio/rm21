@@ -843,4 +843,3 @@ a.path:has(.path-v[data-on])::after{content:"";position:absolute;inset:0;z-index
 @container sk (max-width: 640px){.sk[class] .q-stage .q-float .q-fs-x{padding:0}.sk[class] .q-stage .q-float .q-fs-x span{display:none}}
 .q-vtools .m3-zv[aria-pressed="true"]{background:var(--ac);color:var(--bg)}
 @container sk (max-width: 640px){.sk[class] .q-shgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}.sk[class] .q-shgrid>.q-shtile{flex:0 0 calc((100% - 24px) / 3.5);scroll-snap-align:start}}
-.q-addrow{--q-bar-clear:96px;scroll-margin-bottom:var(--q-bar-clear)}
