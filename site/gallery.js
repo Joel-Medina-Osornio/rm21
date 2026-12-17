@@ -1,7 +1,7 @@
 (function () {
   const SWIPE_MIN = 48, TAP_MAX = 12, GRID = -1, SINGLE = 1, HALF = 2, PINCH = 2, MAIN_BTN = 0, PX = 'px';
   const Z = { min: 1, max: 5, tap: 2, step: 1.25, wheel: 0.0025, pinchWheel: 0.01, line: 16, slider: 0.1, eps: 0.01 };
-  const REDUCED = '(prefers-reduced-motion: reduce)', VIEWBOX = '0 0 24 24', TITLE_ID = 'gal-title', IMG = 'img', LOCK = 'gal-lock';
+  const SMALL = '(max-width: 640px)', VIDEO = 'VIDEO', VID_CLS = 'gal-vid', PLAY_CLS = 'gal-play', REDUCED = '(prefers-reduced-motion: reduce)', VIEWBOX = '0 0 24 24', TITLE_ID = 'gal-title', IMG = 'img', LOCK = 'gal-lock';
   const KEY = { prev: 'ArrowLeft', next: 'ArrowRight', zIn: ['+', '='], zOut: ['-', '_'], zReset: '0' };
   const TXT = { close: 'Cerrar galería', back: 'Ver todas', prev: 'Foto anterior', next: 'Foto siguiente', works: ' obras', one: ' obra', of: ' / ', soon: 'Foto próximamente', zoomIn: 'Toca, pellizca o usa la rueda para acercar', zoomOut: 'Arrastra para moverte', zIn: 'Acercar', zOut: 'Alejar', zReset: 'Restablecer zoom', zLevel: 'Nivel de zoom', zBar: 'Zoom', grid: 'Cuadrícula de obras', thumbs: 'Miniaturas' };
   const ICON = { close: 'M6 6l12 12M18 6L6 18', prev: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', zIn: 'M12 6v12M6 12h12', zOut: 'M6 12h12', zReset: 'M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4', back: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' };
@@ -23,6 +23,12 @@
   };
   const iconBtn = (cls, label, d) => { const b = el('button', 'gal-ib ' + cls, { type: 'button', 'aria-label': label, title: label }); b.appendChild(icon(d)); return b; };
   const media = (it, cls, eager) => {
+    if (it.vid && eager) {
+      const v = el('video', cls + ' ' + VID_CLS, { poster: it.src, controls: '', playsinline: '', preload: 'metadata', 'aria-label': it.t });
+      v.muted = true;
+      v.src = (matchMedia(SMALL).matches && it.vsm) || it.vid;
+      return v;
+    }
     if (!it.src) { const ph = el('div', cls + ' gal-ph'); ph.textContent = TXT.soon; return ph; }
     const im = el('img', cls, { src: it.src, alt: it.t, decoding: 'async', loading: eager ? 'eager' : 'lazy', draggable: 'false' });
     const done = () => im.classList.add(CLS.ready);
@@ -99,7 +105,7 @@
       let multi = false;
       const spread = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), m: { x: (a.x + b.x) / HALF, y: (a.y + b.y) / HALF } }; };
       this.stage.addEventListener('pointerdown', (e) => {
-        if (e.button > MAIN_BTN) return;
+        if (e.button > MAIN_BTN || e.target.tagName === VIDEO) return;
         pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
         if (e.isTrusted) this.stage.setPointerCapture(e.pointerId);
         if (pts.size === SINGLE) { x0 = e.clientX; y0 = e.clientY; moved = false; last = { x: e.clientX, y: e.clientY }; }
@@ -155,6 +161,7 @@
         const b = el('button', 'gal-tile', { type: 'button', 'aria-label': it.t });
         const lab = el('span', 'gal-lab'); lab.textContent = it.t;
         b.append(media(it, 'gal-tm'), lab);
+        if (it.vid) b.appendChild(el('span', PLAY_CLS, { 'aria-hidden': 'true' }));
         b.addEventListener('click', () => this.show(i));
         return b;
       }));
@@ -164,6 +171,7 @@
       this.thumbs.replaceChildren(...this.items.map((it, i) => {
         const b = el('button', 'gal-th', { type: 'button', 'aria-label': it.t });
         b.appendChild(media(it, 'gal-thm'));
+        if (it.vid) b.appendChild(el('span', PLAY_CLS, { 'aria-hidden': 'true' }));
         b.addEventListener('click', () => this.show(i));
         return b;
       }));
@@ -185,7 +193,7 @@
       this.dlg.classList.add(CLS.open);
       this.backBtn.hidden = false;
       this.stage.replaceChildren(media(it, 'gal-img', true));
-      this.zbar.hidden = !it.src;
+      this.zbar.hidden = !it.src || !!it.vid;
       this.resetZoom();
       this.cap.textContent = it.t;
       this.pos.textContent = (this.i + 1) + TXT.of + n;

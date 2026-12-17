@@ -9,5 +9,9 @@
 | tattoo-stage-03.jpg | Ya estaba en site/img | Caminos: tarjeta Tatuaje |
 | drawing-10.jpg | assets/WhatsApp Image 2026-05-30 at 2.14.47 PM.jpeg | Dibujo, galería: Escultura clásica a lápiz |
 | drawing-11.jpg | assets/WhatsApp Image 2026-05-30 at 2.14.43 PM.jpeg | Dibujo, galería: Retrato en proceso |
-| drawing-timelapse.mp4 | WhatsApp Video 2026-12-16 at 8.52.00, 8.53.11 y 8.55.25 PM (Joel), unidos, sin marcas InShot, estabilizados, 720×1280, sin audio | Dibujo: timelapse |
-| drawing-timelapse.jpg | Cuadro del segundo 46 de drawing-timelapse.mp4 | Dibujo: imagen previa del timelapse |
+| drawing-tl-01.mp4, drawing-tl-01-sm.mp4 | WhatsApp Video 2026-12-16 at 8.52.00 PM, recortado a 14.3 s sin el clip de TikTok (Joel); 720×1280 y 540×960, sin audio | Dibujo: recuadro de timelapse 1 |
+| drawing-tl-01.jpg | Último cuadro de drawing-tl-01.mp4 | Dibujo: imagen previa del timelapse 1 |
+| drawing-tl-02.mp4, drawing-tl-02-sm.mp4 | WhatsApp Video 2026-12-16 at 8.53.11 PM, recortado a 19.9 s sin la cola negra (Joel); 720×1280 y 540×960, sin audio | Dibujo: recuadro de timelapse 2 |
+| drawing-tl-02.jpg | Último cuadro de drawing-tl-02.mp4 | Dibujo: imagen previa del timelapse 2 |
+| drawing-tl-03.mp4, drawing-tl-03-sm.mp4 | WhatsApp Video 2026-12-16 at 8.55.25 PM, completo, marca InShot borrada (Joel); 720×1280 y 540×960, sin audio | Dibujo: recuadro de timelapse 3 |
+| drawing-tl-03.jpg | Último cuadro de drawing-tl-03.mp4 | Dibujo: imagen previa del timelapse 3 |

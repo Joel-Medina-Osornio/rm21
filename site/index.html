@@ -205,8 +205,7 @@
 </div>
 </div>
 </sc-if>
-<figure class="tl rv"><video class="tl-vid" data-lazy-src="img/drawing-timelapse.mp4" poster="img/drawing-timelapse.jpg" muted loop playsinline preload="none" width="720" height="1280" aria-label="Timelapse de retratos a lápiz"></video><figcaption class="tl-cap"><span class="tl-k">Timelapse</span>Así nace un retrato a lápiz, del primer trazo al último detalle.</figcaption></figure>
-<div class="mural rv"><sc-for list="{{mural.drawing}}" as="g" hint-placeholder-count="8"><button type="button" class="ph mural-it" style="{{g.st}}" onClick="{{g.open}}">{{g.t}}</button></sc-for></div>
+<div class="mural mural-g rv"><sc-for list="{{mural.drawing}}" as="g" hint-placeholder-count="12"><button type="button" class="ph mural-it" style="{{g.st}}" onClick="{{g.open}}"><sc-if value="{{g.v}}" hint-placeholder-val="{{ false }}"><video class="mural-v" data-lazy-src="{{g.v}}" data-lazy-src-sm="{{g.vsm}}" data-tap="" poster="{{g.po}}" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mural-play" aria-hidden="true"></span></sc-if>{{g.t}}</button></sc-for></div>
 <div class="acts rv">
 <sc-if value="{{s.drawingGallery.show}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-more" aria-haspopup="dialog" onClick="{{gal.drawing.open}}">Ver más obras</button></sc-if>
 <sc-if value="{{s.drawingQuote.show}}" hint-placeholder-val="{{ true }}"><sc-if value="{{qOpen.drawing.closed}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-big" onClick="{{qOpen.drawing.open}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>{{qOpen.drawing.t}}</button></sc-if></sc-if>
