@@ -393,14 +393,16 @@ const frontOf = (mdl, dec, th, wcm) => {
   const ha = wcm * mdl.upc / 2 / rr * DEG_RAD, at = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
   return { limb: span(at(FRONT_N, (u) => u * FULL_TURN), false), ink: wcm ? span(at(FRONT_N, (u) => dec.phi - ha + 2 * ha * u), true) : 0, len: isSeg(p) ? Math.hypot(...v3.sub(p[2], p[1])) / mdl.upc : null };
 };
-const viewOf = (st, mesh) => { const ph = Math.max(-PH_MAX, Math.min(PH_MAX, st.ph || 0)), c = Math.cos(rad(st.th)), s = Math.sin(rad(st.th)), c2 = Math.cos(rad(ph)), s2 = Math.sin(rad(ph)), cy = mesh.cy;
+const spinZone = (mdl) => !!mdl.zone && ARM_CHAIN_RE.test(mdl.focus || '');
+const wrapDeg = (a) => (((a + FULL_TURN / 2) % FULL_TURN) + FULL_TURN) % FULL_TURN - FULL_TURN / 2;
+const viewOf = (st, mesh, free) => { const ph = free ? st.ph || 0 : Math.max(-PH_MAX, Math.min(PH_MAX, st.ph || 0)), c = Math.cos(rad(st.th)), s = Math.sin(rad(st.th)), c2 = Math.cos(rad(ph)), s2 = Math.sin(rad(ph)), cy = mesh.cy;
   const rot = (q) => { const x1 = q[0] * c + q[2] * s, z1 = -q[0] * s + q[2] * c, dy = q[1] - cy; return [x1, c2 * dy + s2 * z1, -s2 * dy + c2 * z1]; };
   const rotN = (n) => { const x1 = n[0] * c + n[2] * s, z1 = -n[0] * s + n[2] * c; return [x1, c2 * n[1] + s2 * z1, -s2 * n[1] + c2 * z1]; };
   const inv = (v) => { const dy = c2 * v[1] - s2 * v[2], z1 = s2 * v[1] + c2 * v[2]; return [v[0] * c - z1 * s, dy + cy, v[0] * s + z1 * c]; };
   return { rot, rotN, inv };
 };
 const toRgb = (hex) => { const h = (hex || '').trim().replace('#', ''); if (h.length === 3) return [0, 1, 2].map((i) => parseInt(h[i] + h[i], 16)); if (h.length >= 6) return [0, 2, 4].map((i) => parseInt(h.substr(i, 2), 16)); const m = (hex || '').match(/\d+/g); return m ? m.slice(0, 3).map(Number) : [200, 200, 200]; };
-const LIGHT = v3.norm([-0.35, -0.55, 0.78]), LIGHT_WRAP = 0.45, SHADE_AMB = 0.62, SHADE_DIF = 0.42, SPEC_EXP = 28, SPEC_K = 10, RIM_EXP = 3, RIM_K = 0.16, DPR_MAX = 2, PH_MAX = 30, PH_MAX_ZONE = 18;
+const LIGHT = v3.norm([-0.35, -0.55, 0.78]), LIGHT_WRAP = 0.45, SHADE_AMB = 0.62, SHADE_DIF = 0.42, SPEC_EXP = 28, SPEC_K = 10, RIM_EXP = 3, RIM_K = 0.16, DPR_MAX = 2, PH_MAX = 30, PH_MAX_ZONE = 18, SPIN_K = 0.7;
 const decToParams = (p, P) => {
   if (p[9] === 's') { const f = segFrame(p), L = Math.hypot(...v3.sub(f.B, f.A)) || 1; let t = v3.dot(v3.sub(P, f.A), f.u) / L; t = Math.max(0.08, Math.min(0.92, t)); const r = v3.sub(P, v3.add(f.A, v3.mul(f.u, t * L))); return { part: p[0], t: Math.round(t * 100) / 100, phi: Math.round(Math.atan2(v3.dot(r, f.e2), v3.dot(r, f.e1)) * 180 / Math.PI) }; }
   const ab = dims(p, P[1]);
@@ -498,7 +500,7 @@ const printHit = (dinfo, sx, sy) => {
   return { x, y, it };
 };
 const m3draw = (cv, ctx3) => {
-  const mdl = ctx3.mdl, st = ctx3.st, mesh = meshOf(mdl), V = viewOf(st, mesh);
+  const mdl = ctx3.mdl, st = ctx3.st, mesh = meshOf(mdl), V = viewOf(st, mesh, spinZone(mdl));
   const dpr = Math.min(DPR_MAX, window.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight;
   if (!W || !H) return null;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
@@ -517,7 +519,8 @@ const m3draw = (cv, ctx3) => {
   const clipZ = sf && ctx3.za > 1 && zm >= ctx3.za ? V.rot(sf.P)[2] + NEAR_CLIP : Infinity, pz = new Map();
   const chainOf = (p) => (ARM_CHAIN_RE.test(p[0]) ? p[0].slice(-1) : p[0]), cut = new Set();
   if (clipZ < Infinity) { mesh.faces.forEach((f) => { const v = V.rot(f.pts[0])[2], m = pz.get(f.p) || 1e9; if (v < m) pz.set(f.p, v); }); const own = chainOf(mdl.parts.find((q) => q[0] === st.dec.part) || [st.dec.part]); pz.forEach((v, p) => { if (v > clipZ && chainOf(p) !== own) cut.add(chainOf(p)); }); }
-  mesh.faces.forEach((f) => { const nv = V.rotN(f.n); if (nv[2] <= 0.001) return; if (f.p[0] !== st.dec?.part && (pz.get(f.p) > clipZ || cut.has(chainOf(f.p)))) return; const vs = f.pts.map(V.rot); const z = vs.reduce((a, q) => a + q[2], 0) / vs.length; items.push({ f, vs, nv, z }); });
+  const zch = mdl.focus ? chainOf(mdl.parts.find((q) => q[0] === mdl.focus) || [mdl.focus]) : null;
+  mesh.faces.forEach((f) => { if (zch && chainOf(f.p) !== zch) return; const nv = V.rotN(f.n); if (nv[2] <= 0.001) return; if (f.p[0] !== st.dec?.part && (pz.get(f.p) > clipZ || cut.has(chainOf(f.p)))) return; const vs = f.pts.map(V.rot); const z = vs.reduce((a, q) => a + q[2], 0) / vs.length; items.push({ f, vs, nv, z }); });
   let dinfo = null;
   const dFlat = !!sf && (() => { const dp = mdl.parts.find((q) => q[0] === st.dec.part); return !dp || !!dp[11]; })();
   if (sf && !(dFlat && V.rotN(sf.n)[2] <= DECAL_FACING)) { let zt = -1e9; items.forEach((it) => { if (it.f && it.f.p[0] === st.dec.part) { const zm2 = Math.max(...it.vs.map((q) => q[2])); if (zm2 > zt) zt = zm2; } }); if (zt < -1e8) zt = V.rot(sf.P)[2]; items.push({ decal: true, z: zt + 0.01 }); }
@@ -548,7 +551,7 @@ const m3draw = (cv, ctx3) => {
       }
       const o = C.o, pu = C.pu, pv = C.pv;
       const r = Math.max(Math.hypot(pu[0] - o[0], pu[1] - o[1]), Math.hypot(pv[0] - o[0], pv[1] - o[1]));
-      dinfo = { o, r: r * 1.15, lay, A: C };
+      dinfo = { o, r: r * 1.15, lay, A: C, back: V.rotN(sf.n)[2] <= DECAL_FACING };
       return;
     }
     const f = it.f, p = f.p, col = p[10] === 'ink' ? [17, 17, 17] : (p[10] === 'dark' || (f.top && p[12] === 'open')) ? dark : base;
@@ -589,7 +592,7 @@ const edAt = (info, ed, sx, sy) => {
   return { j: null, ex, ey, h, m };
 };
 const edGeo = (info, ed) => {
-  const e = ed && ed.els[ed.sel]; if (!info || !info.dinfo || !e || !e.k || !ed.ink) return null;
+  const e = ed && ed.els[ed.sel]; if (!info || !info.dinfo || info.dinfo.back || !e || !e.k || !ed.ink) return null;
   const m = edMap(ed.ink), A = info.dinfo.A, sc = (p) => artScr(A, p[0] * m.F + m.ox, p[1] * m.F + m.oy);
   const cs = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map((q) => sc(elWorld(e, q[0] * FLAT_MID, q[1] * FLAT_MID))), c = sc([e.x, e.y]), tm = sc(elWorld(e, 0, -FLAT_MID));
   const dl = Math.hypot(tm[0] - c[0], tm[1] - c[1]) || 1, ro = [tm[0] + (tm[0] - c[0]) / dl * M3_ROT_GAP, tm[1] + (tm[1] - c[1]) / dl * M3_ROT_GAP];
@@ -875,7 +878,7 @@ class Component extends DCLogic {
         else mode = 'mv';
       }
       if (mode === 'rot' && grab) mode = 'it';
-      else if (mode === 'rot' && info && info.dinfo && Math.hypot(p0[0] - info.dinfo.o[0], p0[1] - info.dinfo.o[1]) < Math.max(14, info.dinfo.r)) mode = 'mv';
+      else if (mode === 'rot' && !ctx.zone && info && info.dinfo && Math.hypot(p0[0] - info.dinfo.o[0], p0[1] - info.dinfo.o[1]) < Math.max(14, info.dinfo.r)) mode = 'mv';
       if (cv.setPointerCapture) cv.setPointerCapture(ev.pointerId);
       document.documentElement.classList.add('m3drag'); try { window.getSelection().removeAllRanges(); } catch (e) { }
       let raf = 0, last = null, moved = false;
@@ -883,7 +886,8 @@ class Component extends DCLogic {
       const apply = () => {
         raf = 0; if (!last || this._pinch) return;
         const R = (info && info.R) || 0, ex = last[0] - p0[0], ey = last[1] - p0[1], dx = ex * Math.cos(R) + ey * Math.sin(R), dy = ey * Math.cos(R) - ex * Math.sin(R);
-        if (mode === 'rot') commit({ th: Math.round(m0.th + dx * 0.7), ph: ((lim) => Math.max(-lim, Math.min(lim, Math.round((m0.ph || 0) + dy * 0.5))))((this._m3[key] || ctx).za > 1 ? PH_MAX_ZONE : PH_MAX) });
+        if (mode === 'rot' && spinZone((this._m3[key] || ctx).mdl)) commit({ ph: Math.round(wrapDeg((m0.ph || 0) + dy * SPIN_K)) });
+        else if (mode === 'rot') commit({ th: Math.round(m0.th + dx * 0.7), ph: ((lim) => Math.max(-lim, Math.min(lim, Math.round((m0.ph || 0) + dy * 0.5))))((this._m3[key] || ctx).za > 1 ? PH_MAX_ZONE : PH_MAX) });
         else if (mode === 'it') { const q = printHit(info.dinfo, last[0], last[1]), c = this._m3[key] || ctx; if (q) c.move(hit.it.k, q.x + grab[0], q.y + grab[1]); }
         else if (mode === 'em') { const q = printHit(eh.A, last[0], last[1]); if (q) ed.move(eh.j, eh.e0[0] + (q.x - eh.m.ox) / eh.m.F - eh.q0[0], eh.e0[1] + (q.y - eh.m.oy) / eh.m.F - eh.q0[1]); }
         else if (mode === 'ero') ed.gest(eh.j, null, eh.r0 + eh.sg * (Math.atan2(last[1] - eh.c[1], last[0] - eh.c[0]) - eh.a0) * DEG_RAD);
@@ -1185,7 +1189,7 @@ class Component extends DCLogic {
       const set = (nx) => this.setState({ m3: Object.assign({}, m3s, { [mk]: Object.assign({}, st, nx) }) });
       this._m3[K] = Object.assign({ mdl, st, sk: mk, art, fill, ink, texts: [], img: '', ap: null, move: null }, pr, { raw: st });
       let vis = false;
-      if (dec) { const sf = surf(mdl, dec); if (sf) { const V = viewOf(st, meshOf(mdl)); vis = V.rotN(sf.n)[2] > DECAL_FACING; } }
+      if (dec) { const sf = surf(mdl, dec); if (sf) { const V = viewOf(st, meshOf(mdl), spinZone(mdl)); vis = V.rotN(sf.n)[2] > DECAL_FACING; } }
       const def = { th: M3DEF[mk].th, ph: 0, zm: 1 };
       return { mdl, st, set, cm: st.cm, show: vis, hidden: !!dec && !vis, empty: !dec,
         reset: () => set(def), clear: () => set(Object.assign({ dec: null }, def)) };
