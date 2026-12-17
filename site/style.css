@@ -841,3 +841,6 @@ a.path:has(.path-v){position:relative;isolation:isolate;overflow:hidden}
 .path-v[data-on]{opacity:1}
 a.path:has(.path-v[data-on])::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.72))}
 @container sk (max-width: 640px){.sk[class] .q-stage .q-float .q-fs-x{padding:0}.sk[class] .q-stage .q-float .q-fs-x span{display:none}}
+.q-vtools .m3-zv{width:auto;gap:6px;padding:0 14px 0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+@container sk (max-width: 640px){.sk[class] .q-vtools .m3-zv{width:auto;padding:0 12px 0 8px}}
+.q-addrow{--q-bar-clear:96px;scroll-margin-bottom:var(--q-bar-clear)}
