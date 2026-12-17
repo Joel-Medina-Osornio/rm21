@@ -214,7 +214,7 @@ const zoneSided = (zn, side) => (SIDE_RE.test(zn[1]) && side === SIDE_L ? [zn[0]
 const RIB_TOP_Y = 108; const NAPE_MIN_DEG = 120;
 const FAMILY = { head: ['Cabeza', 1.2, 1.3], hand: ['Mano', 1.15, 1.25], foot: ['Pie', 1.15, 1.25], calf: ['Pantorrilla', 1, 1.05], leg: ['Muslo', 1, 1.05], farm: ['Antebrazo', 1, 1], uarm: ['Brazo', 1, 1.05], sh: ['Hombro', 1.05, 1.1], neck: ['Cuello', 1.1, 1.2] };
 const SIL = (half) => half.concat(half.slice(1, -1).reverse().map((q) => [-q[0], q[1]]));
-const PROF_I = 13, FLAT_I = 14, SEG_RINGS = 16, CYL_SUB = 5, SEG_THIN = 3, CAP_FINE = 6, CAP_THIN = 3, RING_FINE = 44, CYL_N_FINE = 64, CYL_N_BASE = 48, ELL_LAT = 16, ELL_LON = 32, CYL_N_UPC = 5, ZONE_FADE = 0.62, QUAD = 4, ARM_CHAIN_RE = /^(uarm|farm|hand|fg)/, VN_Q = 100, SMOOTH_MIN_PX = 3, ZONE_FRAME = 0.6, ZONE_FRAME_TORSO = 0.45, TORSO_PARTS = new Set(['torso', 'abdomen']), RING_THIN = 8, NO_PICK_RE = /^hd|^fg|straw/;
+const PROF_I = 13, FLAT_I = 14, SEG_RINGS = 16, CYL_SUB = 5, SEG_THIN = 3, CAP_FINE = 6, CAP_THIN = 3, RING_FINE = 44, CYL_N_FINE = 64, CYL_N_BASE = 48, ELL_LAT = 16, ELL_LON = 32, CYL_N_UPC = 5, QUAD = 4, ARM_CHAIN_RE = /^(uarm|farm|hand|fg)/, VN_Q = 100, SMOOTH_MIN_PX = 3, ZONE_FRAME = 0.6, ZONE_FRAME_TORSO = 0.45, TORSO_PARTS = new Set(['torso', 'abdomen']), RING_THIN = 8, NO_PICK_RE = /^hd|^fg|straw/;
 const BUILDS = [['Delgado', 0.86], ['Medio', 1], ['Amplio', 1.2]], BUILD_DEF = 1;
 const buildK = (bd) => (BUILDS[bd == null ? BUILD_DEF : bd] || BUILDS[BUILD_DEF])[1];
 const knot = (ks, x, j) => {
@@ -512,15 +512,15 @@ const m3draw = (cv, ctx3) => {
   let F = [0, 0, 0], R = 0; if (sf && zm > 1) { const pv = V.rot(sf.P), bl = ctx3.za > 1 ? Math.min(1, (1 - 1 / zm) / (1 - 1 / ctx3.za)) : 1 - 1 / zm; F = v3.mul(pv, bl); const tv = sf.tv ? V.rotN(sf.tv) : null; if (tv && ctx3.za > 1 && Math.hypot(tv[0], tv[1]) > M3_ROLL_MIN) { const a = Math.atan2(tv[0], tv[1]), keep = ARM_CHAIN_RE.test(st.dec.part); R = (keep ? a : a > Math.PI / 2 ? a - Math.PI : a < -Math.PI / 2 ? a + Math.PI : a) * bl ** M3_ROLL_EXP; } }
   const rc = Math.cos(R), rs = Math.sin(R);
   const S = (v) => { const x = (v[0] - F[0]) * k, y = (v[1] - F[1]) * k; return [W / 2 + x * rc - y * rs, H / 2 + x * rs + y * rc]; };
-  const base = toRgb(ctx3.fill), dark = ctx3.fill.charAt(0) === '#' ? toRgb(darken(ctx3.fill)) : base.map((v) => v * 0.55), bgc = toRgb(ctx3.bg);
+  const base = toRgb(ctx3.fill), dark = ctx3.fill.charAt(0) === '#' ? toRgb(darken(ctx3.fill)) : base.map((v) => v * 0.55);
   // shadow
   g.beginPath(); for (let i = 0; i <= 32; i++) { const a = i / 32 * Math.PI * 2, q = S(V.rot([Math.sin(a) * mesh.rxz * 0.55, mesh.y1 + 4, Math.cos(a) * mesh.rxz * 0.55])); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.fillStyle = 'rgba(0,0,0,.22)'; g.fill();
   const items = [];
   const clipZ = sf && ctx3.za > 1 && zm >= ctx3.za ? V.rot(sf.P)[2] + NEAR_CLIP : Infinity, pz = new Map();
   const chainOf = (p) => (ARM_CHAIN_RE.test(p[0]) ? p[0].slice(-1) : p[0]), cut = new Set();
   if (clipZ < Infinity) { mesh.faces.forEach((f) => { const v = V.rot(f.pts[0])[2], m = pz.get(f.p) || 1e9; if (v < m) pz.set(f.p, v); }); const own = chainOf(mdl.parts.find((q) => q[0] === st.dec.part) || [st.dec.part]); pz.forEach((v, p) => { if (v > clipZ && chainOf(p) !== own) cut.add(chainOf(p)); }); }
-  const zch = mdl.focus ? chainOf(mdl.parts.find((q) => q[0] === mdl.focus) || [mdl.focus]) : null;
-  mesh.faces.forEach((f) => { if (zch && chainOf(f.p) !== zch) return; const nv = V.rotN(f.n); if (nv[2] <= 0.001) return; if (f.p[0] !== st.dec?.part && (pz.get(f.p) > clipZ || cut.has(chainOf(f.p)))) return; const vs = f.pts.map(V.rot); const z = vs.reduce((a, q) => a + q[2], 0) / vs.length; items.push({ f, vs, nv, z }); });
+  const zfo = mdl.zone ? mdl.focus : null;
+  mesh.faces.forEach((f) => { if (zfo && f.p[0] !== zfo) return; const nv = V.rotN(f.n); if (nv[2] <= 0.001) return; if (f.p[0] !== st.dec?.part && (pz.get(f.p) > clipZ || cut.has(chainOf(f.p)))) return; const vs = f.pts.map(V.rot); const z = vs.reduce((a, q) => a + q[2], 0) / vs.length; items.push({ f, vs, nv, z }); });
   let dinfo = null;
   const dFlat = !!sf && (() => { const dp = mdl.parts.find((q) => q[0] === st.dec.part); return !dp || !!dp[11]; })();
   if (sf && !(dFlat && V.rotN(sf.n)[2] <= DECAL_FACING)) { let zt = -1e9; items.forEach((it) => { if (it.f && it.f.p[0] === st.dec.part) { const zm2 = Math.max(...it.vs.map((q) => q[2])); if (zm2 > zt) zt = zm2; } }); if (zt < -1e8) zt = V.rot(sf.P)[2]; items.push({ decal: true, z: zt + 0.01 }); }
@@ -555,8 +555,7 @@ const m3draw = (cv, ctx3) => {
       return;
     }
     const f = it.f, p = f.p, col = p[10] === 'ink' ? [17, 17, 17] : (p[10] === 'dark' || (f.top && p[12] === 'open')) ? dark : base;
-    const fade = mdl.focus && p[0] !== mdl.focus ? ZONE_FADE : 0;
-    const tint = (nv) => { const L = Math.max(0, (v3.dot(nv, LIGHT) + LIGHT_WRAP) / (1 + LIGHT_WRAP)), sh = SHADE_AMB + SHADE_DIF * L, spec = Math.pow(L, SPEC_EXP) * SPEC_K, rim = Math.pow(1 - Math.max(0, Math.min(1, nv[2])), RIM_EXP) * RIM_K; return 'rgb(' + col.map((v, i) => Math.min(255, Math.round((v * sh + spec + (255 - v) * rim) * (1 - fade) + bgc[i] * fade))).join(',') + ')'; };
+    const tint = (nv) => { const L = Math.max(0, (v3.dot(nv, LIGHT) + LIGHT_WRAP) / (1 + LIGHT_WRAP)), sh = SHADE_AMB + SHADE_DIF * L, spec = Math.pow(L, SPEC_EXP) * SPEC_K, rim = Math.pow(1 - Math.max(0, Math.min(1, nv[2])), RIM_EXP) * RIM_K; return 'rgb(' + col.map((v, i) => Math.min(255, Math.round(v * sh + spec + (255 - v) * rim))).join(',') + ')'; };
     const sp = it.vs.map(S);
     g.beginPath(); sp.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath();
     let cs = tint(it.nv);
@@ -914,7 +913,7 @@ class Component extends DCLogic {
         const key = cv.getAttribute('data-m'), c = this._m3 && this._m3[key]; if (!c) return;
         const fill = c.fill.indexOf('var(') === 0 ? gv(c.fill.slice(4, -1)) : c.fill, ink = c.ink.indexOf('var(') === 0 ? gv(c.ink.slice(4, -1)) : c.ink;
         const acc = gv('--ac'); const ac = /^#[0-9a-f]{6}$/i.test(acc) ? acc : '#c9a84c';
-        const x3 = { mdl: c.mdl, st: c.st, fit: c.fit, asp: c.asp, art: c.art, texts: c.texts, ap: c.ap, img: c.img ? imgOf(c.img, () => this.m3paint()) : null, fill: fill || '#cccccc', ink: ink || '#111', ac, bg: gv('--bg') || '#000', font: gv('--fb') || 'sans-serif' };
+        const x3 = { mdl: c.mdl, st: c.st, fit: c.fit, asp: c.asp, art: c.art, texts: c.texts, ap: c.ap, img: c.img ? imgOf(c.img, () => this.m3paint()) : null, fill: fill || '#cccccc', ink: ink || '#111', ac, font: gv('--fb') || 'sans-serif' };
         this._m3i[key] = m3draw(cv, x3); c.za = x3.za;
         const inf = this._m3i[key]; if (!inf) return;
         if (c.ed) m3sel(cv, inf, c.ed, ac);
