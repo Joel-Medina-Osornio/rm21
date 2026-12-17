@@ -124,7 +124,7 @@ const TL_BASE = 'drawing-tl', VID_EXT = '.mp4', VID_SM = '-sm', FP_LEFT = '0% 35
 const TL_ITEM = (t, n) => { const b = GAL_IMG(TL_BASE, n).slice(0, -GAL_EXT.length); return { t, src: b + GAL_EXT, vid: b + VID_EXT, vsm: b + VID_SM + VID_EXT }; };
 const TL_ITEMS = [[1, 'Timelapse: futbolista a lápiz', 1], [4, 'Timelapse: retrato a lápiz', 2], [8, 'Timelapse: del boceto al retrato', 3]];
 const PATH_IMGS = { tattoo: GAL_DIR + 'tattoo-stage-03' + GAL_EXT, drawing: GAL_IMG('drawing', 9) };
-const PATH_TL = 2, PATH_VIDS = { tattoo: GAL_DIR + 'hero-tattoo' + VID_SM + VID_EXT, drawing: TL_ITEM('', PATH_TL).vsm };
+const PATH_TL = 2, PATH_VIDS = { tattoo: GAL_DIR + 'tattoo-card' + VID_SM + VID_EXT, drawing: TL_ITEM('', PATH_TL).vsm };
 const GAL_ITEMS = {
   tattoo: [['Tribal blackwork', 1], ['Geométrico tribal', 2], ['Colibrí y flores', 3], ['Figura oscura', 4], ['Flecha y humo', 5], ['Realismo B&G'], ['Rosa y golondrina'], ['Lettering']].map(([t, n]) => ({ t, src: n ? GAL_IMG('tattoo', n) : '' })),
   drawing: TL_ITEMS.reduce((a, [at, t, n]) => { a.splice(at, 0, TL_ITEM(t, n)); return a; }, [['Retrato a lápiz: niño', 1], ['Retrato: chica con mascota', 2], ['Ilustración clásica', 3], ['Retrato: abuela', 4, FP_LEFT], ['Retrato: pareja', 5], ['Retrato: chica con samoyedo', 6], ['Retrato: mujer', 7, FP_LEFT], ['Cine: astronauta', 8], ['Escultura clásica a lápiz', 10], ['Retrato en proceso: niño en brazos', 11]].map(([t, n, fp]) => ({ t, src: GAL_IMG('drawing', n), fp }))),
