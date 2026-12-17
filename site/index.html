@@ -205,6 +205,7 @@
 </div>
 </div>
 </sc-if>
+<figure class="tl rv"><video class="tl-vid" data-lazy-src="img/drawing-timelapse.mp4" poster="img/drawing-timelapse.jpg" muted loop playsinline preload="none" width="720" height="1280" aria-label="Timelapse de retratos a lápiz"></video><figcaption class="tl-cap"><span class="tl-k">Timelapse</span>Así nace un retrato a lápiz, del primer trazo al último detalle.</figcaption></figure>
 <div class="mural rv"><sc-for list="{{mural.drawing}}" as="g" hint-placeholder-count="8"><button type="button" class="ph mural-it" style="{{g.st}}" onClick="{{g.open}}">{{g.t}}</button></sc-for></div>
 <div class="acts rv">
 <sc-if value="{{s.drawingGallery.show}}" hint-placeholder-val="{{ true }}"><button type="button" class="act-more" aria-haspopup="dialog" onClick="{{gal.drawing.open}}">Ver más obras</button></sc-if>

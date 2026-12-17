@@ -9,3 +9,5 @@
 | tattoo-stage-03.jpg | Ya estaba en site/img | Caminos: tarjeta Tatuaje |
 | drawing-10.jpg | assets/WhatsApp Image 2026-05-30 at 2.14.47 PM.jpeg | Dibujo, galería: Escultura clásica a lápiz |
 | drawing-11.jpg | assets/WhatsApp Image 2026-05-30 at 2.14.43 PM.jpeg | Dibujo, galería: Retrato en proceso |
+| drawing-timelapse.mp4 | WhatsApp Video 2026-12-16 at 8.52.00, 8.53.11 y 8.55.25 PM (Joel), unidos, sin marcas InShot, estabilizados, 720×1280, sin audio | Dibujo: timelapse |
+| drawing-timelapse.jpg | Cuadro del segundo 46 de drawing-timelapse.mp4 | Dibujo: imagen previa del timelapse |

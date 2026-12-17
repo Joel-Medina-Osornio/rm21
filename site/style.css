@@ -845,3 +845,8 @@ a.path[style*="--img"] .path-t{color:#fff}
 .q-girth-v{font-size:13px;font-weight:600;color:var(--ink);min-width:92px}
 .q-zv{--q-zv-shift:40px;left:50%;right:auto;top:var(--q-corner);bottom:auto;transform:translateX(-50%)}
 @container sk (max-width: 640px){.sk[class] .q-zv{left:calc(50% - var(--q-zv-shift))}}
+.tl{margin:0 0 28px;display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:28px;align-items:end}
+.tl-vid{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:#0c0b0a}
+.tl-cap{font-size:15px;line-height:1.5;color:var(--mu);max-width:34ch}
+.tl-k{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:6px}
+@media (max-width: 640px){.tl{grid-template-columns:1fr;gap:12px}.tl-vid{max-height:70vh;width:auto;max-width:100%;margin:0 auto}}

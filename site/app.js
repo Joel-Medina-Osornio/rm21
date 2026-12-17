@@ -182,6 +182,7 @@ const LOCALE_MX = 'es-MX', RATE_NOTE = 'Calculado con tarifas de ejemplo: área 
 const LOCK_D = 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3', UNLOCK_D = 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 6.8-1.2';
 const EL_TOOLS = { flip: 'Invertir', dup: 'Duplicar', up: 'Enviar adelante', back: 'Enviar atrás', del: 'Eliminar', menu: 'Opciones del elemento', lock: 'Bloquear', unlock: 'Desbloquear' };
 const SQUARE_ASP = [1, 1], DEG_RAD = 180 / Math.PI, DIM_SEP = ' × ', DEG_SIGN = '°', WHEEL_ZOOM = 0.002, SWIPE_PX = 50, SWIPE_SKIP = 'input,.q-fonts,.q-tools';
+const LAZY_VID = 'video[data-lazy-src]', LAZY_SRC = 'data-lazy-src', LAZY_VID_RATIO = 0.25;
 const STEP_OPTS = 3, CP_OPEN = '.q-cpw:has(.q-cplist)', CP_BTN = '.q-cpbtn', CP_LIST = '.q-cpw .q-cplist', CP_WRAP = '.q-cpw', CP_BLOCK = 'nearest', SMOOTH = 'smooth', REDUCED_MQ = '(prefers-reduced-motion: reduce)', ESC_KEY = 'Escape', KEEP_SEL = '.q-tats,.q-where .q-chips,.q-shgrid,.q-car-d', KEEP_ON = ':scope>[data-on="true"],:scope>[aria-pressed="true"]', KEEP_AT = 'data-on-i', KEEP_SLACK = 2;
 const TATS_MAX = 3, TAT_ONE = 'Tatuaje', TAT_LAB = 'Tatuaje ', TAT_ADD = 'Agregar tatuaje ', TAT_DROP = 'Eliminar tatuaje ';
 const DEL_ICON = 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3';
@@ -925,6 +926,19 @@ class Component extends DCLogic {
       });
     } catch (e) { }
   }
+  lazyVids() {
+    const vs = document.querySelectorAll(LAZY_VID + ':not([data-lv])');
+    if (!vs.length) return;
+    const still = matchMedia(REDUCED_MQ).matches;
+    if (!still && !this.vio && typeof IntersectionObserver !== 'undefined') {
+      this.vio = new IntersectionObserver((es) => es.forEach((e) => {
+        const v = e.target;
+        if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = v.getAttribute(LAZY_SRC); const p = v.play(); if (p && p.catch) p.catch(() => { }); }
+        else v.pause();
+      }), { threshold: LAZY_VID_RATIO });
+    }
+    vs.forEach((v) => { v.setAttribute('data-lv', ''); if (this.vio && !still) this.vio.observe(v); });
+  }
   watch() {
     try {
       if (typeof IntersectionObserver === 'undefined') return;
@@ -975,6 +989,7 @@ class Component extends DCLogic {
       this._cpw = cpl ? cpl.closest(CP_WRAP) : null;
       if (!this._mfn) { this._mfn = () => { if (this._mraf) return; this._mraf = requestAnimationFrame(() => { this._mraf = 0; this.morphPaint(); }); }; window.addEventListener('scroll', this._mfn, { capture: true, passive: true }); window.addEventListener('resize', this._mfn); }
       this.morphPaint();
+      this.lazyVids();
       const tool = document.querySelector('.tool');
       if (tool && !this.ro && typeof ResizeObserver !== 'undefined') {
         const setH = () => { document.documentElement.style.setProperty('--toolh', Math.ceil(tool.getBoundingClientRect().height) + 'px'); };
