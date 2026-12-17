@@ -507,7 +507,7 @@ const m3draw = (cv, ctx3) => {
   const frame = sf ? (TORSO_PARTS.has(st.dec.part) ? ZONE_FRAME_TORSO : ZONE_FRAME) : 1;
   ctx3.za = ctx3.fit && sf ? Math.max(1, FLAT_FIT / FLAT_VB * frame * Math.min(W, H) / (ctx3.fit * mdl.upc * k0)) : 1;
   const zm = (st.zm || 1) * ctx3.za, k = k0 * zm;
-  let F = [0, 0, 0], R = 0; if (sf && zm > 1) { const pv = V.rot(sf.P), bl = ctx3.za > 1 ? Math.min(1, (1 - 1 / zm) / (1 - 1 / ctx3.za)) : 1 - 1 / zm; F = v3.mul(pv, bl); const tv = sf.tv ? V.rotN(sf.tv) : null; if (tv && ctx3.za > 1 && Math.hypot(tv[0], tv[1]) > M3_ROLL_MIN) { const a = Math.atan2(tv[0], tv[1]); R = (a > Math.PI / 2 ? a - Math.PI : a < -Math.PI / 2 ? a + Math.PI : a) * bl ** M3_ROLL_EXP; } }
+  let F = [0, 0, 0], R = 0; if (sf && zm > 1) { const pv = V.rot(sf.P), bl = ctx3.za > 1 ? Math.min(1, (1 - 1 / zm) / (1 - 1 / ctx3.za)) : 1 - 1 / zm; F = v3.mul(pv, bl); const tv = sf.tv ? V.rotN(sf.tv) : null; if (tv && ctx3.za > 1 && Math.hypot(tv[0], tv[1]) > M3_ROLL_MIN) { const a = Math.atan2(tv[0], tv[1]), keep = ARM_CHAIN_RE.test(st.dec.part); R = (keep ? a : a > Math.PI / 2 ? a - Math.PI : a < -Math.PI / 2 ? a + Math.PI : a) * bl ** M3_ROLL_EXP; } }
   const rc = Math.cos(R), rs = Math.sin(R);
   const S = (v) => { const x = (v[0] - F[0]) * k, y = (v[1] - F[1]) * k; return [W / 2 + x * rc - y * rs, H / 2 + x * rs + y * rc]; };
   const base = toRgb(ctx3.fill), dark = ctx3.fill.charAt(0) === '#' ? toRgb(darken(ctx3.fill)) : base.map((v) => v * 0.55), bgc = toRgb(ctx3.bg);
