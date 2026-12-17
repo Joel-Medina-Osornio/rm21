@@ -1049,6 +1049,8 @@ class Component extends DCLogic {
       const nwc = ctr && ctr.querySelector(NEW_CARD_SEL);
       if (nwc) { if (!this._carNew) { this._carNew = true; this._carHold = Date.now() + CAR_HOLD_MS; ctr.scrollTo({ left: nwc.offsetLeft, behavior: matchMedia(REDUCED_MQ).matches ? JUMP_BEHAVIOR : SMOOTH }); } }
       else if (ctr && qa != null && (this._carNew || qa !== this._carAe || this._carN !== ctr.children.length)) { this._carNew = false; this._carAe = qa; this._carN = ctr.children.length; const c = ctr.querySelector('.q-el[data-i="' + qa + '"]'); if (c && Math.abs(c.offsetLeft - ctr.scrollLeft) > 1) { this._carHold = Date.now() + CAR_HOLD_MS; ctr.scrollTo({ left: c.offsetLeft, behavior: matchMedia(REDUCED_MQ).matches ? JUMP_BEHAVIOR : SMOOTH }); } }
+      const act = ctr && (nwc || (qa != null && ctr.querySelector('.q-el[data-i="' + qa + '"]')));
+      if (ctr) ctr.style.height = act ? act.offsetTop * 2 + act.offsetHeight + PX : '';
       document.querySelectorAll('.q-modal').forEach((m) => { const t = m.querySelector('.q-top'); if (t) m.style.setProperty(TOP_H_VAR, t.offsetHeight + PX); });
       document.querySelectorAll(KEEP_SEL).forEach((el) => {
         const on = el.querySelector(KEEP_ON);
