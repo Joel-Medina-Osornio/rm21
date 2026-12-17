@@ -402,7 +402,7 @@ const viewOf = (st, mesh, free) => { const ph = free ? st.ph || 0 : Math.max(-PH
   return { rot, rotN, inv };
 };
 const toRgb = (hex) => { const h = (hex || '').trim().replace('#', ''); if (h.length === 3) return [0, 1, 2].map((i) => parseInt(h[i] + h[i], 16)); if (h.length >= 6) return [0, 2, 4].map((i) => parseInt(h.substr(i, 2), 16)); const m = (hex || '').match(/\d+/g); return m ? m.slice(0, 3).map(Number) : [200, 200, 200]; };
-const LIGHT = v3.norm([-0.35, -0.55, 0.78]), LIGHT_WRAP = 0.45, SHADE_AMB = 0.62, SHADE_DIF = 0.42, SPEC_EXP = 28, SPEC_K = 10, RIM_EXP = 3, RIM_K = 0.16, DPR_MAX = 2, PH_MAX = 30, PH_MAX_ZONE = 18, SPIN_K = 0.7;
+const LIGHT = v3.norm([-0.35, -0.55, 0.78]), LIGHT_WRAP = 0.45, SHADE_AMB = 0.62, SHADE_DIF = 0.42, SPEC_EXP = 28, SPEC_K = 10, RIM_EXP = 3, RIM_K = 0.16, DPR_MAX = 2, PH_MAX = 30, PH_MAX_ZONE = 18, TILT_MAX = 40, SPIN_K = 0.7;
 const decToParams = (p, P) => {
   if (p[9] === 's') { const f = segFrame(p), L = Math.hypot(...v3.sub(f.B, f.A)) || 1; let t = v3.dot(v3.sub(P, f.A), f.u) / L; t = Math.max(0.08, Math.min(0.92, t)); const r = v3.sub(P, v3.add(f.A, v3.mul(f.u, t * L))); return { part: p[0], t: Math.round(t * 100) / 100, phi: Math.round(Math.atan2(v3.dot(r, f.e2), v3.dot(r, f.e1)) * 180 / Math.PI) }; }
   const ab = dims(p, P[1]);
@@ -885,7 +885,7 @@ class Component extends DCLogic {
       const apply = () => {
         raf = 0; if (!last || this._pinch) return;
         const R = (info && info.R) || 0, ex = last[0] - p0[0], ey = last[1] - p0[1], dx = ex * Math.cos(R) + ey * Math.sin(R), dy = ey * Math.cos(R) - ex * Math.sin(R);
-        if (mode === 'rot' && spinZone((this._m3[key] || ctx).mdl)) commit({ ph: Math.round(wrapDeg((m0.ph || 0) + dy * SPIN_K)) });
+        if (mode === 'rot' && spinZone((this._m3[key] || ctx).mdl)) commit({ th: ((b) => Math.max(b - TILT_MAX, Math.min(b + TILT_MAX, Math.round(m0.th + dx * SPIN_K))))(Math.round(m0.th / (FULL_TURN / 2)) * (FULL_TURN / 2)), ph: Math.round(wrapDeg((m0.ph || 0) + dy * SPIN_K)) });
         else if (mode === 'rot') commit({ th: Math.round(m0.th + dx * 0.7), ph: ((lim) => Math.max(-lim, Math.min(lim, Math.round((m0.ph || 0) + dy * 0.5))))((this._m3[key] || ctx).za > 1 ? PH_MAX_ZONE : PH_MAX) });
         else if (mode === 'it') { const q = printHit(info.dinfo, last[0], last[1]), c = this._m3[key] || ctx; if (q) c.move(hit.it.k, q.x + grab[0], q.y + grab[1]); }
         else if (mode === 'em') { const q = printHit(eh.A, last[0], last[1]); if (q) ed.move(eh.j, eh.e0[0] + (q.x - eh.m.ox) / eh.m.F - eh.q0[0], eh.e0[1] + (q.y - eh.m.oy) / eh.m.F - eh.q0[1]); }
