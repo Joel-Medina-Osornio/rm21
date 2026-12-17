@@ -904,6 +904,12 @@ class Component extends DCLogic {
       cv.addEventListener('pointermove', mv); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     } catch (e) { }
   }
+  m3img(key, u) {
+    this._m3last = this._m3last || {};
+    const im = imgOf(u, () => this.m3paint());
+    if (im) this._m3last[key] = im;
+    return im || this._m3last[key] || null;
+  }
   m3paint() {
     try {
       const root = document.querySelector('.rm'); if (!root) return;
@@ -913,7 +919,7 @@ class Component extends DCLogic {
         const key = cv.getAttribute('data-m'), c = this._m3 && this._m3[key]; if (!c) return;
         const fill = c.fill.indexOf('var(') === 0 ? gv(c.fill.slice(4, -1)) : c.fill, ink = c.ink.indexOf('var(') === 0 ? gv(c.ink.slice(4, -1)) : c.ink;
         const acc = gv('--ac'); const ac = /^#[0-9a-f]{6}$/i.test(acc) ? acc : '#c9a84c';
-        const x3 = { mdl: c.mdl, st: c.st, fit: c.fit, asp: c.asp, art: c.art, texts: c.texts, ap: c.ap, img: c.img ? imgOf(c.img, () => this.m3paint()) : null, fill: fill || '#cccccc', ink: ink || '#111', ac, font: gv('--fb') || 'sans-serif' };
+        const x3 = { mdl: c.mdl, st: c.st, fit: c.fit, asp: c.asp, art: c.art, texts: c.texts, ap: c.ap, img: c.img ? this.m3img(key, c.img) : null, fill: fill || '#cccccc', ink: ink || '#111', ac, font: gv('--fb') || 'sans-serif' };
         this._m3i[key] = m3draw(cv, x3); c.za = x3.za;
         const inf = this._m3i[key]; if (!inf) return;
         if (c.ed) m3sel(cv, inf, c.ed, ac);
