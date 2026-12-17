@@ -1391,7 +1391,7 @@ class Component extends DCLogic {
       const armI = d.steps.findIndex((g) => g[0] === ARM_STEP), armSel = armI >= 0 ? sel[armI] : -1, ilTf = armSel === ARM_R ? IL_FLIP : '';
       const ctxSub = CTX_SUB + d.noun;
       const hasWorks = !done && !!cur && !special && sel[st] >= 0 && cur[3][sel[st]][4] === DESIGN_WORKS;
-      const fsOk = flow && !done && (!!d.m3k || (isEditStep && !skinView));
+      const fsOk = flow && !done && (!!d.m3k || isEditStep);
       return [{
         title: d.title, sub: choosing ? PATH_SUB : ctxSub, cName: d.cName, cPct: d.cPct, cUntil: d.cUntil,
         tabs: vis.map((i, p) => ({ n: p + 1, t: names[i], can: jumpOk(i) || (i === st && skinView), cant: !jumpOk(i) && !(i === st && skinView), go: () => set({ st: i, mx: reach, sub: i === st ? SUB_EDIT : null }), goT: TAB_GO + names[i], cur: i === st && !done ? STEP_CUR : 'false', st: 'display:inline-flex;align-items:center;gap:6px;' + (i === st && !done ? 'color:var(--ink);font-weight:600;' : i < st || done ? 'color:var(--ink);' : 'color:var(--mu);'),
