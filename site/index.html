@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@400;600&amp;family=Bodoni+Moda:wght@400;500&amp;family=Jost:wght@400;500&amp;family=Cinzel:wght@400;500&amp;family=Lato:wght@400;700&amp;family=Instrument+Serif&amp;family=Instrument+Sans:wght@400;500&amp;family=Italiana&amp;family=Manrope:wght@400;500;600&amp;family=Libre+Caslon+Display&amp;family=Source+Sans+3:wght@400;600&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Work+Sans:wght@400;500&amp;family=Syne:wght@500;700&amp;family=DM+Serif+Display&amp;family=DM+Sans:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=20261217h">
+<link rel="stylesheet" href="style.css?v=20261217i">
 </head>
 <body>
 <template id="tpl"><div class="rm" style="{{rootStyle}}"><div class="frame site"><div class="{{skClass}}">
@@ -59,7 +59,7 @@
 <div style="padding: 20px 28px 12px"><span class="badge">{{s.paths.num}} Caminos</span></div>
 <div class="paths rv">
 <sc-for list="{{paths}}" as="pa" hint-placeholder-count="3">
-<a class="ph path" href="{{pa.href}}" style="{{pa.st}}"><span class="dt path-t">{{pa.t}}</span><span>{{pa.d}}</span></a>
+<a class="ph path" href="{{pa.href}}" style="{{pa.st}}"><sc-if value="{{pa.v}}" hint-placeholder-val="{{ false }}"><video class="path-v" data-lazy-src="{{pa.v}}" muted loop playsinline preload="none" aria-hidden="true"></video></sc-if><span class="dt path-t">{{pa.t}}</span><span>{{pa.d}}</span></a>
 </sc-for>
 </div>
 </section>
@@ -471,7 +471,7 @@
 </div></div></div></template>
 <div id="app"></div>
 <script src="runtime.js"></script>
-<script src="gallery.js?v=20261217h"></script>
-<script src="app.js?v=20261217h"></script>
+<script src="gallery.js?v=20261217i"></script>
+<script src="app.js?v=20261217i"></script>
 </body>
 </html>
