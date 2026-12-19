@@ -198,7 +198,7 @@ const WHERE_LAB = 'Zona';
 const Q_TAT_SEL = '.quote-t';
 const SUB_ZONE = 'zone', SUB_EDIT = 'edit', EDIT_HDR_T = 'Estás editando tu tatuaje', ZONE_ASK = '¿Dónde lo quieres?', GO_EDIT_T = 'Continuar con el diseño', ADD_EL_T = 'Agregar elemento';
 const LONG_PRESS_MS = 480, PT_MOUSE = 'mouse', EL_MENU_CLS = 'q-elmenu', EL_MENU_GAP = 8, EL_MENU_W = 180, EL_MENU_H = 256, DEG_HALF = 180, Z_FRONT = 1, Z_BACK = -1;
-const ADD_PHOTO = 'Foto', ADD_PHOTO_D = 'Tu imagen o dibujo', UNDO_T = 'Deshacer', REDO_T = 'Rehacer', ZOOM_DBL = 2, M3_WHEEL_STEP = 1.12, ZOOM_PREC = 100, M3_KEY_T = 'T', NEXT_T = 'Siguiente', OPTS_CLS = 'q-opts', OPTS_SW_CLS = ' q-opts-sw', OPTS_TWO_CLS = ' q-opts-two', HIST_MAX = 50, HIST_GAP_MS = 500;
+const ADD_PHOTO = 'Foto', ADD_PHOTO_D = 'Tu imagen o dibujo', UNDO_T = 'Deshacer', REDO_T = 'Rehacer', ZOOM_DBL = 2, M3_WHEEL_STEP = 1.12, WHEEL_ZOOM_K = 0.002, PINCH_WHEEL_K = 0.01, PINCH_MIN_D = 0.02, PINCH_END_MS = 80, FLAT_ZOOM_MAX = 4, ZOOM_PREC = 100, M3_KEY_T = 'T', NEXT_T = 'Siguiente', OPTS_CLS = 'q-opts', OPTS_SW_CLS = ' q-opts-sw', OPTS_TWO_CLS = ' q-opts-two', HIST_MAX = 50, HIST_GAP_MS = 500;
 const ZOOM_LENS = 'M10.5 3.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14M15.5 15.5L21 21M7.5 10.5h6', ZOOM_IN_ICON = ZOOM_LENS + 'M10.5 7.5v6', FLAT_SKIN = '#a39d95', FLAT_INK = '#151515', FLAT_FIT = 84, M3_ROLL_MIN = 0.2, M3_ROLL_EXP = 3, M3_ZOOM_MAX = 4, FLAT_MID = 50, FLAT_VB = 100, HD_PX = 8, HD_FRAC = 0.22, ROT_PX = 16, ROT_FRAC = 0.4, ROT_OUT = 0.7, FLAT_PX_DEF = 420, HD_REACH_PX = 18, HD_CORNERS = [[0, 0, 'nw'], [1, 0, 'ne'], [0, 1, 'sw'], [1, 1, 'se']], ROT_CORNER = 'nw', ROT_ICON = 24, ROT_CLICK_DEG = 25, ROT_DRAG_PX = 4, ROT_T = 'Girar: toca para ' + ROT_CLICK_DEG + DEG_SIGN + ', arrastra para girar libre', TEXT_FIT = 160, TEXT_FS_MAX = 34;
 const ZONE_DIMS = { Antebrazo: [9, 26], Brazo: [11, 30], Hombro: [16, 18], Pecho: [34, 22], Costillas: [18, 25], Abdomen: [30, 26], Espalda: [40, 45], 'Espalda baja': [36, 20], Cuello: [12, 10], Cabeza: [16, 18], Mano: [9, 10], Nuca: [12, 10], Muslo: [18, 40], Pantorrilla: [12, 35], Pie: [9, 22], Cintura: [14, 18] }, ZONE_DEF = [20, 20];
 const SEL_PH = 'Ver tu selección', CM_UNIT = ' cm', IMG_ICON = 'M4 6h16v12H4z M4 16l5-5 4 4 3-3 4 4 M15 9.5a1.5 1.5 0 1 0 0.01 0';
@@ -1001,6 +1001,22 @@ class Component extends DCLogic {
     ev.preventDefault(); this.elMenu(h.j, ev.clientX, ev.clientY);
   }
 
+  gestZoom(el, zoomBy) {
+    const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    let d0 = 0;
+    el.addEventListener('wheel', (e) => { e.preventDefault(); zoomBy(Math.min(M3_WHEEL_STEP, Math.max(1 / M3_WHEEL_STEP, Math.exp(-e.deltaY * (e.ctrlKey ? PINCH_WHEEL_K : WHEEL_ZOOM_K))))); }, { passive: false });
+    el.addEventListener('gesturestart', (e) => e.preventDefault());
+    el.addEventListener('gesturechange', (e) => e.preventDefault());
+    el.addEventListener('touchstart', (e) => { if (e.touches.length === 2) { this._pinch = true; d0 = dist(e.touches); } }, { passive: true });
+    el.addEventListener('touchmove', (e) => { if (e.touches.length !== 2 || !d0) return; e.preventDefault(); const d = dist(e.touches); if (Math.abs(d / d0 - 1) > PINCH_MIN_D) { zoomBy(d / d0); d0 = d; } }, { passive: false });
+    el.addEventListener('touchend', (e) => { if (e.touches.length < 2) { d0 = 0; setTimeout(() => { this._pinch = false; }, PINCH_END_MS); } });
+  }
+
+  flatZoom(f) {
+    const z = Math.max(1, Math.min(FLAT_ZOOM_MAX, ((this.state || {}).flatZm || 1) * f));
+    this.setState({ flatZm: Math.round(z * ZOOM_PREC) / ZOOM_PREC });
+  }
+
   flatDown(ev, sv) {
     const h = this.flatItem(sv, ev), m = sv.getScreenCTM(), k = Number(sv.getAttribute(FLAT_K));
     if (!h || !m || !k || ev.isPrimary === false || ev.button > 0) return;
@@ -1011,6 +1027,7 @@ class Component extends DCLogic {
     if (sv.setPointerCapture) sv.setPointerCapture(ev.pointerId);
     const mv = (p) => {
       if (p.isPrimary === false) return;
+      if (this._pinch) { clearTimeout(lp); lp = 0; return; }
       const dx = p.clientX - x0, dy = p.clientY - y0;
       if (!on) { if (Math.hypot(dx, dy) <= ROT_DRAG_PX) return; on = true; clearTimeout(lp); lp = 0; if (mode) this._qT.frz(true); }
       if (mode === 'em') this._qT.moveEl(j, e.x + dx / s, e.y + dy / s);
@@ -1019,6 +1036,7 @@ class Component extends DCLogic {
     };
     const up = (p) => {
       clearTimeout(lp); sv.removeEventListener('pointermove', mv); sv.removeEventListener('pointerup', up); sv.removeEventListener('pointercancel', up);
+      if (this._pinch) { if (on && mode) setTimeout(() => this._qT.frz(false)); return; }
       if (!on && lp !== null && h.next != null && p && p.type === 'pointerup') q.pickEl(h.next);
       if (!on && mode === 'ero' && p && p.type === 'pointerup') this._qT.rotEl(j, e.fx ? ROT_CLICK_DEG : -ROT_CLICK_DEG);
       if (on && mode) setTimeout(() => this._qT.frz(false));
@@ -1143,17 +1161,12 @@ class Component extends DCLogic {
         const setH = () => { document.documentElement.style.setProperty('--toolh', Math.ceil(tool.getBoundingClientRect().height) + 'px'); };
         this.ro = new ResizeObserver(setH); this.ro.observe(tool); setH();
       }
-      document.querySelectorAll(FLAT_SEL + ':not([data-dr])').forEach((el) => { el.setAttribute('data-dr', ''); el.addEventListener('pointerdown', (ev) => this.flatDown(ev, el)); el.addEventListener('contextmenu', (ev) => this.flatMenu(ev, el)); });
+      document.querySelectorAll(FLAT_SEL + ':not([data-dr])').forEach((el) => { el.setAttribute('data-dr', ''); el.addEventListener('pointerdown', (ev) => this.flatDown(ev, el)); el.addEventListener('contextmenu', (ev) => this.flatMenu(ev, el)); this.gestZoom(el, (f) => this.flatZoom(f)); });
       document.querySelectorAll(M3_CV_SEL + ':not([data-dr])').forEach((el) => {
         el.setAttribute('data-dr', ''); el.addEventListener('pointerdown', (ev) => this.m3down(ev, el));
         el.addEventListener('contextmenu', (ev) => { const k = el.getAttribute('data-m'), c = this._m3 && this._m3[k]; if (!c || !c.ed) return; ev.preventDefault(); const r = el.getBoundingClientRect(), h = edAt(this._m3i && this._m3i[k], c.ed, ev.clientX - r.left, ev.clientY - r.top); if (h && h.j != null) c.ed.menu(h.j, ev.clientX, ev.clientY); });
-        const zoomBy = (f) => this.m3Zoom(el.getAttribute('data-m'), f);
-        el.addEventListener('wheel', (e) => { e.preventDefault(); zoomBy(e.deltaY < 0 ? M3_WHEEL_STEP : 1 / M3_WHEEL_STEP); }, { passive: false });
+        this.gestZoom(el, (f) => this.m3Zoom(el.getAttribute('data-m'), f));
         el.addEventListener('dblclick', (e) => { e.preventDefault(); this.m3Flip(el.getAttribute('data-m')); });
-        let d0 = 0;
-        el.addEventListener('touchstart', (e) => { if (e.touches.length === 2) { this._pinch = true; d0 = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); } }, { passive: true });
-        el.addEventListener('touchmove', (e) => { if (e.touches.length === 2 && d0) { e.preventDefault(); const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); if (Math.abs(d / d0 - 1) > 0.04) { zoomBy(d / d0); d0 = d; } } }, { passive: false });
-        el.addEventListener('touchend', (e) => { if (e.touches.length < 2) { d0 = 0; setTimeout(() => { this._pinch = false; }, 80); } });
       });
       this.m3paint();
       if (!this.m3ro && typeof ResizeObserver !== 'undefined') { this.m3ro = new ResizeObserver(() => this.m3paint()); }
@@ -1403,7 +1416,7 @@ class Component extends DCLogic {
         const edit = mode === STEP_EDIT, ink = edit ? null : inkT(t), rm = roomOf(t), zd = rm.zd;
         const es = Math.min(cmOf(t), rm.lim) * rm.k, fe = edit && frontOf(bdy, t.dec, t.th, cmOf(t)), fit = fe && cmOf(t) ? Math.min(1, fe.ink / cmOf(t)) : 1, zw = rm.w, zh = rm.h, bt = edit ? es * fit : rm.bt, bw = edit ? bt : rm.bw, bh = edit ? bt : rm.bh;
         const bx = FLAT_MID - bw / 2 + clampOff(t.ox, Math.max(0, (zw - bw) / 2)), by = FLAT_MID - bh / 2 + clampOff(t.oy, Math.max(0, (zh - bh) / 2));
-        const k = ink ? bt / ink.w : bt / EL_BOX, ox = ink ? ink.x : 0, oy = ink ? ink.y : 0, cx = bx + bw / 2, ix = cx - bt / 2, fzw = FLAT_VB, fzc = [FLAT_MID, FLAT_MID], upx = fzw / FLAT_PX_DEF;
+        const k = ink ? bt / ink.w : bt / EL_BOX, ox = ink ? ink.x : 0, oy = ink ? ink.y : 0, cx = bx + bw / 2, ix = cx - bt / 2, fzw = FLAT_VB / ((this.state || {}).flatZm || 1), fzc = [FLAT_MID, FLAT_MID], upx = fzw / FLAT_PX_DEF;
         const selOf = (e, x, y, s) => { const a = rad(e.r || 0), co = Math.cos(a), sn = Math.sin(a), f = e.fx ? -s : s, pt = (u, v) => { const lx = f * (u - FLAT_MID), ly = s * (v - FLAT_MID); return [x + lx * co - ly * sn, y + lx * sn + ly * co]; }, px = FLAT_VB * s / upx, hr = Math.min(HD_PX, px * HD_FRAC) * upx / 2, ro = Math.min(ROT_PX, px * ROT_FRAC) * upx, mid = pt(FLAT_MID, FLAT_MID), rc = HD_CORNERS.find((c) => c[2] === ROT_CORNER), rp = pt(rc[0] * FLAT_VB, rc[1] * FLAT_VB), dl = Math.hypot(rp[0] - mid[0], rp[1] - mid[1]) || 1, ru = [rp[0] + (rp[0] - mid[0]) / dl * ro * ROT_OUT, rp[1] + (rp[1] - mid[1]) / dl * ro * ROT_OUT];
           return { hds: HD_CORNERS.filter((c) => c[2] !== ROT_CORNER).map((c) => { const p = pt(c[0] * FLAT_VB, c[1] * FLAT_VB); return { c: c[2], x: p[0], y: p[1], r: hr }; }), rotTf: 'translate(' + ru[0] + ' ' + ru[1] + ') scale(' + ro / ROT_ICON + ')', fr: FRAME_UV.map((c) => pt(c[0] * FLAT_VB, c[1] * FLAT_VB).join(',')).join(' ') }; };
         const items = list.map((e, j) => ({ e, j })).filter((o) => o.e.k).map((o) => Object.assign({ j: o.j, on: o.j === cur ? 'true' : 'false', lk: !edit ? 'true' : 'false', fz: o.e.lk ? 'true' : 'false', tf: tfOf(o.e, ix + (o.e.x - ox) * k, by + (o.e.y - oy) * k, o.e.sc * k), hd: o.j === cur && !o.e.lk, rotT: ROT_T }, o.j === cur && !o.e.lk ? selOf(o.e, ix + (o.e.x - ox) * k, by + (o.e.y - oy) * k, o.e.sc * k) : {}, drawOf(o.e)));
