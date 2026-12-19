@@ -120,7 +120,7 @@ const DRAW_PROGRESS_CAPTIONS = [
 ];
 const PROGRESS_SEP = ' / ', PROGRESS_PAD = 2, PROGRESS_PAD_CH = '0';
 const progressSteps = (caps) => caps.map(([s, d], i) => ({ n: String(i + 1).padStart(PROGRESS_PAD, PROGRESS_PAD_CH) + PROGRESS_SEP + String(caps.length).padStart(PROGRESS_PAD, PROGRESS_PAD_CH), s, d }));
-const GAL_KEYS = ['tattoo', 'drawing', 'merch'], MURAL_N = 8, MURAL_BG = '--img:url("', MURAL_BG_END = '")', MURAL_FP = ';--fp:', MURAL_COUNT = { drawing: 12 };
+const GAL_KEYS = ['tattoo', 'drawing', 'merch'], MURAL_N = 8, MURAL_BG = '--img:url("', MURAL_PO = '--po:url("', MURAL_BG_END = '")', MURAL_FP = ';--fp:', MURAL_COUNT = { drawing: 12 };
 const GAL_TITLES = { tattoo: 'Tatuaje: obras', drawing: 'Dibujo: obras', merch: 'Impresión: pedidos' };
 const GAL_DIR = 'img/', GAL_EXT = '.jpg', GAL_PAD = 2, GAL_SEP = '-', GAL_ZERO = '0';
 const GAL_IMG = (k, n) => GAL_DIR + k + GAL_SEP + String(n).padStart(GAL_PAD, GAL_ZERO) + GAL_EXT;
@@ -190,7 +190,7 @@ const LOCALE_MX = 'es-MX', RATE_NOTE = 'Calculado con tarifas de ejemplo: área 
 const LOCK_D = 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3', UNLOCK_D = 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 6.8-1.2';
 const EL_TOOLS = { flip: 'Invertir', dup: 'Duplicar', up: 'Enviar adelante', back: 'Enviar atrás', del: 'Eliminar', menu: 'Opciones del elemento', lock: 'Bloquear', unlock: 'Desbloquear' };
 const SQUARE_ASP = [1, 1], DEG_RAD = 180 / Math.PI, DIM_SEP = ' × ', DEG_SIGN = '°';
-const LAZY_VID = 'video[data-lazy-src]', LAZY_SRC = 'data-lazy-src', LAZY_SRC_SM = 'data-lazy-src-sm', LAZY_SM_MQ = '(max-width: 640px)', LAZY_VID_RATIO = 0.25, LAZY_MARGIN = '300px 0px', VID_ON = 'data-on', VID_MAX_PLAY = 3, MODAL_OPEN_SEL = 'dialog[open]';
+const LAZY_VID = 'video[data-lazy-src]', LAZY_SRC = 'data-lazy-src', LAZY_SRC_SM = 'data-lazy-src-sm', LAZY_SM_MQ = '(max-width: 640px)', LAZY_VID_RATIO = 0.25, LAZY_MARGIN = '300px 0px', VID_ON = 'data-on', VID_MAX_PLAY = 3, VID_OFF_EVS = ['pause', 'emptied', 'error', 'waiting'], MODAL_OPEN_SEL = 'dialog[open]';
 const STEP_OPTS = 3, CP_OPEN = '.q-cpw:has(.q-cplist)', CP_BTN = '.q-cpbtn', CP_LIST = '.q-cpw .q-cplist', CP_WRAP = '.q-cpw', CP_BLOCK = 'nearest', SMOOTH = 'smooth', REDUCED_MQ = '(prefers-reduced-motion: reduce)', ESC_KEY = 'Escape', KEEP_SEL = '.q-where .q-chips,.q-shgrid,.q-car-d', KEEP_ON = ':scope>[data-on="true"],:scope>[aria-pressed="true"]', KEEP_AT = 'data-on-i', KEEP_SLACK = 2;
 const TAT_ONE = 'Tatuaje';
 const DEL_ICON = 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3';
@@ -1124,6 +1124,7 @@ class Component extends DCLogic {
     vs.forEach((v) => {
       v.setAttribute('data-lv', '');
       v.addEventListener('playing', () => v.setAttribute(VID_ON, ''));
+      VID_OFF_EVS.forEach((ev) => v.addEventListener(ev, () => v.removeAttribute(VID_ON)));
       if (this.vio && !still) { this.vload.observe(v); this.vio.observe(v); }
     });
   }
@@ -1135,6 +1136,7 @@ class Component extends DCLogic {
       if (hold || n >= VID_MAX_PLAY) { v.pause(); return; }
       n++;
       if (!v.getAttribute('src')) v.src = this.vpick(v);
+      if (v.error || v.readyState === HTMLMediaElement.HAVE_NOTHING) v.load();
       if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => { }); }
     });
   }
@@ -1733,7 +1735,7 @@ class Component extends DCLogic {
       prods: PRODS.map((p, i) => ({ t: p[0], on: i === pri ? 'true' : 'false', btn: chip(i === pri), pick: () => this.setState({ pr: i }) })),
       pcols: PCOLS.map((c, i) => ({ t: c[0], btn: 'width:36px;height:36px;border-radius:50%;padding:0;background:' + c[1] + ';' + (i === ci ? 'border:2px solid var(--ac);box-shadow:0 0 0 3px var(--bg) inset;' : 'border:1px solid var(--ln);'), pick: () => this.setState({ pc: i }) })),
       progress: { tattoo: progressSteps(TATTOO_PROGRESS_CAPTIONS), drawing: progressSteps(DRAW_PROGRESS_CAPTIONS) },
-      mural: GAL_KEYS.reduce((o, k) => { o[k] = GAL_ITEMS[k].slice(0, MURAL_COUNT[k] || MURAL_N).map((it, i) => ({ t: it.t, v: it.vid || '', vsm: it.vsm || '', po: it.vid ? it.src : '', st: it.src && !it.vid ? MURAL_BG + it.src + MURAL_BG_END + (it.fp ? MURAL_FP + it.fp : '') : '', open: (e) => window.rmGallery.open(GAL_TITLES[k], GAL_ITEMS[k], i, e.currentTarget) })); return o; }, {}),
+      mural: GAL_KEYS.reduce((o, k) => { o[k] = GAL_ITEMS[k].slice(0, MURAL_COUNT[k] || MURAL_N).map((it, i) => ({ t: it.t, v: it.vid || '', vsm: it.vsm || '', po: it.vid ? it.src : '', st: it.src && it.vid ? MURAL_PO + it.src + MURAL_BG_END : it.src ? MURAL_BG + it.src + MURAL_BG_END + (it.fp ? MURAL_FP + it.fp : '') : '', open: (e) => window.rmGallery.open(GAL_TITLES[k], GAL_ITEMS[k], i, e.currentTarget) })); return o; }, {}),
       gal: GAL_KEYS.reduce((o, k) => { o[k] = { open: (e) => window.rmGallery.open(GAL_TITLES[k], GAL_ITEMS[k], window.rmGallery.GRID, e.currentTarget) }; return o; }, {}),
       qOpen: ['tattoo', 'drawing', 'merch'].reduce((o, k) => { const on = !!(S.qo || {})[k]; const flip = () => this.setState({ qfs: false, qo: Object.assign({}, S.qo || {}, { [k]: !on }) }); const modal = Q_MODALS.indexOf(k) >= 0; o[k] = { on, closed: !on, t: Q_OPEN_T, closeT: Q_CLOSE_T,
         open: (e) => { const sc = e.currentTarget.closest(Q_SECTION); this._qY = Object.assign({}, this._qY, { [k]: window.scrollY }); flip(); if (modal) { history.pushState({ qm: k }, ''); return; } requestAnimationFrame(() => { const q = sc && sc.querySelector(Q_PANEL); if (q) q.scrollIntoView({ block: 'start', behavior: 'smooth' }); }); },
