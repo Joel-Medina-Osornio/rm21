@@ -775,8 +775,9 @@ html:has(.q-modal[open]){overflow:hidden}
 .q-fig-x.q-fig-del:is(:hover,:focus-visible){background:var(--q-del);color:var(--q-del-on)}
 @container sk (max-width: 640px){.sk[class] .quote .q-opts.q-opts-two{grid-template-columns:repeat(2,minmax(0,1fr))}.sk[class] .q-modal .q-work:not(.q-solo) .q-stage:not(.q-stage-fs)>.dpv{flex:1 1 0;min-height:0;align-items:center}.sk[class] .q-modal .q-work:not(.q-solo) .q-stage:not(.q-stage-fs) .dsvg{width:auto;height:100%;max-width:100%;max-height:100%}.sk[class] .q-modal .q-work:not(.q-solo)>.q-main>.q-panel:has(>.q-grp:only-child){flex:1 0 auto}.sk[class] .q-modal .q-work:not(.q-solo)>.q-main>.q-panel>.q-grp:only-child{flex:1 0 auto}.sk[class] .q-modal .q-work:not(.q-solo)>.q-main>.q-panel>.q-grp:only-child>.q-opts{flex:1 0 auto;grid-auto-rows:1fr}}
 .q-face-hint{font-size:12px;line-height:1.4;color:var(--mu)}
-.hero-img:has(.hero-vid){padding:0;background:#0c0b0a}
-.hero-vid{display:block;width:100%;height:100%;object-fit:cover}
+.hero-img:has(.hero-vid){padding:0;overflow:hidden;background:#0c0b0a url(img/hero-tattoo-fill.jpg) center/cover no-repeat}
+.hero-vid{display:block;width:100%;height:100%;object-fit:contain}
+@container sk (max-width: 640px){.sk[class] .hero-img:has(.hero-vid){height:min(118cqi,460px)}}
 a.path[style*="--img"]{background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.72)),var(--img) center/cover no-repeat;color:#fff}
 a.path[style*="--img"] .path-t{color:#fff}
 .q-file:focus-within,label.q-tile:focus-within{outline:2px solid var(--ac);outline-offset:3px}
@@ -835,7 +836,7 @@ a.path[style*="--img"] .path-t{color:#fff}
 .q-car-a[aria-disabled="true"]{opacity:.3;pointer-events:none}
 @media (pointer:coarse){.q-car-a{display:none}}
 .q-addrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.q-stage .q-znote{top:auto;bottom:calc(var(--q-corner) + 44px)}
+.q-stage .q-znote{top:auto;bottom:calc(var(--q-corner) + 64px)}
 a.path:has(.path-v){position:relative;isolation:isolate;overflow:hidden}
 .path-v{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease}
 .path-v[data-on]{opacity:1}
@@ -843,3 +844,16 @@ a.path:has(.path-v[data-on])::after{content:"";position:absolute;inset:0;z-index
 @container sk (max-width: 640px){.sk[class] .q-stage .q-float .q-fs-x{padding:0}.sk[class] .q-stage .q-float .q-fs-x span{display:none}}
 .q-vtools .m3-zv[aria-pressed="true"]{background:var(--ac);color:var(--bg)}
 @container sk (max-width: 640px){.sk[class] .q-shgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}.sk[class] .q-shgrid>.q-shtile{flex:0 0 calc((100% - 24px) / 3.5);scroll-snap-align:start}}
+.q-zgrp{display:flex;flex-direction:column;gap:6px;min-width:0}
+.q-zgrp-t{padding-left:34px}
+@container sk (min-width: 641px){.q-zgs{display:none}.q-where-z{gap:14px}.q-tone{align-items:center}.q-tones{justify-content:center}}
+@container sk (max-width: 640px){.sk[class] .q-zgrp[data-on="false"]{display:none}.sk[class] .q-zgrp-t{display:none}}
+@container sk (min-width: 641px){.q-car-t{flex-direction:column;align-items:stretch;overflow:visible;scroll-snap-type:none}.q-car-t>.q-el{flex:none;width:100%}.q-el-add{flex:none;align-self:stretch;min-height:var(--q-touch);align-items:center;padding:0;scroll-snap-align:none}.q-car-f{display:none}}
+.q-flat-svg{cursor:default;touch-action:auto;background:color-mix(in srgb,var(--sf) 60%,var(--bg))}
+.q-flat-svg image{mix-blend-mode:multiply}
+.q-vtools .m3-d2{font:700 13px/1 var(--fb);letter-spacing:.02em}
+.q-vtools .m3-d2[aria-pressed="true"]{background:var(--ac);color:var(--bg)}
+.q-stage .q-znote{padding:6px 12px;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);border-radius:10px;background:rgba(0,0,0,.62);color:#fff;backdrop-filter:blur(6px);text-align:center}
+.q-zn-a{animation:q-zn-a 2.6s ease both}.q-zn-b{animation:q-zn-b 2.6s ease both}
+@keyframes q-zn-a{0%{opacity:0}8%{opacity:1}85%{opacity:1}100%{opacity:0}}
+@keyframes q-zn-b{0%{opacity:0}8%{opacity:1}85%{opacity:1}100%{opacity:0}}
