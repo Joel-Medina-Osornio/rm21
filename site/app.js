@@ -1186,9 +1186,6 @@ class Component extends DCLogic {
       const nwc = ctr && ctr.querySelector(NEW_CARD_SEL);
       if (nwc) { if (!this._carNew) { this._carNew = true; this._carHold = Date.now() + CAR_HOLD_MS; const bh = matchMedia(REDUCED_MQ).matches ? JUMP_BEHAVIOR : SMOOTH; if (getComputedStyle(ctr).flexDirection === STACK_DIR) nwc.scrollIntoView({ block: NEAREST, behavior: bh }); else ctr.scrollTo({ left: nwc.offsetLeft, behavior: bh }); } }
       else if (ctr && qa != null && (this._carNew || qa !== this._carAe || this._carN !== ctr.children.length)) { this._carNew = false; this._carAe = qa; this._carN = ctr.children.length; const c = ctr.querySelector('.q-el[data-i="' + qa + '"]'); if (c && Math.abs(c.offsetLeft - ctr.scrollLeft) > 1) { this._carHold = Date.now() + CAR_HOLD_MS; ctr.scrollTo({ left: c.offsetLeft, behavior: matchMedia(REDUCED_MQ).matches ? JUMP_BEHAVIOR : SMOOTH }); } }
-      const act = ctr && (nwc || (qa != null && ctr.querySelector('.q-el[data-i="' + qa + '"]')));
-      const stack = ctr && getComputedStyle(ctr).flexDirection === STACK_DIR;
-      if (ctr) ctr.style.height = act && !stack ? act.offsetTop * 2 + act.offsetHeight + PX : '';
       document.querySelectorAll('.q-modal').forEach((m) => { const t = m.querySelector('.q-top'); if (t) m.style.setProperty(TOP_H_VAR, t.offsetHeight + PX); });
       document.querySelectorAll(KEEP_SEL).forEach((el) => {
         const on = el.querySelector(KEEP_ON);
@@ -1590,6 +1587,7 @@ class Component extends DCLogic {
           fontLab: FONT_LAB + (j + 1), fonts: e.k === KIND_TEXT ? fontChips(e.f, (f) => editEl(j, { f })) : [],
           groupsLab: SHAPE_GROUPS_LAB, shapesLab: SHAPES_LAB,
           groups: e.k === KIND_SHAPE ? SHAPE_GROUPS.map((g) => ({ t: g[0], on: e.s >= g[1] && e.s < g[2] ? 'true' : 'false', pick: () => { if (e.s < g[1] || e.s >= g[2]) editEl(j, { s: g[1] }); } })) : [],
+          shRows: e.k === KIND_SHAPE ? SHAPE_GROUPS.map((g) => ({ t: g[0], items: SHAPES.slice(g[1], g[2]).map((a, k) => ({ t: a[0], d: a[1], fill: a[2] ? FILL_CUR : FILL_NONE, on: g[1] + k === e.s ? 'true' : 'false', pick: () => editEl(j, { s: g[1] + k }) })) })) : [],
           shapes: e.k === KIND_SHAPE ? SHAPES.map((a, si) => ({ a, si })).filter((o) => !o.a[2] === !SHAPES[e.s][2]).map((o) => ({ t: o.a[0], d: o.a[1], fill: o.a[2] ? FILL_CUR : FILL_NONE, on: o.si === e.s ? 'true' : 'false', pick: () => editEl(j, { s: o.si }) })) : [] })).filter(Boolean),
         car: { canAdd: allEls.length > 0 && allEls.length < ELS_MAX, addOpen: !!z.addOpen && allEls.length > 0 && allEls.length < ELS_MAX, newCard: !!z.addOpen && allEls.length > 0 && allEls.length < ELS_MAX, addToggle: () => set({ addOpen: !z.addOpen }), addT: ADD_EL_T, multi: mainEls.length > 1, prev: () => { if (ae > 0) set({ ae: ae - 1 }); }, next: () => { if (ae < els.length - 1) set({ ae: ae + 1 }); }, noPrev: ae > 0 ? 'false' : 'true', noNext: ae < els.length - 1 ? 'false' : 'true', dots: els.map((e, j) => (e.k ? { on: j === ae ? 'true' : 'false', t: elNum(els, j), pick: () => set({ ae: j }) } : null)).filter(Boolean) },
         prTexts, prImg, ap: z.ap || null,
