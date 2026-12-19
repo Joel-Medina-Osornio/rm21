@@ -651,13 +651,13 @@ html:has(.q-modal[open]){overflow:hidden}
 .q-apply{transition:filter var(--q-hov-t) ease,outline-color var(--q-hov-t) ease;outline:var(--q-hov-ring) solid transparent;outline-offset:var(--q-hov-gap)}
 .q-apply:is(:hover,:focus-visible){outline-color:var(--ac);filter:brightness(var(--q-hov-bright))}
 
-.q-build{position:absolute;right:var(--q-corner);bottom:var(--q-corner);z-index:3;display:flex;padding:3px;border:1px solid var(--ln);border-radius:999px;background:var(--bg);box-shadow:0 4px 12px rgba(0,0,0,.25)}
-.q-build-b{min-height:32px;padding:0 11px;border:0;border-radius:999px;background:none;color:var(--mu);font:600 12px/1 var(--fb);cursor:pointer}
+.q-build{position:absolute;left:var(--q-corner);bottom:var(--q-corner);z-index:3;display:flex;flex-direction:column;gap:2px;padding:3px;border:1px solid var(--ln);border-radius:16px;background:var(--bg);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.q-build-b{min-height:28px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--mu);font:600 12px/1 var(--fb);cursor:pointer}
 .q-build-b:hover,.q-build-b:focus-visible{color:var(--ink)}
 .q-build-b[aria-pressed="true"]{background:var(--ac);color:var(--on)}
 .q-fbtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--ln);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .q-fbtn:hover,.q-fbtn:focus-visible{border-color:var(--ac)}
-@container sk (max-width: 640px){.sk[class] .q-stage{--q-corner:6px}.sk[class] .q-fbtn{width:36px;height:36px}.sk[class] .q-vtools .m3-pose{width:38px;height:38px}.sk[class] .q-build-b{min-height:30px;padding:0 9px;font-size:11px}}
+@container sk (max-width: 640px){.sk[class] .q-stage{--q-corner:6px}.sk[class] .q-fbtn{width:36px;height:36px}.sk[class] .q-vtools .m3-pose{width:38px;height:38px}.sk[class] .q-build-b{min-height:26px;padding:0 8px;font-size:10px}}
 
 .q-il{width:80px;height:125px;flex:none}
 .q-il-arm{fill:color-mix(in srgb,currentColor 8%,transparent);stroke:currentColor;stroke-width:1.2;stroke-linejoin:round}
