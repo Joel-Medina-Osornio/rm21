@@ -26,7 +26,7 @@ const DESIGN_WORKS = 'works', MERCH_DESIGN_STEP = 3, ISO_DATE_LEN = 10, MS_PER_M
 const MERCH_OWN = 0, MERCH_CUSTOM = 2, SUBJECT_ONE = 1, TEXTS_MIN = 1;
 const MERCH_ED = { 0: 'mug', 1: 'tee', 5: 'hoodie' }, MERCH_ED_ORD = [0, 1, 3, 2], MERCH_REF_FIELD = 2, MERCH_HIDE_FIELDS = [0, 1, 3], MERCH_ED_SCREENS = [['Cantidad y entrega', 3]];
 const MERCH_SIDES = [['Frente', 0], ['Espalda', 180]], MERCH_ZONES = { tee: MERCH_SIDES, hoodie: MERCH_SIDES, mug: [['Lado A', 35], ['Lado B', 215]] }, MERCH_AREA = { tee: [30, 38], hoodie: [28, 32], mug: [9, 9] };
-const MERCH_DARK = [1, 3, 4], MERCH_PEN_LITE = '#f2f2f2', MERCH_PEN_DARK = '#1d1d1d', MERCH_ZONES_LAB = 'Zona de impresión', MERCH_ZONE_GO = 'Diseñar en ';
+const MERCH_DARK = [1, 3, 4], MERCH_PEN_LITE = '#f2f2f2', MERCH_PEN_DARK = '#1d1d1d', MERCH_ZONES_LAB = 'Zona de impresión', MERCH_ZONE_GO = 'Diseñar en ', MERCH_ZONE_EXTRA = [0.3, 0.4], MERCH_EXTRA_K = 'Zona extra', MERCH_EXTRA_ONE = ' zona extra', MERCH_EXTRA_MANY = ' zonas extra', MERCH_EXTRA_PCT = '% por pieza', MERCH_EXTRA_TO = ' a ', MERCH_EXTRA_PLUS = ', +';
 const UPLOADS_MAX = 10, DRAW_UPLOADS_MAX = 5, FIELD_COLS = 2, SEP = ', ', UP_TO_PREFIX = 'hasta ', UP_TO = UP_TO_PREFIX + UPLOADS_MAX;
 const pickedIn = (step, opts) => (c) => opts.indexOf(c.sel[step]) >= 0;
 const rateOpt = (t, sub, lo, hi) => [t, sub + SEP + '$' + lo + '–' + hi + RATE_UNIT, lo, hi];
@@ -1779,6 +1779,10 @@ class Component extends DCLogic {
         if (isMul(i)) { const m = (o, k) => o[k] * (o[OPT_LIMB] ? sideOpt[k] : 1); lo = mulOpts(i).reduce((a, o) => a + m(o, 2), 0); hi = mulOpts(i).reduce((a, o) => a + m(o, 3), 0); return; }
         const o = optAt(i); if (i === 0) { lo = o[2]; hi = o[3]; } else { lo *= o[2]; hi *= o[3]; }
       });
+      const zExtra = edOn ? Math.max(0, tats.filter(tatOk).length - 1) : 0;
+      lo *= 1 + zExtra * MERCH_ZONE_EXTRA[0]; hi *= 1 + zExtra * MERCH_ZONE_EXTRA[1];
+      const pct = (k) => Math.round(MERCH_ZONE_EXTRA[k] * zExtra * 100);
+      const extraRow = zExtra ? [{ k: MERCH_EXTRA_K, v: zExtra + (zExtra > 1 ? MERCH_EXTRA_MANY : MERCH_EXTRA_ONE) + MERCH_EXTRA_PLUS + pct(0) + MERCH_EXTRA_TO + pct(1) + MERCH_EXTRA_PCT }] : [];
       const cps = COUPONS[key], used = z.cp || [];
       const disc = used.map((i) => ({ t: 'Cupón ' + cps[i][0], pct: cps[i][1] })).concat(on ? [{ t: 'Código ' + PROMO[0], pct: PROMO[1] }] : []);
       const f = disc.reduce((acc, x) => acc * (1 - x.pct / 100), 1);
