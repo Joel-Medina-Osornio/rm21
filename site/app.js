@@ -655,6 +655,7 @@ const TXT_AL_LAB = 'Alineación', TXT_INK_LAB = 'Color', TXT_STY_LAB = 'Estilo',
 const txtSt = (e) => Object.assign({}, TXT_DEF, e.st || {});
 const txtFont = (st, fs, face) => (st.i ? TXT_ITALIC : '') + (st.b ? TXT_BOLD : TXT_REG) + ' ' + fs + INK_PX + face;
 const TXT_LAY = new Map();
+const fontReady = (font) => !document.fonts || document.fonts.check(font);
 let TXT_CV = null;
 const txtLs = (st, fs) => st.ls * fs / TEXT_FS_MAX;
 const txtLay = (t, face, st) => {
@@ -665,21 +666,21 @@ const txtLay = (t, face, st) => {
   const lay = (fs) => {
     g.font = txtFont(st, fs, face);
     const mw = (x) => g.measureText(x).width + txtLs(st, fs) * x.length;
-    return rows.map((t, i) => ({ t, w: mw(t), end: i === rows.length - 1 }));
+    return rows.map((t, i) => { const m = g.measureText(t), w = mw(t), il = Math.max(0, m.actualBoundingBoxLeft || 0), ir = Math.max(0, (m.actualBoundingBoxRight || 0) - m.width); return { t, w, il, ir, iw: w + il + ir, end: i === rows.length - 1 }; });
   };
-  const fit = (ls) => Math.max(...ls.map((l) => l.w), 0) <= TXT_W && ls.length * fs * st.lh <= TXT_H;
+  const fit = (ls) => Math.max(...ls.map((l) => l.iw), 0) <= TXT_W && ls.length * fs * st.lh <= TXT_H;
   let fs = TEXT_FS_MAX * st.z, out = lay(fs);
-  if (!fit(out)) { fs = Math.max(TXT_FS_MIN, fs * Math.min(TXT_W / Math.max(...out.map((l) => l.w), 1), TXT_H / (out.length * fs * st.lh))); out = lay(fs); }
+  if (!fit(out)) { fs = Math.max(TXT_FS_MIN, fs * Math.min(TXT_W / Math.max(...out.map((l) => l.iw), 1), TXT_H / (out.length * fs * st.lh))); out = lay(fs); }
   while (fs > TXT_FS_MIN && !fit(out)) { fs = Math.max(TXT_FS_MIN, fs - TXT_FS_STEP); out = lay(fs); }
-  const sp = txtLs(st, fs), W = Math.max(...out.map((l) => l.w), 0), lh = fs * st.lh, top = FLAT_MID - (out.length - 1) * lh / 2, x0 = FLAT_MID - W / 2;
+  const sp = txtLs(st, fs), W = Math.max(...out.map((l) => l.w), 0), IW = Math.max(...out.map((l) => l.iw), 0), lh = fs * st.lh, top = FLAT_MID - (out.length - 1) * lh / 2, x0 = FLAT_MID - W / 2;
   const res = { fs, ls: sp, lines: out.map((l, i) => {
     const jw = st.al === TXT_AL.j && !l.end && l.t.indexOf(TXT_SP) > 0, lw = jw ? W : l.w;
-    const x = jw || st.al === TXT_AL.l ? x0 : st.al === TXT_AL.r ? x0 + W - l.w : FLAT_MID - l.w / 2, y = top + i * lh;
+    const ix0 = FLAT_MID - IW / 2, x = jw ? x0 : st.al === TXT_AL.l ? ix0 + l.il : st.al === TXT_AL.r ? ix0 + IW - l.ir - l.w : FLAT_MID - l.iw / 2 + l.il, y = top + i * lh;
     const ws = jw ? l.t.split(TXT_SP) : [l.t], ww = ws.map((x) => g.measureText(x).width + sp * x.length), gap = jw ? (W - ww.reduce((m, v) => m + v, 0)) / (ws.length - 1) : 0;
     let cx = x; const segs = ws.map((t, n) => { const sg = { t, x: cx }; cx += ww[n] + gap; return sg; });
-    return { t: l.t, x, y, w: lw, jw, segs, ul: st.ul && !!l.t, uy: y + fs * TXT_UL_Y - Math.max(TXT_UL_MIN, fs * TXT_UL_W) / 2, uh: Math.max(TXT_UL_MIN, fs * TXT_UL_W) };
+    return { t: l.t, x, y, w: lw, il: jw ? 0 : l.il, ir: jw ? 0 : l.ir, jw, segs, ul: st.ul && !!l.t, uy: y + fs * TXT_UL_Y - Math.max(TXT_UL_MIN, fs * TXT_UL_W) / 2, uh: Math.max(TXT_UL_MIN, fs * TXT_UL_W) };
   }) };
-  if (!document.fonts || document.fonts.status === INK_FONTS_OK) { if (TXT_LAY.size >= TXT_LAY_MAX) TXT_LAY.delete(TXT_LAY.keys().next().value); TXT_LAY.set(sig, res); }
+  if (fontReady(txtFont(st, fs, face)) && (!document.fonts || document.fonts.status === INK_FONTS_OK)) { if (TXT_LAY.size >= TXT_LAY_MAX) TXT_LAY.delete(TXT_LAY.keys().next().value); TXT_LAY.set(sig, res); }
   return res;
 };
 const txtDraw = (t, face, st) => {
@@ -691,7 +692,7 @@ const elFrame = (e) => {
   const t = e.k === KIND_TEXT && e.t ? e.t.trim() : ''; if (!t) return EL_FULL;
   const lay = txtLay(t, PRINT_FONTS[e.f][1], txtSt(e)), ls = lay.lines.filter((l) => l.w > 0); if (!ls.length) return EL_FULL;
   const px = lay.fs * TXT_FR_X, py = lay.fs * TXT_FR_Y, cl = (v) => Math.max(0, Math.min(FLAT_VB, v));
-  return [cl(Math.min(...ls.map((l) => l.x)) - px), cl(lay.lines[0].y - py), cl(Math.max(...ls.map((l) => l.x + l.w)) + px), cl(lay.lines[lay.lines.length - 1].y + py)];
+  return [cl(Math.min(...ls.map((l) => l.x - l.il)) - px), cl(lay.lines[0].y - py), cl(Math.max(...ls.map((l) => l.x + l.w + l.ir)) + px), cl(lay.lines[lay.lines.length - 1].y + py)];
 };
 const frUV = (b, u, v) => [b[0] + (b[2] - b[0]) * u, b[1] + (b[3] - b[1]) * v];
 const inkRun = (g, x, y, str, ls) => { if (!ls) { g.fillText(str, x, y); return; } Array.from(str).forEach((ch) => { g.fillText(ch, x, y); x += g.measureText(ch).width + ls; }); };
@@ -721,7 +722,7 @@ const inkOf = (els, draw, onLoad, fr, pen) => {
     g.translate(e.x, e.y); g.rotate(e.r / DEG_RAD); g.scale(e.fx ? -e.sc : e.sc, e.sc); g.translate(-FLAT_MID, -FLAT_MID);
     g.fillStyle = g.strokeStyle = shCol(e) || pen || FLAT_INK;
     if (dw.isPath) { const p = new Path2D(dw.d); if (dw.fill !== FILL_NONE) g.fill(p, FILL_RULE); g.lineWidth = INK_STROKE; g.lineCap = g.lineJoin = INK_CAP; g.stroke(p); return; }
-    if (dw.isText) { inkText(g, dw); return; }
+    if (dw.isText) { if (!fontReady(dw.font)) { wait = true; document.fonts.load(dw.font).then(() => { TXT_LAY.clear(); onLoad(); }); } inkText(g, dw); return; }
     const im = imgOf(dw.u, onLoad); if (!im) { wait = true; return; }
     const k = Math.min(FLAT_VB / im.naturalWidth, FLAT_VB / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
     g.drawImage(im, (FLAT_VB - w) / 2, (FLAT_VB - h) / 2, w, h);
@@ -921,7 +922,7 @@ const edAt = (info, ed, sx, sy) => {
 const edGeo = (info, ed) => {
   const e = ed && ed.els[ed.sel]; if (!info || !info.dinfo || info.dinfo.back || !e || !e.k || !ed.ink) return null;
   const m = edMap(ed.ink), A = info.dinfo.A, sc = (p) => artScr(A, p[0] * m.F + m.ox, p[1] * m.F + m.oy);
-  const b = elFrame(e), lw = (p) => sc(elWorld(e, (e.fx ? -1 : 1) * (p[0] - FLAT_MID), p[1] - FLAT_MID)), cs = FRAME_UV.map((q) => lw(frUV(b, q[0], q[1]))), c = sc([e.x, e.y]), tm = lw(frUV(b, 1 / 2, 0));
+  const b = elFrame(e), lw = (p) => sc(elWorld(e, (e.fx ? -1 : 1) * (p[0] - FLAT_MID), p[1] - FLAT_MID)), c = sc([e.x, e.y]), out = (p) => { const d = Math.hypot(p[0] - c[0], p[1] - c[1]) || 1; return [p[0] + (p[0] - c[0]) / d * M3_HD_R, p[1] + (p[1] - c[1]) / d * M3_HD_R]; }, cs = FRAME_UV.map((q) => out(lw(frUV(b, q[0], q[1])))), tm = out(lw(frUV(b, 1 / 2, 0)));
   const dl = Math.hypot(tm[0] - c[0], tm[1] - c[1]) || 1, ro = [tm[0] + (tm[0] - c[0]) / dl * M3_ROT_GAP, tm[1] + (tm[1] - c[1]) / dl * M3_ROT_GAP];
   return { j: ed.sel, e, c, cs, tm, ro, flip: A.a * A.d - A.b * A.c < 0 };
 };
@@ -1219,8 +1220,8 @@ class Component extends DCLogic {
       const ed = ctx.ed, G = ed && info && info.sel, near = (q) => q && Math.hypot(p0[0] - q[0], p0[1] - q[1]) <= HD_REACH_PX;
       const hit = ctx.move && !ctx.ro ? printHit(info && info.dinfo, p0[0], p0[1]) : null, grab = hit && hit.it ? [hit.it.x - hit.x, hit.it.y - hit.y] : null;
       const eAt = ed && !grab ? edAt(info, ed, p0[0], p0[1]) : null, live = ed ? ed.els.filter((e) => e && e.k).length : 0;
-      if (G && !G.e.lk && near(G.ro)) { mode = 'ero'; eh = { j: G.j, c: G.c, a0: Math.atan2(p0[1] - G.c[1], p0[0] - G.c[0]), r0: G.e.r || 0, fx: G.e.fx, sg: G.flip ? -1 : 1 }; }
-      else if (G && !G.e.lk && G.cs.some(near)) { mode = 'ers'; eh = { j: G.j, c: G.c, d0: Math.max(1, Math.hypot(p0[0] - G.c[0], p0[1] - G.c[1])), v0: scWant(G.e), r0: G.e.r || 0 }; }
+      if (G && !G.e.lk && near(G.ro)) { mode = 'ero'; ed.frz(true); eh = { fz: true, j: G.j, c: G.c, a0: Math.atan2(p0[1] - G.c[1], p0[0] - G.c[0]), r0: G.e.r || 0, fx: G.e.fx, sg: G.flip ? -1 : 1 }; }
+      else if (G && !G.e.lk && G.cs.some(near)) { mode = 'ers'; ed.frz(true); eh = { fz: true, j: G.j, c: G.c, d0: Math.max(1, Math.hypot(p0[0] - G.c[0], p0[1] - G.c[1])), v0: scWant(G.e), r0: G.e.r || 0 }; }
       else if (eAt && eAt.j != null) {
         cyc = eAt.j === ed.sel ? eAt.next : null; ed.pick(eAt.j);
         if (ev.pointerType !== PT_MOUSE) { const cx = ev.clientX, cy = ev.clientY; lp = setTimeout(() => { lp = 0; cyc = null; mode = 'lk'; ed.menu(eAt.j, cx, cy); }, LONG_PRESS_MS); }
