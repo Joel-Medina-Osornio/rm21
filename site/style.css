@@ -873,3 +873,5 @@ a.path:has(.path-v[data-on])::after{content:"";position:absolute;inset:0;z-index
 .q-el-pic{flex:none;width:var(--q-pic);height:var(--q-pic);object-fit:contain;border:1px solid var(--ln);border-radius:12px;background:var(--bg)}
 .q-wanav{display:none}
 @container sk (max-width: 640px){.sk[class] .q-wasum{display:none}.sk[class] .q-wanav{display:inline-flex;gap:8px;border:0;background:var(--ac);color:var(--on)}}
+html:has(dialog[open]) :is(.hero-img,.proc .runner,.proc .step .ico){animation-play-state:paused}
+@media (max-width: 640px){.q-modal::backdrop{backdrop-filter:none;background:rgba(0,0,0,.8)}}

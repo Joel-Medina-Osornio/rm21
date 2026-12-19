@@ -190,7 +190,7 @@ const LOCALE_MX = 'es-MX', RATE_NOTE = 'Calculado con tarifas de ejemplo: área 
 const LOCK_D = 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3', UNLOCK_D = 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 6.8-1.2';
 const EL_TOOLS = { flip: 'Invertir', dup: 'Duplicar', up: 'Enviar adelante', back: 'Enviar atrás', del: 'Eliminar', menu: 'Opciones del elemento', lock: 'Bloquear', unlock: 'Desbloquear' };
 const SQUARE_ASP = [1, 1], DEG_RAD = 180 / Math.PI, DIM_SEP = ' × ', DEG_SIGN = '°';
-const LAZY_VID = 'video[data-lazy-src]', LAZY_SRC = 'data-lazy-src', LAZY_SRC_SM = 'data-lazy-src-sm', LAZY_TAP = 'data-tap', LAZY_SM_MQ = '(max-width: 640px)', LAZY_VID_RATIO = 0.25, LAZY_MARGIN = '300px 0px', VID_ON = 'data-on';
+const LAZY_VID = 'video[data-lazy-src]', LAZY_SRC = 'data-lazy-src', LAZY_SRC_SM = 'data-lazy-src-sm', LAZY_SM_MQ = '(max-width: 640px)', LAZY_VID_RATIO = 0.25, LAZY_MARGIN = '300px 0px', VID_ON = 'data-on', VID_MAX_PLAY = 3, MODAL_OPEN_SEL = 'dialog[open]';
 const STEP_OPTS = 3, CP_OPEN = '.q-cpw:has(.q-cplist)', CP_BTN = '.q-cpbtn', CP_LIST = '.q-cpw .q-cplist', CP_WRAP = '.q-cpw', CP_BLOCK = 'nearest', SMOOTH = 'smooth', REDUCED_MQ = '(prefers-reduced-motion: reduce)', ESC_KEY = 'Escape', KEEP_SEL = '.q-where .q-chips,.q-shgrid,.q-car-d', KEEP_ON = ':scope>[data-on="true"],:scope>[aria-pressed="true"]', KEEP_AT = 'data-on-i', KEEP_SLACK = 2;
 const TAT_ONE = 'Tatuaje';
 const DEL_ICON = 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3';
@@ -1077,7 +1077,12 @@ class Component extends DCLogic {
         const fill = c.fill.indexOf('var(') === 0 ? gv(c.fill.slice(4, -1)) : c.fill, ink = c.ink.indexOf('var(') === 0 ? gv(c.ink.slice(4, -1)) : c.ink;
         const acc = gv('--ac'); const ac = /^#[0-9a-f]{6}$/i.test(acc) ? acc : '#c9a84c';
         const x3 = { mdl: c.mdl, st: c.st, fit: c.fit, asp: c.asp, art: c.art, texts: c.texts, ap: c.ap, img: c.img ? this.m3img(key, c.img) : null, fill: fill || '#cccccc', ink: ink || '#111', ac, font: gv('--fb') || 'sans-serif' };
+        const sig = JSON.stringify([x3.st, x3.fit, x3.asp, x3.art, x3.texts, x3.ap, x3.fill, x3.ink, x3.ac, x3.font, c.ed || null, this._zdrag && this._zdrag.key === key ? this._zdrag : null, cv.clientWidth, cv.clientHeight, window.devicePixelRatio, document.fonts ? document.fonts.status : '']);
+        this._m3sig = this._m3sig || {};
+        const last = this._m3sig[key];
+        if (last && last.cv === cv && last.mdl === x3.mdl && last.img === x3.img && last.sig === sig && this._m3i[key]) { c.za = last.za; return; }
         this._m3i[key] = m3draw(cv, x3); c.za = x3.za;
+        this._m3sig[key] = { cv, mdl: x3.mdl, img: x3.img, sig, za: x3.za };
         const inf = this._m3i[key]; if (!inf) return;
         if (c.ed) m3sel(cv, inf, c.ed, ac);
         if (this._zdrag && this._zdrag.key === key) m3zone(cv, inf, this._zdrag, ac, x3.font);
@@ -1110,16 +1115,27 @@ class Component extends DCLogic {
     if (!still && !this.vio && typeof IntersectionObserver !== 'undefined') {
       const pick = (v) => (matchMedia(LAZY_SM_MQ).matches && v.getAttribute(LAZY_SRC_SM)) || v.getAttribute(LAZY_SRC);
       this.vload = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const v = e.target; if (!v.getAttribute('src')) { v.src = pick(v); v.load(); } this.vload.unobserve(v); }), { rootMargin: LAZY_MARGIN });
-      this.vio = new IntersectionObserver((es) => es.forEach((e) => {
-        const v = e.target;
-        if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = pick(v); const p = v.play(); if (p && p.catch) p.catch(() => { }); }
-        else v.pause();
-      }), { threshold: LAZY_VID_RATIO });
+      this.vvis = new Set();
+      this.vpick = pick;
+      this.vio = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) this.vvis.add(e.target); else { this.vvis.delete(e.target); e.target.pause(); } }); this.vplay(); }, { threshold: LAZY_VID_RATIO });
+      document.addEventListener('visibilitychange', () => this.vplay());
+      new MutationObserver(() => this.vplay()).observe(document.body, { subtree: true, attributeFilter: ['open'] });
     }
     vs.forEach((v) => {
       v.setAttribute('data-lv', '');
       v.addEventListener('playing', () => v.setAttribute(VID_ON, ''));
-      if (this.vio && !still && !(v.hasAttribute(LAZY_TAP) && matchMedia(LAZY_SM_MQ).matches)) { this.vload.observe(v); this.vio.observe(v); }
+      if (this.vio && !still) { this.vload.observe(v); this.vio.observe(v); }
+    });
+  }
+  vplay() {
+    if (!this.vvis) return;
+    const hold = document.hidden || !!document.querySelector(MODAL_OPEN_SEL);
+    let n = 0;
+    [...this.vvis].filter((v) => v.isConnected).forEach((v) => {
+      if (hold || n >= VID_MAX_PLAY) { v.pause(); return; }
+      n++;
+      if (!v.getAttribute('src')) v.src = this.vpick(v);
+      if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => { }); }
     });
   }
   watch() {
@@ -1190,7 +1206,7 @@ class Component extends DCLogic {
       document.querySelectorAll(M3_CV_SEL + ':not([data-ro])').forEach((el) => { el.setAttribute('data-ro', ''); if (this.m3ro) this.m3ro.observe(el); });
       if (!this.rvT) {
         this.rvT = setInterval(() => {
-          const el = document.querySelector('.rvtrack'); if (!el || el.matches(':hover')) return;
+          const el = document.querySelector('.rvtrack'); if (document.hidden || !el || el.matches(':hover')) return;
           if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 8) el.scrollTo({ left: 0, behavior: 'smooth' }); else el.scrollBy({ left: el.clientWidth * 0.9, behavior: 'smooth' });
         }, 4500);
       }
