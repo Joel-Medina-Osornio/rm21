@@ -849,7 +849,7 @@ a.path:has(.path-v[data-on])::after{content:"";position:absolute;inset:0;z-index
 @container sk (min-width: 641px){.q-zgs{display:none}.q-where-z{gap:14px}.q-tone{align-items:center}.q-tones{justify-content:center}}
 @container sk (max-width: 640px){.sk[class] .q-zgrp[data-on="false"]{display:none}.sk[class] .q-zgrp-t{display:none}}
 @container sk (min-width: 641px){.q-car-t{flex-direction:column;align-items:stretch;overflow:visible;scroll-snap-type:none}.q-car-t>.q-el{flex:none;width:100%}.q-el-add{flex:none;align-self:stretch;min-height:var(--q-touch);align-items:center;padding:0;scroll-snap-align:none}.q-car-f{display:none}}
-.q-flat-svg{cursor:default;touch-action:auto;background:color-mix(in srgb,var(--sf) 60%,var(--bg))}
+.q-flat-svg{cursor:default;touch-action:none;background:color-mix(in srgb,var(--sf) 60%,var(--bg))}
 .q-flat-svg image{mix-blend-mode:multiply}
 .q-vtools .m3-d2{font:700 13px/1 var(--fb);letter-spacing:.02em}
 .q-vtools .m3-d2[aria-pressed="true"]{background:var(--ac);color:var(--bg)}

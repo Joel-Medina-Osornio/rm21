@@ -194,7 +194,7 @@ const WHERE_LAB = 'Zona';
 const Q_TAT_SEL = '.quote-t';
 const SUB_ZONE = 'zone', SUB_EDIT = 'edit', EDIT_HDR_T = 'Estás editando tu tatuaje', ZONE_ASK = '¿Dónde lo quieres?', GO_EDIT_T = 'Continuar con el diseño', ADD_EL_T = 'Agregar elemento';
 const LONG_PRESS_MS = 480, PT_MOUSE = 'mouse', EL_MENU_CLS = 'q-elmenu', EL_MENU_GAP = 8, EL_MENU_W = 180, EL_MENU_H = 256, DEG_HALF = 180, Z_FRONT = 1, Z_BACK = -1;
-const ADD_PHOTO = 'Foto', ADD_PHOTO_D = 'Tu imagen o dibujo', UNDO_T = 'Deshacer', REDO_T = 'Rehacer', ZOOM_DBL = 2, M3_WHEEL_STEP = 1.12, ZOOM_PREC = 100, M3_KEY_T = 'T', NEXT_T = 'Siguiente', OPTS_CLS = 'q-opts', OPTS_SW_CLS = ' q-opts-sw', OPTS_TWO_CLS = ' q-opts-two', HIST_MAX = 50, HIST_GAP_MS = 500, SUM_LAB = 'Tu selección';
+const ADD_PHOTO = 'Foto', ADD_PHOTO_D = 'Tu imagen o dibujo', UNDO_T = 'Deshacer', REDO_T = 'Rehacer', ZOOM_DBL = 2, M3_WHEEL_STEP = 1.12, ZOOM_PREC = 100, M3_KEY_T = 'T', NEXT_T = 'Siguiente', OPTS_CLS = 'q-opts', OPTS_SW_CLS = ' q-opts-sw', OPTS_TWO_CLS = ' q-opts-two', HIST_MAX = 50, HIST_GAP_MS = 500;
 const ZOOM_LENS = 'M10.5 3.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14M15.5 15.5L21 21M7.5 10.5h6', ZOOM_IN_ICON = ZOOM_LENS + 'M10.5 7.5v6', FLAT_SKIN = '#a39d95', FLAT_INK = '#151515', FLAT_FIT = 84, M3_ROLL_MIN = 0.2, M3_ROLL_EXP = 3, M3_ZOOM_MAX = 4, FLAT_MID = 50, FLAT_VB = 100, HD_PX = 8, HD_FRAC = 0.22, ROT_PX = 16, ROT_FRAC = 0.4, ROT_OUT = 0.7, FLAT_PX_DEF = 420, HD_REACH_PX = 18, HD_CORNERS = [[0, 0, 'nw'], [1, 0, 'ne'], [0, 1, 'sw'], [1, 1, 'se']], ROT_CORNER = 'nw', ROT_ICON = 24, ROT_CLICK_DEG = 25, ROT_DRAG_PX = 4, ROT_T = 'Girar: toca para ' + ROT_CLICK_DEG + DEG_SIGN + ', arrastra para girar libre', TEXT_FIT = 160, TEXT_FS_MAX = 34;
 const ZONE_DIMS = { Antebrazo: [9, 26], Brazo: [11, 30], Hombro: [16, 18], Pecho: [34, 22], Costillas: [18, 25], Abdomen: [30, 26], Espalda: [40, 45], 'Espalda baja': [36, 20], Cuello: [12, 10], Cabeza: [16, 18], Mano: [9, 10], Nuca: [12, 10], Muslo: [18, 40], Pantorrilla: [12, 35], Pie: [9, 22], Cintura: [14, 18] }, ZONE_DEF = [20, 20];
 const SEL_PH = 'Tu selección', CM_UNIT = ' cm', IMG_ICON = 'M4 6h16v12H4z M4 16l5-5 4 4 3-3 4 4 M15 9.5a1.5 1.5 0 1 0 0.01 0';
@@ -483,6 +483,29 @@ const inkOf = (els, draw, onLoad, fr) => {
   if (!wait) { if (INK.size >= INK_CACHE) { const old = INK.keys().next().value, o = INK.get(old); if (o) IMGS.delete(o.u); INK.delete(old); } INK.set(sig, res); }
   return res;
 };
+const MASK = new Map(), MASK_CACHE = 60, MASK_PAD = 5;
+const maskOf = (e, draw) => {
+  const sig = JSON.stringify([e.k, e.s, e.t, e.f, e.u]);
+  if (MASK.has(sig)) return MASK.get(sig);
+  const cv = document.createElement('canvas'); cv.width = cv.height = FLAT_VB;
+  const g = cv.getContext('2d', { willReadFrequently: true }), dw = draw(e);
+  g.fillStyle = g.strokeStyle = FLAT_INK;
+  if (dw.isPath) { const p = new Path2D(dw.d); g.fill(p); g.lineWidth = INK_STROKE; g.lineCap = g.lineJoin = INK_CAP; g.stroke(p); }
+  else if (dw.isText) { g.font = INK_WEIGHT + ' ' + dw.fs + INK_PX + PRINT_FONTS[e.f][1]; g.textAlign = INK_ALIGN; g.textBaseline = INK_BASE; g.fillText(dw.t, FLAT_MID, FLAT_MID); }
+  else { const im = imgOf(dw.u, () => { }); if (!im) return null; const k = Math.min(FLAT_VB / im.naturalWidth, FLAT_VB / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k; g.drawImage(im, (FLAT_VB - w) / 2, (FLAT_VB - h) / 2, w, h); }
+  const px = g.getImageData(0, 0, FLAT_VB, FLAT_VB).data, m = new Uint8Array(FLAT_VB * FLAT_VB);
+  for (let i = 0; i < m.length; i++) m[i] = px[i * RGBA + 3] >= INK_ALPHA ? 1 : 0;
+  if (MASK.size >= MASK_CACHE) MASK.delete(MASK.keys().next().value);
+  MASK.set(sig, m);
+  return m;
+};
+const elInk = (e, draw, lx, ly) => {
+  if (lx < 0 || ly < 0 || lx > FLAT_VB || ly > FLAT_VB) return false;
+  const m = maskOf(e, draw); if (!m) return true;
+  const pad = Math.max(1, Math.round(MASK_PAD / (e.sc || 1))), cx = Math.round(lx), cy = Math.round(ly);
+  for (let y = Math.max(0, cy - pad); y <= Math.min(FLAT_VB - 1, cy + pad); y++) for (let x = Math.max(0, cx - pad); x <= Math.min(FLAT_VB - 1, cx + pad); x++) if (m[y * FLAT_VB + x]) return true;
+  return false;
+};
 const PRINT_DET_MIN = 1e-6, PRINT_ART = 'a', PRINT_L = (ART_BOX - PRINT_W) / 2, PRINT_R = ART_BOX - PRINT_L, PRINT_HIT = 3;
 const clampTo = (v, lo, hi) => lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v));
 const printLayout = (g, c) => {
@@ -612,12 +635,15 @@ const edMap = (ink) => { const F = ART_BOX / Math.max(ink.w, ink.h, 1); return {
 const artScr = (A, ax, ay) => [A.o[0] + (ax - FLAT_MID) * A.a + (ay - FLAT_MID) * A.c, A.o[1] + (ax - FLAT_MID) * A.b + (ay - FLAT_MID) * A.d];
 const elLocal = (e, x, y) => { const a = -rad(e.r || 0), dx = x - e.x, dy = y - e.y; return [(dx * Math.cos(a) - dy * Math.sin(a)) / (e.sc || 1), (dx * Math.sin(a) + dy * Math.cos(a)) / (e.sc || 1)]; };
 const elWorld = (e, u, v) => { const a = rad(e.r || 0), lx = u * (e.sc || 1), ly = v * (e.sc || 1); return [e.x + lx * Math.cos(a) - ly * Math.sin(a), e.y + lx * Math.sin(a) + ly * Math.cos(a)]; };
+const hitNext = (hits, sel) => { const i = hits.indexOf(sel); return i < 0 || hits.length < 2 ? null : hits[(i + 1) % hits.length]; };
 const edAt = (info, ed, sx, sy) => {
   if (!info || !info.dinfo || !ed || !ed.ink) return null;
   const h = printHit(info.dinfo, sx, sy); if (!h) return null;
   const m = edMap(ed.ink), ex = (h.x - m.ox) / m.F, ey = (h.y - m.oy) / m.F;
-  for (let j = ed.els.length - 1; j >= 0; j--) { const e = ed.els[j]; if (!e || !e.k) continue; const l = elLocal(e, ex, ey); if (Math.abs(l[0]) <= FLAT_MID && Math.abs(l[1]) <= FLAT_MID) return { j, e, ex, ey, h, m }; }
-  return { j: null, ex, ey, h, m };
+  const hits = [];
+  for (let j = ed.els.length - 1; j >= 0; j--) { const e = ed.els[j]; if (!e || !e.k) continue; const l = elLocal(e, ex, ey); if (ed.hit(j, e.fx ? FLAT_MID - l[0] : FLAT_MID + l[0], FLAT_MID + l[1])) hits.push(j); }
+  const j = hits.includes(ed.sel) ? ed.sel : hits.length ? hits[0] : null;
+  return { j, e: j == null ? null : ed.els[j], ex, ey, h, m, next: hitNext(hits, ed.sel) };
 };
 const edGeo = (info, ed) => {
   const e = ed && ed.els[ed.sel]; if (!info || !info.dinfo || info.dinfo.back || !e || !e.k || !ed.ink) return null;
@@ -827,6 +853,7 @@ const TOPS = {}, KIDS = {};
 const DEF = {};
 TREE.forEach((t) => { DEF[t[0]] = t[4]; });
 const NAVL = { tattoo: 'Tatuaje', drawing: 'Dibujo', merch: 'Impresión', about: 'Sobre Reyes', process: 'Proceso', reviews: 'Testimonios', faq: 'Preguntas', contact: 'Contacto' };
+const FLAT_DRAG_MIN = 2, FLAT_SEL = 'svg.q-flat-svg', FLAT_ITEM_SEL = 'g.q-flat-it', FLAT_HIT_SEL = '.q-flat-hit', FLAT_J = 'data-j', FLAT_K = 'data-k', FLAT_HD = 'data-hd', FLAT_ED = 'data-ed', HD_ROT = 'rot', FRAME_UV = [[0, 0], [1, 0], [1, 1], [0, 1]];
 const BODY_ICON = 'M10.2 4.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M12 7v7M12 8.5l-2.5 5.5M12 8.5l2.5 5.5M12 14l-1.2 7M12 14l1.2 7', M3_CV_SEL = 'canvas.m3c', D2_TIP_2D = 'Ver el diseño en lienzo 2D', D2_TIP_3D = 'Ver el diseño en el cuerpo 3D', D2_LAB_2D = '2D', D2_LAB_3D = '3D', ZN_CLS_A = 'm3-note q-znote q-zn-a', ZN_CLS_B = 'm3-note q-znote q-zn-b';
 const BUILD_KG = [[50, 65], [65, 85], [85, 110]], BUILD_NOTE = (lab, cm, kg) => lab + ': contorno aprox. ' + cm + ' cm, peso aprox. ' + kg[0] + ' a ' + kg[1] + ' kg';
 const girthCmOf = (dec, gi) => { const mdl = MODELS.body, p = dec && mdl.parts.find((q) => q[0] === dec.part); if (!p) return null; const r = isSeg(p) ? segR(p, dec.t == null ? SEG_MID : dec.t) : ((ab) => (ab[0] + ab[1]) / 2)(dims(p, dec.y == null ? (p[3] + p[4]) / 2 : dec.y)); return Math.round(2 * Math.PI * r * girthK(gi) / mdl.upc); };
@@ -909,15 +936,15 @@ class Component extends DCLogic {
       const rc = () => cv.getBoundingClientRect();
       const loc = (e) => { const r = rc(); return [e.clientX - r.left, e.clientY - r.top]; };
       const p0 = loc(ev), m0 = Object.assign({}, ctx.st), info = this._m3i && this._m3i[key];
-      let mode = 'rot', eh = null, lp = 0;
+      let mode = 'rot', eh = null, lp = 0, cyc = null;
       const ed = ctx.ed, G = ed && info && info.sel, near = (q) => q && Math.hypot(p0[0] - q[0], p0[1] - q[1]) <= HD_REACH_PX;
       const hit = ctx.move ? printHit(info && info.dinfo, p0[0], p0[1]) : null, grab = hit && hit.it ? [hit.it.x - hit.x, hit.it.y - hit.y] : null;
       const eAt = ed && !grab ? edAt(info, ed, p0[0], p0[1]) : null, live = ed ? ed.els.filter((e) => e && e.k).length : 0;
       if (G && !G.e.lk && near(G.ro)) { mode = 'ero'; eh = { j: G.j, c: G.c, a0: Math.atan2(p0[1] - G.c[1], p0[0] - G.c[0]), r0: G.e.r || 0, fx: G.e.fx, sg: G.flip ? -1 : 1 }; }
       else if (G && !G.e.lk && G.cs.some(near)) { mode = 'ers'; eh = { j: G.j, c: G.c, d0: Math.max(1, Math.hypot(p0[0] - G.c[0], p0[1] - G.c[1])), v0: scWant(G.e), r0: G.e.r || 0 }; }
       else if (eAt && eAt.j != null) {
-        ed.pick(eAt.j);
-        if (ev.pointerType !== PT_MOUSE) { const cx = ev.clientX, cy = ev.clientY; lp = setTimeout(() => { lp = 0; mode = 'lk'; ed.menu(eAt.j, cx, cy); }, LONG_PRESS_MS); }
+        cyc = eAt.j === ed.sel ? eAt.next : null; ed.pick(eAt.j);
+        if (ev.pointerType !== PT_MOUSE) { const cx = ev.clientX, cy = ev.clientY; lp = setTimeout(() => { lp = 0; cyc = null; mode = 'lk'; ed.menu(eAt.j, cx, cy); }, LONG_PRESS_MS); }
         if (eAt.e.lk) mode = 'lk';
         else if (live > 1 && !ctx.onZone) { mode = 'em'; ed.frz(true); eh = { fz: true, j: eAt.j, e0: [eAt.e.x, eAt.e.y], q0: [eAt.ex, eAt.ey], m: eAt.m, A: info.dinfo }; }
         else mode = 'mv';
@@ -941,6 +968,7 @@ class Component extends DCLogic {
       const mv = (e) => { if (e.isPrimary === false) return; last = loc(e); if (Math.hypot(last[0] - p0[0], last[1] - p0[1]) > ROT_DRAG_PX) { moved = true; clearTimeout(lp); lp = 0; } if (moved && !raf) raf = requestAnimationFrame(apply); };
       const up = (e) => {
         document.documentElement.classList.remove('m3drag'); clearTimeout(lp); if (eh && eh.fz) setTimeout(() => ed.frz(false)); if (raf) { cancelAnimationFrame(raf); raf = 0; if (moved && last) apply(); }
+        if (!moved && cyc != null && e && e.type === 'pointerup') ed.pick(cyc);
         if (!moved && mode === 'ero' && e && e.type === 'pointerup') ed.rot(eh.j, eh.fx ? ROT_CLICK_DEG : -ROT_CLICK_DEG);
         if (!moved && mode === 'rot' && !this._pinch) { const c = this._m3[key] || ctx; if (!c.st.dec) { const h = m3pick(this._m3i && this._m3i[key], c.mdl, p0[0], p0[1]); if (h) commit({ dec: h }); } }
         if (this._zdrag) { this._zdrag = null; const c = this._m3[key] || ctx, r0 = ctx.raw; if (c.onZone && r0.dec && c.raw.dec && zoneTxt(r0.dec) !== zoneTxt(c.raw.dec)) c.onZone({ dec: r0.dec, th: r0.th, cm: r0.cm }); else this.m3paint(); }
@@ -949,6 +977,51 @@ class Component extends DCLogic {
       cv.addEventListener('pointermove', mv); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     } catch (e) { }
   }
+  flatItem(sv, ev) {
+    if (sv.getAttribute(FLAT_ED) !== String(true)) return null;
+    const near = [...sv.querySelectorAll('[' + FLAT_HD + ']')].map((n) => { const r = n.getBoundingClientRect(); return { n, d: Math.hypot(ev.clientX - r.left - r.width / 2, ev.clientY - r.top - r.height / 2) }; }).filter((o) => o.d <= HD_REACH_PX).sort((u, v) => u.d - v.d)[0];
+    const q = this._qT;
+    if (!q) return null;
+    const hits = [...sv.querySelectorAll(FLAT_ITEM_SEL)].reverse().map((n) => { const k = Number(n.getAttribute(FLAT_J)), cm = n.getScreenCTM(); if (!cm) return null; const pt = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(cm.inverse()); return q.elHit(k, pt.x, pt.y) ? k : null; }).filter((k) => k != null);
+    const on = ev.target && ev.target.closest ? ev.target.closest('[' + FLAT_HD + ']') : null, hd = on || (near && !hits.some((k) => k !== q.edSel) ? near.n : null);
+    const j = hd ? Number(hd.closest('[' + FLAT_J + ']').getAttribute(FLAT_J)) : hits.includes(q.edSel) ? q.edSel : hits.length ? hits[0] : null;
+    const e = j == null ? null : q.edEls && q.edEls[j], it = e ? sv.querySelector(FLAT_ITEM_SEL + '[' + FLAT_J + '="' + j + '"] ' + FLAT_HIT_SEL) : null;
+    if (!e || !it) return null;
+    const r = it.getBoundingClientRect();
+    return { q, j, e, hd: hd && hd.getAttribute(FLAT_HD), c: [r.left + r.width / 2, r.top + r.height / 2], next: j === q.edSel ? hitNext(hits, j) : null };
+  }
+
+  flatMenu(ev, sv) {
+    const h = this.flatItem(sv, ev);
+    if (!h) return;
+    ev.preventDefault(); this.elMenu(h.j, ev.clientX, ev.clientY);
+  }
+
+  flatDown(ev, sv) {
+    const h = this.flatItem(sv, ev), m = sv.getScreenCTM(), k = Number(sv.getAttribute(FLAT_K));
+    if (!h || !m || !k || ev.isPrimary === false || ev.button > 0) return;
+    const { q, j, e, c } = h, s = m.a * k, x0 = ev.clientX, y0 = ev.clientY, a0 = Math.atan2(y0 - c[1], x0 - c[0]), d0 = Math.max(1, Math.hypot(x0 - c[0], y0 - c[1])), v0 = scWant(e), r0 = e.r || 0;
+    ev.preventDefault(); q.pickEl(j);
+    const mode = e.lk ? null : h.hd === HD_ROT ? 'ero' : h.hd ? 'ers' : q.edEls.filter((o) => o.k).length >= FLAT_DRAG_MIN ? 'em' : null;
+    let on = false, lp = ev.pointerType !== PT_MOUSE ? setTimeout(() => { lp = null; this.elMenu(j, x0, y0); }, LONG_PRESS_MS) : 0;
+    if (sv.setPointerCapture) sv.setPointerCapture(ev.pointerId);
+    const mv = (p) => {
+      if (p.isPrimary === false) return;
+      const dx = p.clientX - x0, dy = p.clientY - y0;
+      if (!on) { if (Math.hypot(dx, dy) <= ROT_DRAG_PX) return; on = true; clearTimeout(lp); lp = 0; if (mode) this._qT.frz(true); }
+      if (mode === 'em') this._qT.moveEl(j, e.x + dx / s, e.y + dy / s);
+      else if (mode === 'ero') this._qT.gestEl(j, null, r0 + (Math.atan2(p.clientY - c[1], p.clientX - c[0]) - a0) * DEG_RAD);
+      else if (mode === 'ers') this._qT.gestEl(j, v0 * Math.hypot(p.clientX - c[0], p.clientY - c[1]) / d0, r0);
+    };
+    const up = (p) => {
+      clearTimeout(lp); sv.removeEventListener('pointermove', mv); sv.removeEventListener('pointerup', up); sv.removeEventListener('pointercancel', up);
+      if (!on && lp !== null && h.next != null && p && p.type === 'pointerup') q.pickEl(h.next);
+      if (!on && mode === 'ero' && p && p.type === 'pointerup') this._qT.rotEl(j, e.fx ? ROT_CLICK_DEG : -ROT_CLICK_DEG);
+      if (on && mode) setTimeout(() => this._qT.frz(false));
+    };
+    sv.addEventListener('pointermove', mv); sv.addEventListener('pointerup', up); sv.addEventListener('pointercancel', up);
+  }
+
   m3img(key, u) {
     this._m3last = this._m3last || {};
     const im = imgOf(u, () => this.m3paint());
@@ -1066,6 +1139,7 @@ class Component extends DCLogic {
         const setH = () => { document.documentElement.style.setProperty('--toolh', Math.ceil(tool.getBoundingClientRect().height) + 'px'); };
         this.ro = new ResizeObserver(setH); this.ro.observe(tool); setH();
       }
+      document.querySelectorAll(FLAT_SEL + ':not([data-dr])').forEach((el) => { el.setAttribute('data-dr', ''); el.addEventListener('pointerdown', (ev) => this.flatDown(ev, el)); el.addEventListener('contextmenu', (ev) => this.flatMenu(ev, el)); });
       document.querySelectorAll(M3_CV_SEL + ':not([data-dr])').forEach((el) => {
         el.setAttribute('data-dr', ''); el.addEventListener('pointerdown', (ev) => this.m3down(ev, el));
         el.addEventListener('contextmenu', (ev) => { const k = el.getAttribute('data-m'), c = this._m3 && this._m3[k]; if (!c || !c.ed) return; ev.preventDefault(); const r = el.getBoundingClientRect(), h = edAt(this._m3i && this._m3i[k], c.ed, ev.clientX - r.left, ev.clientY - r.top); if (h && h.j != null) c.ed.menu(h.j, ev.clientX, ev.clientY); });
@@ -1088,6 +1162,7 @@ class Component extends DCLogic {
       }
       document.querySelectorAll('.q-car-t:not([data-cs])').forEach((tr) => {
         tr.setAttribute('data-cs', ''); let t = 0;
+        tr.addEventListener('click', (ev) => { const c = ev.target.closest && ev.target.closest('.q-el[data-i]'), q = this._qT; if (!c || !q) return; const i = Number(c.getAttribute('data-i')); if (i !== q.curEl()) q.pickEl(i); });
         tr.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { const cards = [...tr.querySelectorAll('.q-el[data-i]')], q = this._qT; if (!cards.length || !q || Date.now() < (this._carHold || 0)) return; const best = cards.reduce((b, c) => (Math.abs(c.offsetLeft - tr.scrollLeft) < Math.abs(b.offsetLeft - tr.scrollLeft) ? c : b)), i = Number(best.getAttribute('data-i')); if (i !== q.curEl()) { this._carAe = i; q.pickEl(i); } }, CAR_SYNC_MS); }, { passive: true });
       });
       const ctr = document.querySelector('.q-car-t'), qa = this._qT ? this._qT.curEl() : null;
@@ -1326,9 +1401,9 @@ class Component extends DCLogic {
         const bx = FLAT_MID - bw / 2 + clampOff(t.ox, Math.max(0, (zw - bw) / 2)), by = FLAT_MID - bh / 2 + clampOff(t.oy, Math.max(0, (zh - bh) / 2));
         const k = ink ? bt / ink.w : bt / EL_BOX, ox = ink ? ink.x : 0, oy = ink ? ink.y : 0, cx = bx + bw / 2, ix = cx - bt / 2, fzw = FLAT_VB, fzc = [FLAT_MID, FLAT_MID], upx = fzw / FLAT_PX_DEF;
         const selOf = (e, x, y, s) => { const a = rad(e.r || 0), co = Math.cos(a), sn = Math.sin(a), f = e.fx ? -s : s, pt = (u, v) => { const lx = f * (u - FLAT_MID), ly = s * (v - FLAT_MID); return [x + lx * co - ly * sn, y + lx * sn + ly * co]; }, px = FLAT_VB * s / upx, hr = Math.min(HD_PX, px * HD_FRAC) * upx / 2, ro = Math.min(ROT_PX, px * ROT_FRAC) * upx, mid = pt(FLAT_MID, FLAT_MID), rc = HD_CORNERS.find((c) => c[2] === ROT_CORNER), rp = pt(rc[0] * FLAT_VB, rc[1] * FLAT_VB), dl = Math.hypot(rp[0] - mid[0], rp[1] - mid[1]) || 1, ru = [rp[0] + (rp[0] - mid[0]) / dl * ro * ROT_OUT, rp[1] + (rp[1] - mid[1]) / dl * ro * ROT_OUT];
-          return { hds: HD_CORNERS.filter((c) => c[2] !== ROT_CORNER).map((c) => { const p = pt(c[0] * FLAT_VB, c[1] * FLAT_VB); return { c: c[2], x: p[0], y: p[1], r: hr }; }), rotTf: 'translate(' + ru[0] + ' ' + ru[1] + ') scale(' + ro / ROT_ICON + ')' }; };
-        const items = list.map((e, j) => ({ e, j })).filter((o) => o.e.k).map((o) => Object.assign({ j: o.j, on: o.j === cur ? 'true' : 'false', lk: !edit ? 'true' : 'false', fz: o.e.lk ? 'true' : 'false', tf: tfOf(o.e, ix + (o.e.x - ox) * k, by + (o.e.y - oy) * k, o.e.sc * k), hd: edit && o.j === cur && !o.e.lk, rotT: ROT_T }, edit && o.j === cur && !o.e.lk ? selOf(o.e, ix + (o.e.x - ox) * k, by + (o.e.y - oy) * k, o.e.sc * k) : {}, drawOf(o.e)));
-        return { vb: [fzc[0] - fzw / 2, fzc[1] - fzw / 2, fzw, fzw].join(' '), fit: FS_FIT_X + FLAT_VB / zw + FS_FIT_Y + FLAT_VB / zh, boxHd: mode === STEP_BODY, hdBox: corners(bx, by, bw, bh, Math.min(HD_PX, bw / upx * HD_FRAC) * upx / 2), zw, zh, zx: FLAT_MID - zw / 2, zy: FLAT_MID - zh / 2, bw, bh, bx, by, skin: tone, ink: toneInk,
+          return { hds: HD_CORNERS.filter((c) => c[2] !== ROT_CORNER).map((c) => { const p = pt(c[0] * FLAT_VB, c[1] * FLAT_VB); return { c: c[2], x: p[0], y: p[1], r: hr }; }), rotTf: 'translate(' + ru[0] + ' ' + ru[1] + ') scale(' + ro / ROT_ICON + ')', fr: FRAME_UV.map((c) => pt(c[0] * FLAT_VB, c[1] * FLAT_VB).join(',')).join(' ') }; };
+        const items = list.map((e, j) => ({ e, j })).filter((o) => o.e.k).map((o) => Object.assign({ j: o.j, on: o.j === cur ? 'true' : 'false', lk: !edit ? 'true' : 'false', fz: o.e.lk ? 'true' : 'false', tf: tfOf(o.e, ix + (o.e.x - ox) * k, by + (o.e.y - oy) * k, o.e.sc * k), hd: o.j === cur && !o.e.lk, rotT: ROT_T }, o.j === cur && !o.e.lk ? selOf(o.e, ix + (o.e.x - ox) * k, by + (o.e.y - oy) * k, o.e.sc * k) : {}, drawOf(o.e)));
+        return { vb: [fzc[0] - fzw / 2, fzc[1] - fzw / 2, fzw, fzw].join(' '), k, fit: FS_FIT_X + FLAT_VB / zw + FS_FIT_Y + FLAT_VB / zh, boxHd: mode === STEP_BODY, hdBox: corners(bx, by, bw, bh, Math.min(HD_PX, bw / upx * HD_FRAC) * upx / 2), zw, zh, zx: FLAT_MID - zw / 2, zy: FLAT_MID - zh / 2, bw, bh, bx, by, skin: tone, ink: toneInk,
           ...silOf(t.dec, FLAT_MID - zw / 2, FLAT_MID - zh / 2, zw, zh),
           zone: zoneTxt(t.dec),
           items, sel: items.filter((o) => o.hd) };
@@ -1498,7 +1573,7 @@ class Component extends DCLogic {
         prTexts, prImg, ap: z.ap || null,
         frz: (on) => { const k = on ? inkT(tats[at]) : null; set({ efr: k ? { x: k.x, y: k.y, w: k.w, h: k.h } : null }); }, moveEl: (j, x, y) => { const c = (v) => Math.round(Math.max(-EL_SPREAD, Math.min(EL_BOX + EL_SPREAD, v))); const o = allEls[j]; if (!o || o.lk) return; const n = fitEl(Object.assign({}, o, { x: c(x), y: c(y) })); if (n.x === o.x && n.y === o.y && n.sc === o.sc) { if (j !== ae) set({ ae: j }); return; } setEls(allEls.map((e, k) => k === j ? n : e), { ae: j, addOpen: false }, true); },
         hasMenu: !!emS && !!allEls[emS.j], menu: emS && allEls[emS.j] ? { st: 'left:' + emS.x + 'px;top:' + emS.y + 'px', lab: EL_TOOLS.menu, items: [[EL_TOOLS.back, emS.j > 0, () => swapEl(emS.j, Z_BACK)], [EL_TOOLS.up, emS.j < allEls.length - 1, () => swapEl(emS.j, Z_FRONT)], [EL_TOOLS.dup, allEls.length < ELS_MAX, () => dupEl(emS.j)], [EL_TOOLS.flip, true, () => flipEl(emS.j)], [allEls[emS.j].lk ? EL_TOOLS.unlock : EL_TOOLS.lock, true, () => editEl(emS.j, { lk: !allEls[emS.j].lk })], [EL_TOOLS.del, true, () => dropEl(emS.j)]].map((o, i, a) => ({ t: o[0], dis: o[1] ? 'false' : 'true', del: i === a.length - 1 ? 'true' : 'false', go: () => { if (!o[1]) return; this.elMenuClose(); o[2](); } })) } : null,
-        elAt: (j) => allEls[j] || null, pickEl: (j) => { if (j !== ae && allEls[j]) set({ ae: j }); }, curEl: () => !els.length ? null : ae,
+        elAt: (j) => allEls[j] || null, elHit: (j, lx, ly) => { const e = allEls[j]; return !!e && !!e.k && elInk(e, drawOf, lx, ly); }, pickEl: (j) => { if (j !== ae && allEls[j]) set({ ae: j }); }, curEl: () => !els.length ? null : ae,
         gestEl: (j, sc, r) => { const e = allEls[j]; if (e && e.k && !e.lk) editEl(j, Object.assign({ r: (Math.round(r) % EL_DEG + EL_DEG) % EL_DEG }, sc == null ? {} : { sc: Math.round(Math.max(EL_SC_MIN, Math.min(EL_SC_MAX, sc)) * EL_GEST_PREC) / EL_GEST_PREC })); },
         rotEl: (j, dl) => { const e = allEls[j]; if (e && e.k && !e.lk) editEl(j, { r: ((e.r + dl) % EL_DEG + EL_DEG) % EL_DEG }); },
         moveItem: (k, x, y) => { const r = (v) => Math.round(v * PRINT_ROUND) / PRINT_ROUND; if (k === PRINT_ART) { set({ ap: { x: r(x), y: r(y) } }); return; } const pt = prTexts[k]; if (!pt) return; const a = fv[pt.fi].slice(); a[pt.j] = Object.assign({}, a[pt.j], { x: r(x), y: r(y) }); set({ fv: Object.assign({}, fv, { [pt.fi]: a }) }); },
@@ -1511,7 +1586,7 @@ class Component extends DCLogic {
     const qT = mkQuote('tattoo')[0], qM = mkQuote('merch')[0];
     const zT = zoneOf(m3st('body').dec);
     this._qT = qT;
-    const m3T = m3view(M3_TAT, 'body', qT.inkU ? [] : qT.elArts, qT.tone, qT.toneInk, { img: qT.inkU, texts: qT.inkU ? [] : qT.elTexts, fit: qT.zoneV ? qT.fitCm : null, asp: qT.aspNow, zone: qT.zoneV, onZone: qT.hasZv && !qT.zoneV ? (prev) => this._qT.zoneMoved(prev) : null, ed: qT.inkR ? { ink: qT.inkR, els: qT.edEls, sel: qT.edSel, pick: (j) => this._qT.pickEl(j), move: (j, x, y) => this._qT.moveEl(j, x, y), frz: (on) => this._qT.frz(on), gest: (j, sc, r) => this._qT.gestEl(j, sc, r), rot: (j, dl) => this._qT.rotEl(j, dl), menu: (j, x, y) => this.elMenu(j, x, y) } : null, st: Object.assign({}, m3st('body'), { cm: qT.cmNow }) });
+    const m3T = m3view(M3_TAT, 'body', qT.inkU ? [] : qT.elArts, qT.tone, qT.toneInk, { img: qT.inkU, texts: qT.inkU ? [] : qT.elTexts, fit: qT.zoneV ? qT.fitCm : null, asp: qT.aspNow, zone: qT.zoneV, onZone: qT.hasZv && !qT.zoneV ? (prev) => this._qT.zoneMoved(prev) : null, ed: qT.inkR ? { ink: qT.inkR, els: qT.edEls, sel: qT.edSel, pick: (j) => this._qT.pickEl(j), hit: (j, lx, ly) => this._qT.elHit(j, lx, ly), move: (j, x, y) => this._qT.moveEl(j, x, y), frz: (on) => this._qT.frz(on), gest: (j, sc, r) => this._qT.gestEl(j, sc, r), rot: (j, dl) => this._qT.rotEl(j, dl), menu: (j, x, y) => this.elMenu(j, x, y) } : null, st: Object.assign({}, m3st('body'), { cm: qT.cmNow }) });
     const mProd = PRODS[Math.max(0, qM.sel[0])][1], mCol = PCOLS[Math.max(0, qM.sel[1])];
     const mDesign = QUOTES.merch.steps[MERCH_DESIGN_STEP][3][Math.max(0, qM.sel[MERCH_DESIGN_STEP])];
     const mPick = qM.sel[MERCH_DESIGN_STEP], mWork = mDesign[4] === DESIGN_WORKS && mPick >= 0;
