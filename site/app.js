@@ -197,8 +197,8 @@ const DEL_ICON = 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3';
 const WHERE_LAB = 'Zona';
 const Q_TAT_SEL = '.quote-t';
 const SUB_ZONE = 'zone', SUB_EDIT = 'edit', EDIT_HDR_T = 'Estás editando tu tatuaje', ZONE_ASK = '¿Dónde lo quieres?', GO_EDIT_T = 'Continuar con el diseño', ADD_EL_T = 'Agregar elemento';
-const LONG_PRESS_MS = 480, PT_MOUSE = 'mouse', EL_MENU_CLS = 'q-elmenu', EL_MENU_GAP = 8, EL_MENU_W = 180, EL_MENU_H = 256, DEG_HALF = 180, Z_FRONT = 1, Z_BACK = -1;
-const ADD_PHOTO = 'Foto', IMG_SWAP_T = 'Cambiar imagen', ADD_PHOTO_D = 'Tu imagen o dibujo', UNDO_T = 'Deshacer', REDO_T = 'Rehacer', ZOOM_DBL = 2, M3_WHEEL_STEP = 1.12, WHEEL_ZOOM_K = 0.002, PINCH_WHEEL_K = 0.01, PINCH_MIN_D = 0.02, PINCH_END_MS = 80, FLAT_ZOOM_MAX = 4, ZOOM_PREC = 100, M3_KEY_T = 'T', NEXT_T = 'Siguiente', OPTS_CLS = 'q-opts', OPTS_SW_CLS = ' q-opts-sw', OPTS_TWO_CLS = ' q-opts-two', HIST_MAX = 50, HIST_GAP_MS = 500;
+const LONG_PRESS_MS = 480, PT_MOUSE = 'mouse', EL_MENU_CLS = 'q-elmenu', EL_MENU_GAP = 8, EL_MENU_W = 180, EL_MENU_H = 256, DEG_HALF = 180, ROT_TIP_GAP = 28, ROT_TIP_MS = 900, Z_FRONT = 1, Z_BACK = -1;
+const ADD_PHOTO = 'Foto', IMG_SWAP_T = 'Cambiar imagen', ADD_PHOTO_D = 'Tu imagen o dibujo', UNDO_T = 'Deshacer', REDO_T = 'Rehacer', ZOOM_DBL = 2, M3_WHEEL_STEP = 1.12, WHEEL_ZOOM_K = 0.002, PINCH_WHEEL_K = 0.01, PINCH_MIN_D = 0.02, PINCH_END_MS = 80, FLAT_ZOOM_MAX = 4, FLAT_FRAME_PAD = 0.08, ZOOM_PREC = 100, M3_KEY_T = 'T', NEXT_T = 'Siguiente', OPTS_CLS = 'q-opts', OPTS_SW_CLS = ' q-opts-sw', OPTS_TWO_CLS = ' q-opts-two', HIST_MAX = 50, HIST_GAP_MS = 500;
 const ZOOM_LENS = 'M10.5 3.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14M15.5 15.5L21 21M7.5 10.5h6', ZOOM_IN_ICON = ZOOM_LENS + 'M10.5 7.5v6', FLAT_SKIN = '#a39d95', FLAT_INK = '#151515', FLAT_FIT = 84, M3_ROLL_MIN = 0.2, M3_ROLL_EXP = 3, M3_ZOOM_MAX = 4, FLAT_MID = 50, FLAT_VB = 100, HD_PX = 8, HD_FRAC = 0.22, ROT_PX = 16, ROT_FRAC = 0.4, ROT_OUT = 0.7, FLAT_PX_DEF = 420, HD_REACH_PX = 18, HD_CORNERS = [[0, 0, 'nw'], [1, 0, 'ne'], [0, 1, 'sw'], [1, 1, 'se']], ROT_CORNER = 'nw', ROT_ICON = 24, ROT_CLICK_DEG = 25, ROT_DRAG_PX = 4, ROT_T = 'Girar: toca para ' + ROT_CLICK_DEG + DEG_SIGN + ', arrastra para girar libre', TEXT_FIT = 160, TEXT_FS_MAX = 34;
 const ZONE_DIMS = { Antebrazo: [9, 26], Brazo: [11, 30], Hombro: [16, 18], Pecho: [34, 22], Costillas: [18, 25], Abdomen: [30, 26], Espalda: [40, 45], 'Espalda baja': [36, 20], Cuello: [12, 10], Cabeza: [16, 18], Mano: [9, 10], Nuca: [12, 10], Muslo: [18, 40], Pantorrilla: [12, 35], Pie: [9, 22], Cintura: [14, 18] }, ZONE_DEF = [20, 20];
 const SEL_PH = 'Ver tu selección', CM_UNIT = ' cm', IMG_ICON = 'M4 6h16v12H4z M4 16l5-5 4 4 3-3 4 4 M15 9.5a1.5 1.5 0 1 0 0.01 0';
@@ -965,7 +965,7 @@ class Component extends DCLogic {
         if (mode === 'rot') commit({ th: Math.round(m0.th + dx * ROT_K), ph: (this._m3[key] || ctx).mdl.zone ? Math.round(wrapDeg((m0.ph || 0) + dy * ZONE_TILT_K)) : Math.max(-PH_MAX, Math.min(PH_MAX, Math.round((m0.ph || 0) + dy * TILT_K))) });
         else if (mode === 'it') { const q = printHit(info.dinfo, last[0], last[1]), c = this._m3[key] || ctx; if (q) c.move(hit.it.k, q.x + grab[0], q.y + grab[1]); }
         else if (mode === 'em') { const q = printHit(eh.A, last[0], last[1]); if (q) ed.move(eh.j, eh.e0[0] + (q.x - eh.m.ox) / eh.m.F - eh.q0[0], eh.e0[1] + (q.y - eh.m.oy) / eh.m.F - eh.q0[1]); }
-        else if (mode === 'ero') ed.gest(eh.j, null, eh.r0 + eh.sg * (Math.atan2(last[1] - eh.c[1], last[0] - eh.c[0]) - eh.a0) * DEG_RAD);
+        else if (mode === 'ero') { const d = eh.r0 + eh.sg * (Math.atan2(last[1] - eh.c[1], last[0] - eh.c[0]) - eh.a0) * DEG_RAD, r = rc(); ed.gest(eh.j, null, d); this.rotTip(r.left + last[0], r.top + last[1], d); }
         else if (mode === 'ers') ed.gest(eh.j, eh.v0 * Math.hypot(last[0] - eh.c[0], last[1] - eh.c[1]) / eh.d0, eh.r0);
         else if (mode === 'mv') { const c = this._m3[key] || ctx, h = m3pick(this._m3i[key], c.mdl, last[0], last[1]); if (h) { if (c.onZone) this._zdrag = { key, part: h.part, at: last, t: zoneTxt(h) }; commit({ dec: h }); } }
       };
@@ -973,7 +973,8 @@ class Component extends DCLogic {
       const up = (e) => {
         document.documentElement.classList.remove('m3drag'); clearTimeout(lp); if (eh && eh.fz) setTimeout(() => ed.frz(false)); if (raf) { cancelAnimationFrame(raf); raf = 0; if (moved && last) apply(); }
         if (!moved && cyc != null && e && e.type === 'pointerup') ed.pick(cyc);
-        if (!moved && mode === 'ero' && e && e.type === 'pointerup') ed.rot(eh.j, eh.fx ? ROT_CLICK_DEG : -ROT_CLICK_DEG);
+        if (moved && mode === 'ero') this.rotTipOut();
+        if (!moved && mode === 'ero' && e && e.type === 'pointerup') this.rotStep(eh.j, e.clientX, e.clientY, eh.fx ? ROT_CLICK_DEG : -ROT_CLICK_DEG);
         if (!moved && mode === 'rot' && !this._pinch) { const c = this._m3[key] || ctx; if (!c.st.dec && !c.ro) { const h = m3pick(this._m3i && this._m3i[key], c.mdl, p0[0], p0[1]); if (h) commit({ dec: h }); } }
         if (this._zdrag) { this._zdrag = null; const c = this._m3[key] || ctx, r0 = ctx.raw; if (c.onZone && r0.dec && c.raw.dec && zoneTxt(r0.dec) !== zoneTxt(c.raw.dec)) c.onZone({ dec: r0.dec, th: r0.th, cm: r0.cm }); else this.m3paint(); }
         cv.removeEventListener('pointermove', mv); cv.removeEventListener('pointerup', up); cv.removeEventListener('pointercancel', up);
@@ -993,6 +994,21 @@ class Component extends DCLogic {
     if (!e || !it) return null;
     const r = it.getBoundingClientRect();
     return { q, j, e, hd: hd && hd.getAttribute(FLAT_HD), c: [r.left + r.width / 2, r.top + r.height / 2], next: j === q.edSel ? hitNext(hits, j) : null };
+  }
+
+  rotTip(x, y, deg, out) {
+    clearTimeout(this._rtT);
+    if (x == null) { if ((this.state || {}).rt) this.setState({ rt: null }); return; }
+    this.setState({ rt: { x: Math.round(x), y: Math.round(y - ROT_TIP_GAP), d: deg } });
+    if (out) this.rotTipOut();
+  }
+
+  rotTipOut() { clearTimeout(this._rtT); this._rtT = setTimeout(() => this.rotTip(), ROT_TIP_MS); }
+
+  rotStep(j, x, y, dl) {
+    const q = this._qT, e = q && q.elAt(j);
+    q.rotEl(j, dl);
+    if (e && e.k && !e.lk) this.rotTip(x, y, (e.r || 0) + dl, true);
   }
 
   flatMenu(ev, sv) {
@@ -1031,14 +1047,15 @@ class Component extends DCLogic {
       const dx = p.clientX - x0, dy = p.clientY - y0;
       if (!on) { if (Math.hypot(dx, dy) <= ROT_DRAG_PX) return; on = true; clearTimeout(lp); lp = 0; if (mode) this._qT.frz(true); }
       if (mode === 'em') this._qT.moveEl(j, e.x + dx / s, e.y + dy / s);
-      else if (mode === 'ero') this._qT.gestEl(j, null, r0 + (Math.atan2(p.clientY - c[1], p.clientX - c[0]) - a0) * DEG_RAD);
+      else if (mode === 'ero') { const d = r0 + (Math.atan2(p.clientY - c[1], p.clientX - c[0]) - a0) * DEG_RAD; this._qT.gestEl(j, null, d); this.rotTip(p.clientX, p.clientY, d); }
       else if (mode === 'ers') this._qT.gestEl(j, v0 * Math.hypot(p.clientX - c[0], p.clientY - c[1]) / d0, r0);
     };
     const up = (p) => {
       clearTimeout(lp); sv.removeEventListener('pointermove', mv); sv.removeEventListener('pointerup', up); sv.removeEventListener('pointercancel', up);
       if (this._pinch) { if (on && mode) setTimeout(() => this._qT.frz(false)); return; }
       if (!on && lp !== null && h.next != null && p && p.type === 'pointerup') q.pickEl(h.next);
-      if (!on && mode === 'ero' && p && p.type === 'pointerup') this._qT.rotEl(j, e.fx ? ROT_CLICK_DEG : -ROT_CLICK_DEG);
+      if (on && mode === 'ero') this.rotTipOut();
+      if (!on && mode === 'ero' && p && p.type === 'pointerup') this.rotStep(j, p.clientX, p.clientY, e.fx ? ROT_CLICK_DEG : -ROT_CLICK_DEG);
       if (on && mode) setTimeout(() => this._qT.frz(false));
     };
     sv.addEventListener('pointermove', mv); sv.addEventListener('pointerup', up); sv.addEventListener('pointercancel', up);
@@ -1354,7 +1371,8 @@ class Component extends DCLogic {
       const tatsRaw = z.tats && z.tats.length ? z.tats.slice(0, 1) : [{ els: [] }], at = 0;
       const tats = tatsRaw.map((t, i) => i === at ? Object.assign({}, t, live) : t), filled = (a) => (a || []).filter((e) => e.k);
       const allEls = tats[at].els || [], sub = z.sub || (allEls.length ? SUB_EDIT : SUB_ZONE), els = allEls, mainEls = filled(els), ae = Math.max(0, Math.min(z.ae || 0, els.length - 1));
-      const sj = z.subj || [0, 0, 0], sjN = sj[0] + sj[1] + sj[2], emS = hasEdit ? (this.state || {}).em : null;
+      const sj = z.subj || [0, 0, 0], sjN = sj[0] + sj[1] + sj[2], emS = hasEdit ? (this.state || {}).em : null, rtS = hasEdit ? (this.state || {}).rt : null;
+      const signDeg = (v) => { const n = (Math.round(v) % EL_DEG + EL_DEG) % EL_DEG; return n > DEG_HALF ? n - EL_DEG : n; };
       const kindName = (k) => k === KIND_IMG ? IMG_NAME : DESIGN_KINDS.find((x) => x[1] === k)[0], kindIcon = (k) => k === KIND_IMG ? IMG_ICON : DESIGN_KINDS.find((x) => x[1] === k)[2];
       const elTxt = (e) => e.k === KIND_SHAPE ? SHAPES[e.s][0] : e.k === KIND_TEXT && e.t.trim() ? quoted(e.t.trim(), e.f) : kindName(e.k);
       const elLab = (e) => KIND_ONE[e.k] || kindName(e.k), elNum = (list, j) => { const same = list.filter((x) => x.k === list[j].k); return same.length > 1 ? elLab(list[j]) + ' ' + (list.slice(0, j + 1).filter((x) => x.k === list[j].k).length) : elLab(list[j]); };
@@ -1417,7 +1435,9 @@ class Component extends DCLogic {
         const selOf = (e, x, y, s) => { const a = rad(e.r || 0), co = Math.cos(a), sn = Math.sin(a), f = e.fx ? -s : s, pt = (u, v) => { const lx = f * (u - FLAT_MID), ly = s * (v - FLAT_MID); return [x + lx * co - ly * sn, y + lx * sn + ly * co]; }, px = FLAT_VB * s / upx, hr = Math.min(HD_PX, px * HD_FRAC) * upx / 2, ro = Math.min(ROT_PX, px * ROT_FRAC) * upx, mid = pt(FLAT_MID, FLAT_MID), rc = HD_CORNERS.find((c) => c[2] === ROT_CORNER), rp = pt(rc[0] * FLAT_VB, rc[1] * FLAT_VB), dl = Math.hypot(rp[0] - mid[0], rp[1] - mid[1]) || 1, ru = [rp[0] + (rp[0] - mid[0]) / dl * ro * ROT_OUT, rp[1] + (rp[1] - mid[1]) / dl * ro * ROT_OUT];
           return { hds: HD_CORNERS.filter((c) => c[2] !== ROT_CORNER).map((c) => { const p = pt(c[0] * FLAT_VB, c[1] * FLAT_VB); return { c: c[2], x: p[0], y: p[1], r: hr }; }), rotTf: 'translate(' + ru[0] + ' ' + ru[1] + ') scale(' + ro / ROT_ICON + ')', fr: FRAME_UV.map((c) => pt(c[0] * FLAT_VB, c[1] * FLAT_VB).join(',')).join(' ') }; };
         const items = list.map((e, j) => ({ e, j })).filter((o) => o.e.k).map((o) => Object.assign({ j: o.j, on: o.j === cur ? 'true' : 'false', lk: !edit ? 'true' : 'false', fz: o.e.lk ? 'true' : 'false', tf: tfOf(o.e, ix + (o.e.x - ox) * k, by + (o.e.y - oy) * k, o.e.sc * k), hd: o.j === cur && !o.e.lk, rotT: ROT_T }, o.j === cur && !o.e.lk ? selOf(o.e, ix + (o.e.x - ox) * k, by + (o.e.y - oy) * k, o.e.sc * k) : {}, drawOf(o.e)));
-        return { vb: [fzc[0] - fzw / 2, fzc[1] - fzw / 2, fzw, fzw].join(' '), k, fit: FS_FIT_X + FLAT_VB / zw + FS_FIT_Y + FLAT_VB / zh, boxHd: mode === STEP_BODY, hdBox: corners(bx, by, bw, bh, Math.min(HD_PX, bw / upx * HD_FRAC) * upx / 2), zw, zh, zx: FLAT_MID - zw / 2, zy: FLAT_MID - zh / 2, bw, bh, bx, by, skin: tone, ink: toneInk,
+        const fitVb = () => { const xs = [FLAT_MID - zw / 2, FLAT_MID + zw / 2], ys = [FLAT_MID - zh / 2, FLAT_MID + zh / 2]; list.forEach((e) => { if (!e.k) return; const x = ix + (e.x - ox) * k, y = by + (e.y - oy) * k, h = FLAT_MID * e.sc * k, a = rad(e.r || 0), co = Math.abs(Math.cos(a)), sn = Math.abs(Math.sin(a)), rx = h * (co + sn); xs.push(x - rx, x + rx); ys.push(y - rx, y + rx); }); const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), m = Math.max(x1 - x0, y1 - y0) * FLAT_FRAME_PAD; return [x0 - m, y0 - m, x1 - x0 + m * 2, y1 - y0 + m * 2].map((v) => Math.round(v * ZOOM_PREC) / ZOOM_PREC).join(' '); };
+        const autoFit = cur === NO_PICK && !(((this.state || {}).flatZm || 1) > 1);
+        return { vb: autoFit ? fitVb() : [fzc[0] - fzw / 2, fzc[1] - fzw / 2, fzw, fzw].join(' '), k, fit: FS_FIT_X + FLAT_VB / zw + FS_FIT_Y + FLAT_VB / zh, boxHd: mode === STEP_BODY, hdBox: corners(bx, by, bw, bh, Math.min(HD_PX, bw / upx * HD_FRAC) * upx / 2), zw, zh, zx: FLAT_MID - zw / 2, zy: FLAT_MID - zh / 2, bw, bh, bx, by, skin: tone, ink: toneInk,
           ...silOf(t.dec, FLAT_MID - zw / 2, FLAT_MID - zh / 2, zw, zh),
           zone: zoneTxt(t.dec),
           items, sel: items.filter((o) => o.hd) };
@@ -1592,6 +1612,7 @@ class Component extends DCLogic {
         car: { canAdd: allEls.length > 0 && allEls.length < ELS_MAX, addOpen: !!z.addOpen && allEls.length > 0 && allEls.length < ELS_MAX, newCard: !!z.addOpen && allEls.length > 0 && allEls.length < ELS_MAX, addToggle: () => set({ addOpen: !z.addOpen }), addT: ADD_EL_T, multi: mainEls.length > 1, prev: () => { if (ae > 0) set({ ae: ae - 1 }); }, next: () => { if (ae < els.length - 1) set({ ae: ae + 1 }); }, noPrev: ae > 0 ? 'false' : 'true', noNext: ae < els.length - 1 ? 'false' : 'true', dots: els.map((e, j) => (e.k ? { on: j === ae ? 'true' : 'false', t: elNum(els, j), pick: () => set({ ae: j }) } : null)).filter(Boolean) },
         prTexts, prImg, ap: z.ap || null,
         frz: (on) => { const k = on ? inkT(tats[at]) : null; set({ efr: k ? { x: k.x, y: k.y, w: k.w, h: k.h } : null }); }, moveEl: (j, x, y) => { const c = (v) => Math.round(Math.max(-EL_SPREAD, Math.min(EL_BOX + EL_SPREAD, v))); const o = allEls[j]; if (!o || o.lk) return; const n = fitEl(Object.assign({}, o, { x: c(x), y: c(y) })); if (n.x === o.x && n.y === o.y && n.sc === o.sc) { if (j !== ae) set({ ae: j }); return; } setEls(allEls.map((e, k) => k === j ? n : e), { ae: j, addOpen: false }, true); },
+        hasTip: !!rtS, tipSt: rtS ? 'left:' + rtS.x + 'px;top:' + rtS.y + 'px' : '', tipT: rtS ? signDeg(rtS.d) + DEG_SIGN : '',
         hasMenu: !!emS && !!allEls[emS.j], menu: emS && allEls[emS.j] ? { st: 'left:' + emS.x + 'px;top:' + emS.y + 'px', lab: EL_TOOLS.menu, items: [[EL_TOOLS.back, emS.j > 0, () => swapEl(emS.j, Z_BACK)], [EL_TOOLS.up, emS.j < allEls.length - 1, () => swapEl(emS.j, Z_FRONT)], [EL_TOOLS.dup, allEls.length < ELS_MAX, () => dupEl(emS.j)], [EL_TOOLS.flip, true, () => flipEl(emS.j)], [allEls[emS.j].lk ? EL_TOOLS.unlock : EL_TOOLS.lock, true, () => editEl(emS.j, { lk: !allEls[emS.j].lk })], [EL_TOOLS.del, true, () => dropEl(emS.j)]].map((o, i, a) => ({ t: o[0], dis: o[1] ? 'false' : 'true', del: i === a.length - 1 ? 'true' : 'false', go: () => { if (!o[1]) return; this.elMenuClose(); o[2](); } })) } : null,
         elAt: (j) => allEls[j] || null, elHit: (j, lx, ly) => { const e = allEls[j]; return !!e && !!e.k && elInk(e, drawOf, lx, ly); }, pickEl: (j) => { if (j !== ae && allEls[j]) set({ ae: j }); }, curEl: () => !els.length ? null : ae,
         gestEl: (j, sc, r) => { const e = allEls[j]; if (e && e.k && !e.lk) editEl(j, Object.assign({ r: (Math.round(r) % EL_DEG + EL_DEG) % EL_DEG }, sc == null ? {} : { sc: Math.round(Math.max(EL_SC_MIN, Math.min(EL_SC_MAX, sc)) * EL_GEST_PREC) / EL_GEST_PREC })); },
@@ -1601,7 +1622,7 @@ class Component extends DCLogic {
         next: () => { if (zoneSub) { if (curDec) set({ sub: SUB_EDIT }); return; } if (canNext && nextOf != null) set({ st: nextOf }); },
         nextT: zoneSub ? GO_EDIT_T : NEXT_T, hasNeed: zoneSub ? !curDec : !canNext, needT: zoneSub ? NEED_ZONE : isSubjStep ? NEED_SUBJ : isEditStep ? NEED_EL : !grp.every(pickOk) ? NEED_PICK : !dateOk ? NEED_DATE : NEED_FILES, detHint: onDet ? DETAILS_HINT : REQ_HINT,
         canSkip: onDet, skipT: SKIP_T, skip: () => set({ st: nSum }),
-        nextSt: 'border:0;background:var(--ac);color:var(--on);' + (st === nSum && !zoneSub ? 'display:none;' : '') + ((zoneSub ? curDec : canNext) ? '' : 'opacity:.35;pointer-events:none;')
+        waNavSt: canNext ? '' : 'opacity:.35;pointer-events:none;', waNavDis: canNext ? 'false' : 'true', nextSt: 'border:0;background:var(--ac);color:var(--on);' + (st === nSum && !zoneSub ? 'display:none;' : '') + ((zoneSub ? curDec : canNext) ? '' : 'opacity:.35;pointer-events:none;')
       }];
     };
     const qT = mkQuote('tattoo')[0], qM = mkQuote('merch')[0];
