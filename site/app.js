@@ -455,7 +455,7 @@ const imgOf = (u, onLoad) => {
   if (!im) { im = new Image(); im.onload = onLoad; im.src = u; IMGS.set(u, im); }
   return im.complete && im.naturalWidth ? im : null;
 };
-const IE_MAX = 1600, IE_CHUNK = 1 << 17, IE_MERGE_MS = 600, IE_LIVE_MS = 140, IE_TOL_K = 3, IE_LOCAL_K = 3, IE_ISLAND = 0.0015, IE_BG_SHARE = 0.6, IE_Q = 4, IE_HIT = 26, IE_PAD = 14, IE_DPR_MAX = 2, IE_CROP_MIN = 0.06, IE_DIM = 'rgba(0,0,0,.55)', IE_LINE = '#ffffff', IE_HANDLE = 6, IE_BR_K = 1.28, IE_CT_K = 2.55, IE_A = 255, IE_MID = 128, IE_PNG = 'image/png', IE_SOFT = 0.35, IE_STEP = 0.3, IE_PCT = 100, IE_QUARTER = Math.PI / 2, IE_ROTS = 4, IE_HALF_A = 128;
+const IE_MAX = 1600, IE_CHUNK = 1 << 17, IE_MERGE_MS = 600, IE_LIVE_MS = 140, IE_TOL_K = 3, IE_LOCAL_K = 3, IE_ISLAND = 0.0015, IE_BG_SHARE = 0.6, IE_Q = 4, IE_HIT = 26, IE_PAD = 14, IE_DPR_MAX = 2, IE_CROP_MIN = 0.06, IE_DIM = 'rgba(0,0,0,.55)', IE_LINE = '#ffffff', IE_BR_K = 1.28, IE_CT_K = 2.55, IE_A = 255, IE_MID = 128, IE_PNG = 'image/png', IE_SOFT = 0.35, IE_STEP = 0.3, IE_PCT = 100, IE_QUARTER = Math.PI / 2, IE_ROTS = 4, IE_HALF_A = 128, IE_HIT_TOUCH = 34, IE_HANDLE_R = 9, IE_ZMAX = 12, IE_WHEEL_K = 0.0022, IE_WHEEL_MOUSE = 40, IE_TAP = 6, IE_LOUPE_R = 58, IE_LOUPE_K = 2.5, IE_LOUPE_CTX = 1.5, IE_LOUPE_M = 10, IE_RING_IN = 1.5, IE_RING_OUT = 3, IE_RING_DARK = 'rgba(0,0,0,.6)', IE_MOUSE = 'mouse', IE_DOT_R = 3.5;
 const IE_LUMA = [0.299, 0.587, 0.114], IE_DEF = { rot: 0, cr: [0, 0, 1, 1], op: 100, br: 0, ct: 0, bw: false };
 const IE_T = { crop: 'crop', bg: 'bg', brush: 'brush', adj: 'adj' }, IE_ERASE = 'erase', IE_RESTORE = 'restore';
 const IE_UI = { tool: IE_T.crop, asp: 0, tol: 30, fe: 1, bs: 28, bm: IE_ERASE };
@@ -466,7 +466,8 @@ const mkIe = (im, prev, onChange) => {
   const sc = document.createElement('canvas'); sc.width = w; sc.height = h; const sg = sc.getContext('2d', { willReadFrequently: true }); sg.drawImage(im, 0, 0, w, h);
   const src = sg.getImageData(0, 0, w, h).data, cc = document.createElement('canvas'); cc.width = w; cc.height = h; const cg = cc.getContext('2d'), out = cg.createImageData(w, h);
   const st0 = prev && prev.m && prev.m.length === n ? Object.assign({}, IE_DEF, prev) : Object.assign({}, IE_DEF, { m: new Uint8Array(n).fill(IE_A) });
-  let st = st0, last = 0, cv = null, dpr = 1, run = 0, auto = null, drag = null, lt = 0;
+  let st = st0, last = 0, cv = null, dpr = 1, run = 0, auto = null, drag = null, lt = 0, cam = { z: 1, cx: 1 / 2, cy: 1 / 2 }, hov = null, cur = null, mouse = true, pinch = null, fitDue = false;
+  const pts = new Map(), lc = document.createElement('canvas');
   const past = [], fut = [], ie = { ready: true, busy: false, ui: IE_UI };
   const ping = () => onChange();
   const compose = (r) => {
@@ -479,7 +480,19 @@ const mkIe = (im, prev, onChange) => {
     cg.putImageData(out, 0, 0, x0, y0, x1 - x0, y1 - y0);
   };
   const dims = () => st.rot % 2 ? [h, w] : [w, h];
-  const view = () => { const W = cv.width, H = cv.height, dm = dims(), pad = IE_PAD * dpr, s = Math.min((W - 2 * pad) / dm[0], (H - 2 * pad) / dm[1]); return { s, ox: (W - dm[0] * s) / 2, oy: (H - dm[1] * s) / 2, RW: dm[0], RH: dm[1] }; };
+  const view = () => { const W = cv.width, H = cv.height, dm = dims(), pad = IE_PAD * dpr, s0 = Math.min((W - 2 * pad) / dm[0], (H - 2 * pad) / dm[1]), s = s0 * cam.z; return { s, s0, pad, W, H, ox: W / 2 - cam.cx * dm[0] * s, oy: H / 2 - cam.cy * dm[1] * s, RW: dm[0], RH: dm[1] }; };
+  const clamp01 = (x) => Math.max(0, Math.min(1, x)), zClamp = (z) => Math.max(1, Math.min(IE_ZMAX, z));
+  const zoomTo = (z, anchor, to) => { const v = view(), u = [(anchor[0] - v.ox) / (v.RW * v.s), (anchor[1] - v.oy) / (v.RH * v.s)], z1 = zClamp(z), s1 = v.s0 * z1; cam = { z: z1, cx: clamp01((v.W / 2 - to[0]) / (v.RW * s1) + u[0]), cy: clamp01((v.H / 2 - to[1]) / (v.RH * s1) + u[1]) }; };
+  const fit = () => { if (!cv || !cv.width) { fitDue = true; return; } fitDue = false; const v = view(), c = st.cr; cam = { z: zClamp(Math.min((v.W - 2 * v.pad) / ((c[2] - c[0]) * v.RW * v.s0), (v.H - 2 * v.pad) / ((c[3] - c[1]) * v.RH * v.s0))), cx: (c[0] + c[2]) / 2, cy: (c[1] + c[3]) / 2 }; };
+  const dot = (g, p) => { g.beginPath(); g.arc(p[0], p[1], IE_DOT_R * dpr, 0, 2 * Math.PI); g.fillStyle = IE_LINE; g.fill(); g.lineWidth = IE_RING_IN * dpr; g.strokeStyle = IE_RING_DARK; g.stroke(); };
+  const brushAt = (W, H) => { if (mouse) return hov || [W / 2, H / 2]; if (!cur) cur = [W / 2, H / 2]; cur = [Math.max(0, Math.min(W, cur[0])), Math.max(0, Math.min(H, cur[1]))]; return cur; };
+  const ring = (g, p, R) => { g.lineWidth = IE_RING_OUT * dpr; g.strokeStyle = IE_RING_DARK; g.beginPath(); g.arc(p[0], p[1], R, 0, 2 * Math.PI); g.stroke(); g.lineWidth = IE_RING_IN * dpr; g.strokeStyle = IE_LINE; g.stroke(); };
+  const loupe = (g, p, W, H) => {
+    const R = IE_LOUPE_R * dpr, m = IE_LOUPE_M * dpr, sr = Math.max(R / IE_LOUPE_K, ie.ui.bs * dpr * IE_LOUPE_CTX), x = p[0] < W / 2 ? W - m - R : m + R, y = p[1] < H / 2 ? H - m - R : m + R;
+    if (lc.width !== 2 * R) { lc.width = 2 * R; lc.height = 2 * R; }
+    const lg = lc.getContext('2d'); lg.clearRect(0, 0, 2 * R, 2 * R); lg.drawImage(cv, p[0] - sr, p[1] - sr, 2 * sr, 2 * sr, 0, 0, 2 * R, 2 * R);
+    g.save(); g.beginPath(); g.arc(x, y, R, 0, 2 * Math.PI); g.clip(); g.clearRect(x - R, y - R, 2 * R, 2 * R); g.drawImage(lc, x - R, y - R); g.restore(); ring(g, [x, y], R);
+  };
   const cropPx = (v) => [v.ox + st.cr[0] * v.RW * v.s, v.oy + st.cr[1] * v.RH * v.s, v.ox + st.cr[2] * v.RW * v.s, v.oy + st.cr[3] * v.RH * v.s];
   const toSrc = (X, Y) => [[X, Y], [Y, h - 1 - X], [w - 1 - X, h - 1 - Y], [w - 1 - Y, X]][st.rot];
   const at = (ev) => { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) * cv.width / r.width, (ev.clientY - r.top) * cv.height / r.height]; };
@@ -488,12 +501,14 @@ const mkIe = (im, prev, onChange) => {
     if (el) cv = el; if (!cv) return;
     const r = cv.getBoundingClientRect(); dpr = Math.min(IE_DPR_MAX, window.devicePixelRatio || 1); const W = Math.round(r.width * dpr), H = Math.round(r.height * dpr); if (!W || !H) return;
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    if (fitDue) fit();
     const g = cv.getContext('2d'), v = view(), c = cropPx(v); g.clearRect(0, 0, W, H);
     g.save(); g.translate(v.ox + v.RW * v.s / 2, v.oy + v.RH * v.s / 2); g.rotate(st.rot * IE_QUARTER); g.scale(v.s, v.s); g.drawImage(cc, -w / 2, -h / 2); g.restore();
     g.fillStyle = IE_DIM; g.beginPath(); g.rect(v.ox, v.oy, v.RW * v.s, v.RH * v.s); g.rect(c[0], c[1], c[2] - c[0], c[3] - c[1]); g.fill('evenodd');
+    if (ie.ui.tool === IE_T.brush) { const p = brushAt(W, H); ring(g, p, ie.ui.bs * dpr); if (!mouse) dot(g, p); if (drag && drag.k === 'b') loupe(g, p, W, H); return; }
     if (ie.ui.tool !== IE_T.crop) return;
     g.strokeStyle = IE_LINE; g.fillStyle = IE_LINE; g.lineWidth = dpr; g.strokeRect(c[0], c[1], c[2] - c[0], c[3] - c[1]);
-    const hs = IE_HANDLE * dpr; [[c[0], c[1]], [c[2], c[1]], [c[2], c[3]], [c[0], c[3]]].forEach((q) => g.fillRect(q[0] - hs, q[1] - hs, hs * 2, hs * 2));
+    const hr = IE_HANDLE_R * dpr; [[c[0], c[1]], [c[2], c[1]], [c[2], c[3]], [c[0], c[3]]].forEach((q) => { g.beginPath(); g.arc(q[0], q[1], hr, 0, 2 * Math.PI); g.fill(); g.lineWidth = IE_RING_IN * dpr; g.strokeStyle = IE_RING_DARK; g.stroke(); });
   };
   const show = (r) => { compose(r); paint(); };
   const push = (keepAuto) => { past.push(st); fut.length = 0; last = Date.now(); if (!keepAuto) auto = null; };
@@ -585,11 +600,12 @@ const mkIe = (im, prev, onChange) => {
     else st = Object.assign({}, st, { cr: IE_DEF.cr });
     paint(); ping();
   };
-  ie.rotate = () => { const c = st.cr; push(); st = Object.assign({}, st, { rot: (st.rot + 1) % IE_ROTS, cr: [1 - c[3], c[0], 1 - c[1], c[2]] }); paint(); ping(); };
+  ie.rotate = () => { const c = st.cr; push(); st = Object.assign({}, st, { rot: (st.rot + 1) % IE_ROTS, cr: [1 - c[3], c[0], 1 - c[1], c[2]] }); fit(); paint(); ping(); };
+  ie.fit = () => { fit(); paint(); };
   ie.adj = (nx) => { if (Date.now() - last > IE_MERGE_MS) push(); last = Date.now(); st = Object.assign({}, st, nx); show(); ping(); };
   ie.auto = () => { if (!ie.busy) autoRun(false); };
   ie.live = () => { if (!auto) return; clearTimeout(lt); lt = setTimeout(() => autoRun(true), IE_LIVE_MS); };
-  ie.reset = () => { push(); st = Object.assign({}, IE_DEF, { m: new Uint8Array(n).fill(IE_A) }); show(); ping(); };
+  ie.reset = () => { push(); st = Object.assign({}, IE_DEF, { m: new Uint8Array(n).fill(IE_A) }); fit(); show(); ping(); };
   ie.undo = () => travel(past, fut); ie.redo = () => travel(fut, past);
   ie.cur = () => st; ie.canUndo = () => past.length > 0; ie.canRedo = () => fut.length > 0; ie.changed = () => st !== st0;
   ie.saved = () => ({ m: st.m, rot: st.rot, cr: st.cr, op: st.op, br: st.br, ct: st.ct, bw: st.bw });
@@ -600,33 +616,65 @@ const mkIe = (im, prev, onChange) => {
     const g = o.getContext('2d'); g.translate(dm[0] / 2 - x0, dm[1] / 2 - y0); g.rotate(st.rot * IE_QUARTER); g.drawImage(cc, -w / 2, -h / 2);
     return new Promise((r) => o.toBlob(r, IE_PNG));
   };
+  const px = (v, pt) => { const u = norm(v, pt); return toSrc(Math.min(v.RW - 1, Math.floor(u[0] * v.RW)), Math.min(v.RH - 1, Math.floor(u[1] * v.RH))); };
+  const pair = () => { const q = [...pts.values()]; return { d: Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]) || 1, mid: [(q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2] }; };
+  const drop = () => { if (drag && drag.pushed) { st = past.pop(); show(); } drag = null; };
+  ie.wheel = (ev, el) => {
+    cv = el; if (ie.busy || !cv.width) return; ev.preventDefault();
+    const pt = at(ev), v = view();
+    if (ev.ctrlKey || ev.deltaMode || (!ev.deltaX && Math.abs(ev.deltaY) >= IE_WHEEL_MOUSE)) zoomTo(cam.z * Math.exp(-ev.deltaY * IE_WHEEL_K), pt, pt);
+    else { const d = ev.deltaX * dpr, e = ev.deltaY * dpr; cam = { z: cam.z, cx: clamp01(cam.cx + d / (v.RW * v.s)), cy: clamp01(cam.cy + e / (v.RH * v.s)) }; }
+    paint();
+  };
   ie.ptr = (ev, el) => {
-    cv = el; const t = ev.type;
+    cv = el; const t = ev.type, pt = at(ev);
+    if (t === 'pointerdown') mouse = ev.pointerType === IE_MOUSE;
+    if (t === 'pointerleave') { if (ev.pointerType === IE_MOUSE && !drag) { hov = null; paint(); } return; }
     if (t === 'pointerdown') {
       if (ie.busy || !cv.width) return;
-      const pt = at(ev), v = view(), tool = ie.ui.tool;
+      pts.set(ev.pointerId, pt); cv.setPointerCapture(ev.pointerId); ev.preventDefault();
+      if (pts.size === 2) { drop(); const pr = pair(); pinch = { d0: pr.d, m0: pr.mid, cam0: cam }; return; }
+      if (pts.size > 2) return;
+      hov = pt;
+      const v = view(), tool = ie.ui.tool, pan = { k: 'p', p0: pt, cam0: cam, moved: false };
       if (tool === IE_T.crop) {
-        const c = cropPx(v), hit = IE_HIT * dpr, cs = [[c[0], c[1]], [c[2], c[1]], [c[2], c[3]], [c[0], c[3]]], ci = cs.findIndex((q) => Math.hypot(q[0] - pt[0], q[1] - pt[1]) <= hit);
-        if (ci >= 0) { const o = cs[(ci + 2) % cs.length], F = norm(v, o); push(); drag = { k: 'c', F, dir: [Math.sign(cs[ci][0] - o[0]), Math.sign(cs[ci][1] - o[1])] }; }
-        else if (pt[0] > c[0] && pt[0] < c[2] && pt[1] > c[1] && pt[1] < c[3]) { push(); drag = { k: 'm', p0: norm(v, pt), cr: st.cr }; }
-        else return;
-      } else {
-        const u = norm(v, pt), X = Math.min(v.RW - 1, Math.floor(u[0] * v.RW)), Y = Math.min(v.RH - 1, Math.floor(u[1] * v.RH)), sp = toSrc(X, Y);
-        if (tool === IE_T.bg) { wand(sp[0], sp[1]); return; }
-        if (tool !== IE_T.brush) return;
-        push(); st = Object.assign({}, st, { m: st.m.slice() }); drag = { k: 'b', last: sp }; stamp(sp, sp);
+        const c = cropPx(v), hit = (ev.pointerType === IE_MOUSE ? IE_HIT : IE_HIT_TOUCH) * dpr, cs = [[c[0], c[1]], [c[2], c[1]], [c[2], c[3]], [c[0], c[3]]], ci = cs.findIndex((q) => Math.hypot(q[0] - pt[0], q[1] - pt[1]) <= hit);
+        if (ci >= 0) { const o = cs[(ci + 2) % cs.length], F = norm(v, o); drag = { k: 'c', F, dir: [Math.sign(cs[ci][0] - o[0]), Math.sign(cs[ci][1] - o[1])] }; }
+        else if (pt[0] > c[0] && pt[0] < c[2] && pt[1] > c[1] && pt[1] < c[3]) drag = { k: 'm', p0: norm(v, pt), cr: st.cr };
+        else drag = pan;
+      } else if (tool === IE_T.bg) drag = Object.assign(pan, { k: 'w', sp: px(v, pt) });
+      else if (tool === IE_T.brush) {
+        const c0 = mouse ? pt : brushAt(cv.width, cv.height);
+        if (!mouse && Math.hypot(c0[0] - pt[0], c0[1] - pt[1]) > Math.max(ie.ui.bs, IE_HIT_TOUCH) * dpr) drag = Object.assign(pan, { k: 'd' });
+        else { const sp = px(v, c0); push(); st = Object.assign({}, st, { m: st.m.slice() }); drag = { k: 'b', last: sp, pushed: true, off: [c0[0] - pt[0], c0[1] - pt[1]] }; stamp(sp, sp); paint(); }
       }
-      cv.setPointerCapture(ev.pointerId); ev.preventDefault(); return;
-    }
-    if (!drag) return;
-    if (t === 'pointermove') {
-      const v = view(), pt = at(ev);
-      if (drag.k === 'c') { st = Object.assign({}, st, { cr: cropFrom(drag.F, norm(v, pt), drag.dir, v) }); paint(); }
-      else if (drag.k === 'm') { const u = norm(v, pt), c = drag.cr, dx = Math.max(-c[0], Math.min(1 - c[2], u[0] - drag.p0[0])), dy = Math.max(-c[1], Math.min(1 - c[3], u[1] - drag.p0[1])); st = Object.assign({}, st, { cr: [c[0] + dx, c[1] + dy, c[2] + dx, c[3] + dy] }); paint(); }
-      else { const u = norm(v, pt), sp = toSrc(Math.min(v.RW - 1, Math.floor(u[0] * v.RW)), Math.min(v.RH - 1, Math.floor(u[1] * v.RH))); stamp(drag.last, sp); drag.last = sp; }
+      else drag = pan;
       return;
     }
-    drag = null; ping();
+    if (t === 'pointermove') {
+      if (pts.has(ev.pointerId)) pts.set(ev.pointerId, pt);
+      if (pinch) { if (pts.size < 2) return; const pr = pair(); cam = pinch.cam0; zoomTo(pinch.cam0.z * pr.d / pinch.d0, pinch.m0, pr.mid); paint(); return; }
+      hov = pt;
+      if (!drag) { if (ie.ui.tool === IE_T.brush) paint(); return; }
+      const v = view();
+      if ((drag.k === 'c' || drag.k === 'm') && !drag.pushed) { push(); drag.pushed = true; }
+      if (drag.k === 'c') { st = Object.assign({}, st, { cr: cropFrom(drag.F, norm(v, pt), drag.dir, v) }); paint(); }
+      else if (drag.k === 'm') { const u = norm(v, pt), c = drag.cr, dx = Math.max(-c[0], Math.min(1 - c[2], u[0] - drag.p0[0])), dy = Math.max(-c[1], Math.min(1 - c[3], u[1] - drag.p0[1])); st = Object.assign({}, st, { cr: [c[0] + dx, c[1] + dy, c[2] + dx, c[3] + dy] }); paint(); }
+      else if (drag.k === 'b') { const bp = [pt[0] + drag.off[0], pt[1] + drag.off[1]], sp = px(v, bp); if (!mouse) cur = bp; stamp(drag.last, sp); drag.last = sp; }
+      else {
+        if (!drag.moved && Math.hypot(pt[0] - drag.p0[0], pt[1] - drag.p0[1]) < IE_TAP * dpr) return;
+        drag.moved = true; const c0 = drag.cam0; cam = { z: c0.z, cx: clamp01(c0.cx - (pt[0] - drag.p0[0]) / (v.RW * v.s)), cy: clamp01(c0.cy - (pt[1] - drag.p0[1]) / (v.RH * v.s)) }; paint();
+      }
+      return;
+    }
+    pts.delete(ev.pointerId);
+    if (pinch) { if (!pts.size) pinch = null; return; }
+    if (!drag) return;
+    const d = drag; drag = null;
+    if (d.k === 'w' && !d.moved && t === 'pointerup') { wand(d.sp[0], d.sp[1]); return; }
+    if (d.k === 'd') { if (!d.moved && t === 'pointerup') cur = pt; paint(); return; }
+    if (d.k === 'b') paint();
+    ping();
   };
   compose();
   return ie;
@@ -641,10 +689,10 @@ const TXT_INKS = [['Negro', '#151515'], ['Gris', '#6b6b6b'], ['Rojo', '#b3261e']
 const TXT_TOGGLES = [['b', 'Negrita', 'N', 'font-weight:700'], ['i', 'Cursiva', 'C', 'font-style:italic'], ['ul', 'Subrayado', 'S', 'text-decoration:underline']];
 const IE_POP_T = 'Editar imagen', IE_OPEN_T = 'Editar imagen', IE_HINT = 'Mantén presionada la tarjeta o toca Editar imagen para recortar, quitar el fondo, borrar contornos y ajustar la transparencia', IE_CANCEL_T = 'Cancelar', IE_LOAD_T = 'Cargando imagen', IE_BUSY_T = 'Procesando', IE_RESET_T = 'Restablecer todo', IE_SUM = ' (editada)', IE_STAGE_T = 'Imagen en edición';
 const IE_TOOLS = [[IE_T.crop, 'Recortar'], [IE_T.bg, 'Fondo'], [IE_T.brush, 'Borrador'], [IE_T.adj, 'Ajustes']], IE_TOOLS_LAB = 'Herramienta';
-const IE_ASPECTS = [['Libre', 0], ['1:1', 1], ['4:5', 0.8]], IE_ASP_LAB = 'Proporción', IE_ROT_T = 'Girar 90°', IE_CROP_HINT = 'Arrastra las esquinas o mueve el recuadro para recortar';
-const IE_AUTO_T = 'Quitar fondo automático', IE_WAND_HINT = 'Varita mágica: toca una zona del fondo para quitarla. Ajusta la tolerancia y el fondo automático se actualiza al momento';
+const IE_ASPECTS = [['Libre', 0], ['1:1', 1], ['4:5', 0.8]], IE_ASP_LAB = 'Proporción', IE_ROT_T = 'Girar 90°', IE_APPLY_T = 'Aplicar recorte', IE_FIT_T = 'Ajustar a pantalla', IE_CROP_HINT = 'Arrastra las esquinas o mueve el recuadro y toca Aplicar recorte. Pellizca o usa la rueda para acercar';
+const IE_AUTO_T = 'Quitar fondo automático', IE_WAND_HINT = 'Varita mágica: toca una zona del fondo para quitarla. Arrastra para mover la imagen. Ajusta la tolerancia y el fondo automático se actualiza al momento';
 const IE_BG_SLIDERS = [['tol', 'Tolerancia', 1, 100, 1, (v) => String(v)], ['fe', 'Suavizado de borde', 0, 3, 1, (v) => v + ' px']];
-const IE_MODES = [[IE_ERASE, 'Borrar'], [IE_RESTORE, 'Restaurar']], IE_MODE_LAB = 'Pincel', IE_BS = ['bs', 'Tamaño del pincel', 6, 90, 1, (v) => v + ' px'], IE_BRUSH_HINT = 'Pasa el dedo o el cursor sobre la imagen';
+const IE_MODES = [[IE_ERASE, 'Borrar'], [IE_RESTORE, 'Restaurar']], IE_MODE_LAB = 'Pincel', IE_BS = ['bs', 'Tamaño del pincel', 6, 90, 1, (v) => v + ' px'], IE_BRUSH_HINT = 'Arrastra el punto para pintar y toca la imagen para llevarlo ahí. Con mouse, pasa el cursor. Usa dos dedos o la rueda para acercar y mover';
 const IE_ADJ = [['op', 'Opacidad', 10, 100, 1, (v) => v + '%'], ['br', 'Brillo', -100, 100, 1, (v) => String(v)], ['ct', 'Contraste', -100, 100, 1, (v) => String(v)]], IE_BW_T = 'Blanco y negro';
 const TXT_PCT = 100, TXT_SLIDERS = [['z', 'Tamaño', 0.5, 1.5, 0.05, (v) => Math.round(v * TXT_PCT) + '%'], ['lh', 'Interlineado', 0.8, 2, 0.05, (v) => v.toFixed(2)], ['ls', 'Espaciado entre letras', -2, 8, 0.5, (v) => v + ' px']];
 const txtSum = (e) => {
@@ -1493,7 +1541,8 @@ class Component extends DCLogic {
       }
       document.querySelectorAll('.q-ie-cv:not([data-ie])').forEach((cv) => {
         cv.setAttribute('data-ie', '');
-        ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'].forEach((nm) => cv.addEventListener(nm, (ev) => { const ie = this._ie; if (ie && ie.ready) ie.ptr(ev, cv); }));
+        ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'pointerleave'].forEach((nm) => cv.addEventListener(nm, (ev) => { const ie = this._ie; if (ie && ie.ready) ie.ptr(ev, cv); }));
+        cv.addEventListener('wheel', (ev) => { const ie = this._ie; if (ie && ie.ready) ie.wheel(ev, cv); }, { passive: false });
         if (window.ResizeObserver) new ResizeObserver(() => { const ie = this._ie; if (ie && ie.ready) ie.paint(cv); }).observe(cv);
       });
       { const cv = document.querySelector('.q-ie-cv'), ie = this._ie; if (cv && ie && ie.ready) ie.paint(cv); }
@@ -1940,7 +1989,7 @@ class Component extends DCLogic {
           return { on: true, title: IE_POP_T, ready, loading: !ready, loadT: IE_LOAD_T, busy: ready && ie.busy, busyT: IE_BUSY_T, stageT: IE_STAGE_T, cancelT: IE_CANCEL_T, doneT: TXT_DONE_T, cancel: close,
             done: () => { if (!ready || ie.busy) return; if (!ie.changed()) { close(); return; } ie.exp().then((b) => { if (!b || this._ie !== ie) return; this._ie = null; this._ieDone[key](j, { u: URL.createObjectURL(b), ou: src, ie: ie.saved() }); }); },
             undoT: UNDO_T, redoT: REDO_T, noUndo: on(!ready || !ie.canUndo()), noRedo: on(!ready || !ie.canRedo()), undo: () => ready && ie.undo(), redo: () => ready && ie.redo(),
-            toolsLab: IE_TOOLS_LAB, tools: IE_TOOLS.map((x) => ({ t: x[1], on: on(ui.tool === x[0]), pick: () => setUi({ tool: x[0] }) })),
+            toolsLab: IE_TOOLS_LAB, tools: IE_TOOLS.map((x) => ({ t: x[1], on: on(ui.tool === x[0]), pick: () => { if (ready && ui.tool === IE_T.crop && x[0] !== IE_T.crop) ie.fit(); setUi({ tool: x[0] }); } })), fitT: IE_FIT_T, fit: () => ready && ie.fit(), applyT: IE_APPLY_T, apply: () => { if (!ready) return; ie.fit(); setUi({ tool: IE_T.brush }); },
             isCrop: ui.tool === IE_T.crop, isBg: ui.tool === IE_T.bg, isBrush: ui.tool === IE_T.brush, isAdj: ui.tool === IE_T.adj,
             aspLab: IE_ASP_LAB, aspects: IE_ASPECTS.map((x) => ({ t: x[0], on: on(ui.asp === x[1]), pick: () => { setUi({ asp: x[1] }); if (ready) ie.aspect(x[1]); } })), rotT: IE_ROT_T, rot: () => ready && ie.rotate(), cropHint: IE_CROP_HINT,
             autoT: IE_AUTO_T, auto: () => ready && ie.auto(), wandHint: IE_WAND_HINT, bgSliders: IE_BG_SLIDERS.map((x) => slider(x, ui[x[0]], (v) => { ie.ui = Object.assign({}, ui, { [x[0]]: v }); setUi({ [x[0]]: v }); if (ready) ie.live(); })),
