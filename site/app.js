@@ -73,7 +73,7 @@ const QUOTES = {
     ], screens: [['Técnica y detalles', 2]], fields: [['Fotos de quien vamos a dibujar' + SEP + 'persona o mascota' + SEP + UP_TO_PREFIX + DRAW_UPLOADS_MAX, 'files', '', oneSubject, DRAW_UPLOADS_MAX], ['Fotos de quienes vamos a dibujar' + SEP + 'una por persona o mascota' + SEP + UP_TO_PREFIX + DRAW_UPLOADS_MAX, 'files', '', manySubjects, DRAW_UPLOADS_MAX], ['Fecha tentativa de entrega', 'date'], ['Algo más que debamos saber', 'area', 'Ej. es un regalo de aniversario, quiero que se vea su sonrisa']] },
   merch: { m3k: M3_KEY_M, title: 'Cotiza tu impresión', noun: 'impresión', cName: 'MAYOREO', cPct: 8, cUntil: '20 de diciembre', pre: 'I', unit: ' por pieza', kind: 'Impresión', ask: 'Quiero confirmar mi pedido.',
     steps: [
-      ['Producto', '¿Qué quieres personalizar?', '', [['Taza', 'Cerámica 11 oz', 180, 260], ['Playera', 'Algodón, varias tallas', 220, 340], ['Termo', 'Acero, 500 ml', 320, 480]]],
+      ['Producto', '¿Qué quieres personalizar?', '', [['Taza', 'Cerámica 11 oz', 180, 260], ['Playera', 'Algodón, varias tallas', 220, 340], ['Termo', 'Acero, 500 ml', 320, 480], ['Gorra', 'Gabardina, ajustable', 200, 300], ['Tote bag', 'Manta, 38 x 42 cm', 160, 240], ['Sudadera', 'Con capucha, algodón', 480, 650], ['Vaso térmico', 'Con tapa, 400 ml', 280, 420], ['Libreta', 'Pasta dura, A5', 150, 240], ['Mouse pad', 'Base de hule, 22 x 18 cm', 120, 180], ['Funda de celular', 'Rígida, varios modelos', 220, 320], ['Almohada', 'Funda con relleno, 40 x 40 cm', 260, 380], ['Botella de agua', 'Aluminio, 600 ml', 260, 380], ['Póster enmarcado', 'Lienzo con marco, 30 x 40 cm', 420, 620]]],
       ['Color', '¿De qué color?', '', [['Blanco', '', 1, 1], ['Negro', '', 1.05, 1.08], ['Arena', '', 1.05, 1.08], ['Gris', '', 1.03, 1.05], ['Termocromático', 'Cambia de color con el calor', 1.25, 1.35], ['Fluorescente', 'Neón, brilla con luz negra', 1.15, 1.25]]],
       ['Cantidad', '¿Cuántas piezas?', '', [['1 a 5', '', 1, 1], ['6 a 20', '', 0.88, 0.92], ['21 a 50', '', 0.78, 0.84], ['Más de 50', '', 0.7, 0.76]]],
       ['Diseño', '¿De dónde sale el diseño?', '', [['Tengo mi diseño', 'Subes ' + UP_TO + ' fotos o logos', 1, 1], ['Obra de RM21', 'Del portafolio del artista', 1.15, 1.25, DESIGN_WORKS], ['Diseño a medida', 'El artista lo crea con tus referencias', 1.4, 1.7]]]
@@ -214,7 +214,7 @@ const zoneSided = (zn, side) => (SIDE_RE.test(zn[1]) && side === SIDE_L ? [zn[0]
 const RIB_TOP_Y = 108; const NAPE_MIN_DEG = 120;
 const FAMILY = { head: ['Cabeza', 1.2, 1.3], hand: ['Mano', 1.15, 1.25], foot: ['Pie', 1.15, 1.25], calf: ['Pantorrilla', 1, 1.05], leg: ['Muslo', 1, 1.05], farm: ['Antebrazo', 1, 1], uarm: ['Brazo', 1, 1.05], sh: ['Hombro', 1.05, 1.1], neck: ['Cuello', 1.1, 1.2] };
 const SIL = (half) => half.concat(half.slice(1, -1).reverse().map((q) => [-q[0], q[1]]));
-const PROF_I = 13, FLAT_I = 14, SEG_RINGS = 16, CYL_SUB = 5, SEG_THIN = 3, CAP_FINE = 6, CAP_THIN = 3, RING_FINE = 44, CYL_N_FINE = 64, CYL_N_BASE = 48, ELL_LAT = 16, ELL_LON = 32, CYL_N_UPC = 5, QUAD = 4, ARM_CHAIN_RE = /^(uarm|farm|hand|fg)/, VN_Q = 100, SMOOTH_MIN_PX = 3, ZONE_FRAME = 0.48, ZONE_FRAME_TORSO = 0.36, TORSO_PARTS = new Set(['torso', 'abdomen']), RING_THIN = 8, NO_PICK_RE = /^hd|^fg|straw/;
+const PROF_I = 13, FLAT_I = 14, SEG_RINGS = 16, CYL_SUB = 5, SEG_THIN = 3, CAP_FINE = 6, CAP_THIN = 3, RING_FINE = 44, CYL_N_FINE = 64, CYL_N_BASE = 48, ELL_LAT = 16, ELL_LON = 32, CYL_N_UPC = 5, QUAD = 4, ARM_CHAIN_RE = /^(uarm|farm|hand|fg)/, VN_Q = 100, SMOOTH_MIN_PX = 3, ZONE_FRAME = 0.48, ZONE_FRAME_TORSO = 0.36, TORSO_PARTS = new Set(['torso', 'abdomen']), RING_THIN = 8, NO_PICK_RE = /^hd|^fg|straw|^_/;
 const BUILDS = [['Delgado', 0.86], ['Medio', 1], ['Amplio', 1.2]], BUILD_DEF = 1;
 const buildK = (bd) => (BUILDS[bd == null ? BUILD_DEF : bd] || BUILDS[BUILD_DEF])[1];
 const knot = (ks, x, j) => {
@@ -232,11 +232,18 @@ const PROF = {
   leg: [[0, 1], [0.35, 0.97], [0.85, 0.88], [1, 0.94]], calf: [[0, 0.98], [0.28, 1.16], [0.7, 0.86], [1, 0.8]], foot: [[0, 1], [0.35, 0.92], [0.8, 1.05], [1, 0.95]], fg: [[0, 1], [1, 0.85]]
 };
 const HAND_FLAT = [1.55, 0.62], FOOT_FLAT = [0.7, 1.5];
-const TORSO_K = [[78, 30, 17, -1], [88, 41, 21, 0], [104, 42, 23, 2], [124, 39, 22.5, 1.5], [142, 35, 21, 0.5], [152, 33.5, 20, 0.5]];
+const TORSO_K = [[72, 20, 13, -1], [78, 30, 17, -1], [88, 41, 21, 0], [104, 42, 23, 2], [124, 39, 22.5, 1.5], [142, 35, 21, 0.5], [152, 33.5, 20, 0.5]];
 const ABDOMEN_K = [[146, 34, 20.5, 0.5], [166, 32.5, 19.5, 0.5], [186, 33, 20.5, 0], [206, 38, 22.5, -1.5], [224, 41, 23, -2], [236, 39, 21, -1]];
 const NECK_K = [[54, 11.5, 12, 1], [72, 12, 12.5, 0], [84, 18, 14, -1]];
 const FINGERS = [[5.2, 16, 2.15], [1.8, 18.5, 2.2], [-1.6, 17.5, 2.15], [-4.9, 13.5, 1.9]], THUMB = [0.25, 6.5, 13, 2.5, 0.75, 0.66];
 const CYL = (n, x, z, ks, k, cls) => { const sk = ks.map((q) => [q[0], q[1] * k, q[2] * k, q[3] * k]); const ma = Math.max(...sk.map((q) => q[1])), mb = Math.max(...sk.map((q) => q[2])), c = [n, x, z, ks[0][0], ks[ks.length - 1][0], ma, ma, mb, mb, 'c', cls || '', null, null]; c[PROF_I] = sk; return c; };
+const OPEN_K = 'open', TRIM = 'trim', OPEN_WALL = 3.5, OPEN_FLOOR = 14, OPEN_SUB = 4, CAV_K = 0.8, ARC_EXP = 0.7, RR_N = 4, HALF_PI = Math.PI / 2, FLAT_CLS = 'c', TOTE_SEG = 14, HANDLE_SEG = 14;
+const opened = (p) => { p[12] = OPEN_K; return p; };
+const arcSegs = (n, c, rx, ry, a0, a1, k, r, flat, dark) => Array.from({ length: k }, (_, i) => { const at = (j) => { const a = a0 + (a1 - a0) * j / k, cs = Math.cos(a), sn = Math.sin(a); return [c[0] + rx * Math.sign(cs) * Math.abs(cs) ** ARC_EXP, c[1] + ry * Math.sign(sn) * Math.abs(sn) ** ARC_EXP, c[2]]; }; return SG(n + i, at(i), at(i + 1), r, r, dark, null, flat); });
+const rrHalf = (hw, y0, y1, r) => { const arc = (cx, cy, a0) => Array.from({ length: RR_N + 1 }, (_, i) => { const a = a0 + HALF_PI * i / RR_N; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }); return [[0, y0]].concat(arc(hw - r, y0 + r, -HALF_PI), arc(hw - r, y1 - r, 0), [[0, y1]]); };
+const panel = (n, hw, y0, y1, r, b, cls) => [n, 0, 0, y0, y1, hw, hw, b, b, FLAT_CLS, cls || '', SIL(rrHalf(hw, y0, y1, r))];
+const patch = (n, x0, y0, x1, y1, r, b) => { const hw = (x1 - x0) / 2, cx = (x0 + x1) / 2; return [n, 0, 0, y0, y1, hw, hw, b, b, FLAT_CLS, 'dark', SIL(rrHalf(hw, y0, y1, r)).map((q) => [q[0] + cx, q[1]])]; };
+const bar = (n, x0, y0, x1, y1, b) => [n, 0, 0, y0, y1, Math.max(Math.abs(x0), Math.abs(x1)), Math.max(Math.abs(x0), Math.abs(x1)), b, b, FLAT_CLS, TRIM, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]];
 const bodyParts = (armsUp, legsOpen, k) => {
   const ax = 54 + (k - 1) * 40, sx = 47 + (k - 1) * 36, lx = 19 + (k - 1) * 16, hk = Math.sqrt(k), sr = 13 * k;
   const out = [CYL('abdomen', 0, 0, ABDOMEN_K, k), CYL('torso', 0, 0, TORSO_K, k), CYL('neck', 0, 0, NECK_K, hk), ['head', 0, 1, 8, 64, 19, 19, 22, 22, 'e'],
@@ -278,9 +285,21 @@ const bodyModel = (armsUp, legsOpen, bd, zk) => {
 };
 const MODELS = {
   body: bodyModel(false, false, BUILD_DEF),
-  mug: { upc: 10, max: 14, persp: true, parts: [SG('hdA', [50, 146, 0], [86, 160, 0], 7, 7), SG('hdB', [86, 160, 0], [86, 238, 0], 7, 7), SG('hdC', [86, 238, 0], [50, 254, 0], 7, 7), ['mug', 0, 0, 110, 280, 52, 52, 52, 52, 'c', '', null, 'open']] },
-  tee: { upc: 3.2, max: 35, parts: [['tee', 0, 0, 85, 303, 56, 56, 16, 16, 'c', '', SIL([[0,98],[9,96],[15,91],[19,85],[50,94],[63,104],[86,138],[68,158],[56,144],[56,220],[58,300],[30,302.5],[0,303]])], ['collar', 0, 0, 85, 303, 56, 56, 16, 16, 'c', 'dark', SIL([[0,89.5],[12,88],[19,85],[15,91],[9,96],[0,98]])]] },
-  tumbler: { upc: 11, max: 14, parts: [SG('straw', [10, 132, 0], [17, 84, 0], 4.2, 4.2, true), ['tum', 0, 0, 153.6, 330, 48, 40, 48, 40, 'c'], ['lid', 0, 0, 132, 154, 50, 49, 50, 49, 'c', 'dark'], ['hole', 10, 0, 132, 132, 6.5, 6.5, 6.5, 6.5, 'cap', 'ink']] }
+  mug: { upc: 10, max: 14, persp: true, parts: arcSegs('hd', [47, 195, 0], 39, 58, -HALF_PI, HALF_PI, HANDLE_SEG, 6.5).concat([opened(CYL('mug', 0, 0, [[110, 50.5, 50.5, 0], [113, 52.5, 52.5, 0], [122, 52, 52, 0], [266, 52, 52, 0], [276, 50.5, 50.5, 0], [280, 46, 46, 0]], 1))]) },
+  tee: { upc: 3.2, max: 35, parts: [CYL('tee', 0, 0, [[90, 33, 21, 0], [95, 47, 23, 0], [104, 55, 25, 0], [140, 56, 26, 0], [220, 55, 25, 0], [292, 57, 25, 0], [303, 57.5, 24, 0]], 1), opened(CYL('_col', 0, 0, [[85, 31, 20, 0], [91, 33.5, 22, 0]], 1, TRIM))]
+    .concat([-1, 1].map((sg) => SG('_sl' + sg, [sg * 46, 104, 0], [sg * 70, 136, 0], 18, 16, false, null, [0.8, 1]))) },
+  tumbler: { upc: 11, max: 14, parts: [SG('straw', [10, 130, 0], [17, 84, 0], 4.2, 4.2, true), CYL('tum', 0, 0, [[154, 47, 47, 0], [158, 48, 48, 0], [300, 42, 42, 0], [322, 40.5, 40.5, 0], [330, 37, 37, 0]], 1), CYL('lid', 0, 0, [[128, 44, 44, 0], [131, 48, 48, 0], [138, 50, 50, 0], [150, 50, 50, 0], [156, 48, 48, 0]], 1, 'dark'), ['hole', 10, 0, 128, 128, 6.5, 6.5, 6.5, 6.5, 'cap', 'ink']] },
+  gorra: { upc: 6.8, max: 10, parts: [CYL('gorra', 0, 0, [[118, 3, 3, 0], [122, 30, 32, 0], [136, 53, 56, 0], [160, 64, 67, 0], [196, 68, 71, 0]], 1), ['_brim', 0, 64, 193, 199, 60, 60, 58, 58, 'e'], ['_btn', 0, 0, 114, 122, 6, 6, 6, 6, 'e', TRIM]] },
+  tote: { upc: 4.5, max: 32, parts: [panel('tote', 86, 124, 304, 4, 5)].concat(arcSegs('_hf', [0, 126, 5.6], 30, 64, Math.PI, 2 * Math.PI, TOTE_SEG, 3.4), arcSegs('_hb', [0, 126, -5.6], 30, 64, Math.PI, 2 * Math.PI, TOTE_SEG, 3.4)) },
+  hoodie: { upc: 3.2, max: 35, parts: [CYL('hoodie', 0, 0, [[90, 34, 22, 0], [95, 48, 24, 0], [104, 56, 26, 0], [140, 57, 27, 0], [220, 56, 26, 0], [296, 57, 26, 0]], 1), CYL('_wb', 0, 0, [[294, 56.5, 25.5, 0], [310, 54, 24, 0]], 1, TRIM), opened(CYL('_col', 0, 0, [[85, 32, 21, 0], [91, 34.5, 23, 0]], 1, TRIM)), ['_hood', 0, -18, 74, 118, 38, 38, 26, 26, 'e']]
+    .concat([-1, 1].flatMap((sg) => [SG('_au' + sg, [sg * 48, 103, 0], [sg * 74, 200, 3], 17, 13.5, false, null, [0.85, 1]), SG('_af' + sg, [sg * 74, 200, 3], [sg * 77, 280, 8], 13.5, 11.5, false, null, [0.85, 1]), SG('_cf' + sg, [sg * 77, 280, 8], [sg * 77.5, 294, 9], 11.8, 11, true), SG('_ds' + sg, [sg * 11, 94, 24.5], [sg * 13, 150, 27.5], 1.5, 1.5, true)])) },
+  vaso: { upc: 10, max: 12, parts: [CYL('vaso', 0, 0, [[150, 45, 45, 0], [154, 46.5, 46.5, 0], [296, 39, 39, 0], [306, 37.5, 37.5, 0], [312, 34, 34, 0]], 1), CYL('_lid', 0, 0, [[124, 39, 39, 0], [127, 43, 43, 0], [136, 47.5, 47.5, 0], [150, 47.5, 47.5, 0], [154, 46, 46, 0]], 1, 'dark'), ['_sip', 0, 26, 124, 124, 9, 9, 4, 4, 'cap', 'ink']].concat(arcSegs('hd', [38, 222, 0], 36, 50, -HALF_PI, HALF_PI, HANDLE_SEG, 6)) },
+  libreta: { upc: 9.5, max: 13, parts: [panel('libreta', 70, 100, 300, 5, 7), patch('_el', 54, 100, 60, 300, 1, 7)] },
+  mousepad: { upc: 7.8, max: 22, parts: [panel('mousepad', 90, 130, 278, 10, 2)] },
+  funda: { upc: 10, max: 7, parts: [panel('funda', 38, 120, 280, 9, 5), patch('_cam', -32, 126, -6, 156, 6, 5)] },
+  almohada: { upc: 4.4, max: 38, parts: [CYL('almohada', 0, 0, [[110, 84, 3, 0], [116, 88, 13, 0], [132, 89, 21, 0], [195, 86, 25, 0], [258, 89, 21, 0], [274, 88, 13, 0], [280, 84, 3, 0]], 1)] },
+  botella: { upc: 10, max: 9, parts: [CYL('botella', 0, 0, [[96, 14, 14, 0], [104, 15, 15, 0], [116, 16.5, 16.5, 0], [134, 29, 29, 0], [150, 34, 34, 0], [300, 34, 34, 0], [311, 32.5, 32.5, 0], [316, 28, 28, 0]], 1), CYL('_cap', 0, 0, [[74, 13, 13, 0], [77, 15.5, 15.5, 0], [97, 15.5, 15.5, 0]], 1, TRIM)].concat(arcSegs('_lp', [0, 74, 0], 9, 11, Math.PI, 2 * Math.PI, 4, 2.6, null, true)) },
+  poster: { upc: 4, max: 48, parts: [panel('poster', 80, 100, 300, 1, 5), bar('_ft', -92, 88, 92, 100, 8), bar('_fb', -92, 300, 92, 312, 8), bar('_fl', -92, 100, -80, 300, 8), bar('_fr', 80, 100, 92, 300, 8)] }
 };
 const isSeg = (p) => p[9] === 's';
 const rotP = (P, th) => { const c = Math.cos(rad(th)), s = Math.sin(rad(th)); return { X: 100 + P[0] * c + P[2] * s, Y: P[1], Z: -P[0] * s + P[2] * c }; };
@@ -323,10 +342,10 @@ const MESHES = {};
 const meshOf = (mdl) => {
   if (mdl._mesh) return mdl._mesh;
   const faces = [];
-  const push = (p, pts, ctr, nrm) => {
+  const push = (p, pts, ctr, nrm, inv) => {
     let n = nrm;
-    if (!n) { n = v3.norm(v3.cross(v3.sub(pts[1], pts[0]), v3.sub(pts[pts.length - 1], pts[0]))); const c = pts.reduce((a, q) => v3.add(a, q), [0, 0, 0]).map((v) => v / pts.length); if (v3.dot(n, v3.sub(c, ctr)) < 0) n = v3.mul(n, -1); if (!isFinite(n[0])) return; }
-    faces.push({ p, pts, n, sm: !nrm && pts.length === QUAD });
+    if (!n) { n = v3.norm(v3.cross(v3.sub(pts[1], pts[0]), v3.sub(pts[pts.length - 1], pts[0]))); const c = pts.reduce((a, q) => v3.add(a, q), [0, 0, 0]).map((v) => v / pts.length); if ((v3.dot(n, v3.sub(c, ctr)) < 0) !== !!inv) n = v3.mul(n, -1); if (!isFinite(n[0])) return; }
+    faces.push({ p, pts, n, sm: !nrm && pts.length === QUAD, cav: !!inv });
   };
   const N = mdl.upc > CYL_N_UPC ? CYL_N_FINE : CYL_N_BASE;
   mdl.parts.forEach((p) => {
@@ -358,11 +377,17 @@ const meshOf = (mdl) => {
       for (let i = 0; i < LAT; i++) for (let j = 0; j < LON; j++) { const q = i === 0 ? [P(i, j), P(i + 1, j + 1), P(i + 1, j)] : i === LAT - 1 ? [P(i, j), P(i, j + 1), P(i + 1, j)] : [P(i, j), P(i, j + 1), P(i + 1, j + 1), P(i + 1, j)]; push(p, q, ctr); }
       return;
     }
-    const ring = (y) => { const ab = dims(p, y), out = []; for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2; out.push([p[1] + ab[0] * Math.sin(a), y, p[2] + (ab[2] || 0) + ab[1] * Math.cos(a)]); } return out; };
+    const ring = (y, d = 0) => { const ab = dims(p, y), out = []; for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2; out.push([p[1] + (ab[0] - d) * Math.sin(a), y, p[2] + (ab[2] || 0) + (ab[1] - d) * Math.cos(a)]); } return out; };
     const ys = p[PROF_I] ? p[PROF_I].reduce((acc, q, i, ks) => i ? acc.concat(Array.from({ length: CYL_SUB }, (_, j) => ks[i - 1][0] + (q[0] - ks[i - 1][0]) * (j + 1) / CYL_SUB)) : [q[0]], []) : [p[3], p[4]];
-    const RS = ys.map(ring), r0 = RS[0], r1 = RS[RS.length - 1], ctr = [p[1], (p[3] + p[4]) / 2, p[2]];
+    const RS = ys.map((y) => ring(y)), r0 = RS[0], r1 = RS[RS.length - 1], ctr = [p[1], (p[3] + p[4]) / 2, p[2]];
     for (let j = 0; j < RS.length - 1; j++) for (let i = 0; i < N; i++) { const i2 = (i + 1) % N; push(p, [RS[j][i], RS[j][i2], RS[j + 1][i2], RS[j + 1][i]], ctr); }
-    faces.push({ p, pts: r0.slice().reverse(), n: [0, -1, 0], top: true });
+    if (p[12] !== OPEN_K) faces.push({ p, pts: r0.slice().reverse(), n: [0, -1, 0], top: true });
+    else {
+      const yIn = Math.max(p[3] + OPEN_WALL, p[4] - OPEN_FLOOR), iy = Array.from({ length: OPEN_SUB + 1 }, (_, j) => p[3] + (yIn - p[3]) * j / OPEN_SUB), IR = iy.map((y) => ring(y, OPEN_WALL));
+      for (let i = 0; i < N; i++) { const i2 = (i + 1) % N; faces.push({ p, pts: [r0[i2], r0[i], IR[0][i], IR[0][i2]], n: [0, -1, 0], rim: true }); }
+      for (let j = 0; j < IR.length - 1; j++) for (let i = 0; i < N; i++) { const i2 = (i + 1) % N; push(p, [IR[j][i], IR[j][i2], IR[j + 1][i2], IR[j + 1][i]], [p[1], (iy[j] + iy[j + 1]) / 2, p[2]], null, true); }
+      faces.push({ p, pts: IR[IR.length - 1].slice().reverse(), n: [0, -1, 0], cav: true });
+    }
     faces.push({ p, pts: r1, n: [0, 1, 0] });
   });
   const vk = (f, q) => f.p[0] + q.map((v) => Math.round(v * VN_Q)).join(','), acc = new Map();
@@ -395,7 +420,7 @@ const frontOf = (mdl, dec, th, wcm) => {
 };
 const zoneAxis = (mdl) => { const p = mdl.zone && mdl.parts.find((q) => q[0] === mdl.focus); if (!p || !isSeg(p)) return null; const a = v3.norm(v3.sub(p[2], p[1])); return a[1] < 0 ? v3.mul(a, -1) : a; };
 const wrapDeg = (d) => ((d + FULL_TURN / 2) % FULL_TURN + FULL_TURN) % FULL_TURN - FULL_TURN / 2;
-const zoneMid = (mdl, dec) => { const p = mdl.zone && dec && mdl.parts.find((q) => q[0] === mdl.focus); return p && isSeg(p) ? [0, 1, 2].map((i) => lerp(p[1][i], p[2][i], dec.t == null ? SEG_MID : dec.t)) : null; };
+const zoneMid = (mdl, dec) => { const p = mdl.zone && dec && mdl.parts.find((q) => q[0] === mdl.focus); return p && isSeg(p) ? [0, 1, 2].map((i) => lerp(p[1][i], p[2][i], SEG_MID)) : null; };
 const alignUp = (a) => { if (!a) return (v) => v; const k = v3.cross(a, UP), sn = Math.hypot(k[0], k[1], k[2]), cs = a[1]; if (sn < AXIS_EPS) return (v) => v; const u = v3.mul(k, 1 / sn); return (v) => v3.add(v3.add(v3.mul(v, cs), v3.mul(v3.cross(u, v), sn)), v3.mul(u, v3.dot(u, v) * (1 - cs))); };
 const viewOf = (st, mesh, ax, free) => { const al = alignUp(ax), un = alignUp(ax && [-ax[0], ax[1], -ax[2]]), ph = free ? st.ph || 0 : Math.max(-PH_MAX, Math.min(PH_MAX, st.ph || 0)), c = Math.cos(rad(st.th)), s = Math.sin(rad(st.th)), c2 = Math.cos(rad(ph)), s2 = Math.sin(rad(ph)), cy = mesh.cy;
   const rot = (q0) => { const q = v3.add(al(v3.sub(q0, [0, cy, 0])), [0, cy, 0]), x1 = q[0] * c + q[2] * s, z1 = -q[0] * s + q[2] * c, dy = q[1] - cy; return [x1, c2 * dy + s2 * z1, -s2 * dy + c2 * z1]; };
@@ -541,10 +566,11 @@ const m3draw = (cv, ctx3) => {
         const x0 = flat ? X0 : X0 + (X1 - X0) * j / NS, x1 = flat ? X1 : X0 + (X1 - X0) * (j + 1) / NS, xc = (x0 + x1) / 2;
         let A = C, cx = 50;
         if (!flat) {
-          const du = (xc - 50) * half / 50, dphi = du / Math.max(1, rr) * 180 / Math.PI;
-          const s2 = surf(mdl, Object.assign({}, st.dec, { phi: st.dec.phi + dphi })); if (!s2) continue;
+          const at = (x) => surf(mdl, Object.assign({}, st.dec, { phi: st.dec.phi + (x - FLAT_MID) * half / FLAT_MID / Math.max(1, rr) * DEG_RAD }));
+          const s2 = at(xc), sa = at(x0), sb = at(x1); if (!s2 || !sa || !sb) continue;
           if (V.rotN(s2.n)[2] <= 0.02) continue;
-          A = aff(s2.P, s2.tu, s2.tv, s2.n); cx = xc;
+          const qa = S(V.rot(v3.add(sa.P, v3.mul(sa.n, 0.3)))), qb = S(V.rot(v3.add(sb.P, v3.mul(sb.n, 0.3))));
+          A = Object.assign(aff(s2.P, s2.tu, s2.tv, s2.n), { o: qa, a: (qb[0] - qa[0]) / (x1 - x0), b: (qb[1] - qa[1]) / (x1 - x0) }); cx = x0;
         }
         g.save(); g.setTransform(dpr * A.a, dpr * A.b, dpr * A.c, dpr * A.d, dpr * (A.o[0] - cx * A.a - 50 * A.c), dpr * (A.o[1] - cx * A.b - 50 * A.d));
         if (!flat) { g.beginPath(); g.rect(x0 - 0.7, -20, x1 - x0 + 1.4, 140); g.clip(); }
@@ -557,7 +583,7 @@ const m3draw = (cv, ctx3) => {
       dinfo = { o, r: r * 1.15, lay, A: C, back: V.rotN(sf.n)[2] <= DECAL_FACING };
       return;
     }
-    const f = it.f, p = f.p, col = p[10] === 'ink' ? [17, 17, 17] : (p[10] === 'dark' || (f.top && p[12] === 'open')) ? dark : base;
+    const f = it.f, p = f.p, col0 = p[10] === 'ink' ? [17, 17, 17] : (p[10] === 'dark' || p[10] === TRIM) ? dark : base, col = f.cav ? col0.map((v) => v * CAV_K) : col0;
     const tint = (nv) => { const L = Math.max(0, (v3.dot(nv, LIGHT) + LIGHT_WRAP) / (1 + LIGHT_WRAP)), sh = SHADE_AMB + SHADE_DIF * L, spec = Math.pow(L, SPEC_EXP) * SPEC_K, rim = Math.pow(1 - Math.max(0, Math.min(1, nv[2])), RIM_EXP) * RIM_K; return 'rgb(' + col.map((v, i) => Math.min(255, Math.round(v * sh + spec + (255 - v) * rim))).join(',') + ')'; };
     const sp = it.vs.map(S);
     g.beginPath(); sp.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath();
@@ -574,7 +600,7 @@ const m3pick = (info, mdl, sx, sy) => {
     const d = info.drawn[i], sp = d.sp; let c = false;
     for (let a = 0, b = sp.length - 1; a < sp.length; b = a++) { if (((sp[a][1] > sy) !== (sp[b][1] > sy)) && (sx < (sp[b][0] - sp[a][0]) * (sy - sp[a][1]) / (sp[b][1] - sp[a][1]) + sp[a][0])) c = !c; }
     if (!c) continue;
-    const p = d.it.f.p; if ((mdl.focus && p[0] !== mdl.focus) || p[10] === 'dark' || p[10] === 'ink' || p[9] === 'cap' || NO_PICK_RE.test(p[0])) return null;
+    const p = d.it.f.p; if (d.it.f.cav || d.it.f.rim || (mdl.focus && p[0] !== mdl.focus) || p[10] === 'dark' || p[10] === 'ink' || p[9] === 'cap' || NO_PICK_RE.test(p[0])) return null;
     const R = info.R || 0, ux = sx - info.W / 2, uy = sy - info.H / 2, vx = (ux * Math.cos(R) + uy * Math.sin(R)) / info.k + info.F[0], vy = (uy * Math.cos(R) - ux * Math.sin(R)) / info.k + info.F[1], n = d.it.nv, q = d.it.vs[0];
     const vz = q[2] - (n[0] * (vx - q[0]) + n[1] * (vy - q[1])) / (Math.abs(n[2]) < 1e-3 ? 1e-3 : n[2]);
     return decToParams(p, info.V.inv([vx, vy, vz]));
@@ -619,7 +645,11 @@ const m3zone = (cv, info, zd, ac, font) => {
   g.fillStyle = ZLAB_BG; g.beginPath(); g.roundRect(x - w / 2, y - ZLAB_H / 2, w, ZLAB_H, ZLAB_H / 2); g.fill();
   g.fillStyle = M3_HD_FILL; g.fillText(zd.t, x, y); g.restore();
 };
-const M3DEF = { body: { th: 20, dec: { part: 'farmR', phi: 0, t: 0.5 }, cm: 12, au: true, lo: true, bd: BUILD_DEF }, mug: { th: -35, dec: { part: 'mug', phi: 35, y: 195 }, cm: 8 }, tee: { th: 0, dec: { part: 'tee', phi: 0, y: 175 }, cm: 22 }, tumbler: { th: 0, dec: { part: 'tum', phi: 0, y: 236 }, cm: 8 } };
+const M3DEF = { body: { th: 20, dec: { part: 'farmR', phi: 0, t: 0.5 }, cm: 12, au: true, lo: true, bd: BUILD_DEF }, mug: { th: -35, ph: 12, dec: { part: 'mug', phi: 35, y: 195 }, cm: 8 }, tee: { th: 0, dec: { part: 'tee', phi: 0, y: 175 }, cm: 22 }, tumbler: { th: 0, dec: { part: 'tum', phi: 0, y: 236 }, cm: 8 },
+  gorra: { th: -30, ph: 14, dec: { part: 'gorra', phi: 0, y: 166 }, cm: 7 }, tote: { th: -22, dec: { part: 'tote', phi: 0, y: 214 }, cm: 25 }, hoodie: { th: 0, dec: { part: 'hoodie', phi: 0, y: 178 }, cm: 22 },
+  vaso: { th: -30, ph: 10, dec: { part: 'vaso', phi: 30, y: 228 }, cm: 8 }, libreta: { th: -25, ph: 8, dec: { part: 'libreta', phi: 0, y: 200 }, cm: 12 }, mousepad: { th: -20, ph: 10, dec: { part: 'mousepad', phi: 0, y: 204 }, cm: 18 },
+  funda: { th: -25, dec: { part: 'funda', phi: 0, y: 210 }, cm: 6 }, almohada: { th: -22, dec: { part: 'almohada', phi: 0, y: 195 }, cm: 30 }, botella: { th: 0, dec: { part: 'botella', phi: 0, y: 214 }, cm: 7 },
+  poster: { th: -22, dec: { part: 'poster', phi: 0, y: 200 }, cm: 35 } };
 const COUPONS = {
   tattoo: [['DICIEMBRE', 15, 'Vigente hasta el 31 de diciembre'], ['PRIMERTATTOO', 10, 'Tu primer tatuaje en el estudio'], ['FLASH', 20, 'Solo diseños del catálogo flash']],
   drawing: [['RETRATO10', 10, 'Vigente hasta el 15 de enero'], ['DUO', 12, 'Retratos de dos personas o más']],
@@ -804,7 +834,17 @@ const NO_PICK = -1, M3_TAT = 'T', ZV_TIP_ZONE = 'Ver solo la zona', ZV_TIP_BODY 
 const PRODS = [
   ['Taza', 'mug', [96, 88, 88, 108]],
   ['Playera', 'tee', [112, 92, 76, 84]],
-  ['Termo', 'tumbler', [122, 96, 56, 100]]
+  ['Termo', 'tumbler', [122, 96, 56, 100]],
+  ['Gorra', 'gorra', [110, 100, 80, 60]],
+  ['Tote bag', 'tote', [112, 96, 76, 84]],
+  ['Sudadera', 'hoodie', [112, 92, 76, 84]],
+  ['Vaso térmico', 'vaso', [122, 96, 56, 96]],
+  ['Libreta', 'libreta', [112, 92, 76, 100]],
+  ['Mouse pad', 'mousepad', [110, 110, 90, 70]],
+  ['Funda', 'funda', [122, 92, 48, 100]],
+  ['Almohada', 'almohada', [110, 100, 90, 80]],
+  ['Botella', 'botella', [126, 90, 44, 110]],
+  ['Póster', 'poster', [112, 92, 80, 100]]
 ];
 const PCOLS = [['Blanco', '#f6f5f1'], ['Negro', '#1d1d1d'], ['Arena', '#d9ccb4'], ['Gris', '#8f9195'], ['Termocromático', '#2a2833', 'linear-gradient(135deg,#1d1b24 45%,#e0457b 50%,#f2c14e)'], ['Fluorescente', '#d4ff3a', 'radial-gradient(circle,#efff8a,#b6ff00)']];
 class Component extends DCLogic {
